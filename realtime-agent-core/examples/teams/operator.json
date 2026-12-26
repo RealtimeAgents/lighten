@@ -1,0 +1,23 @@
+{
+  "class": "single",
+  "version": 1,
+  "title": {"en": "One finds, one checks", "zh-Hans": "一个找，一个查", "zh-Hant": "一個找，一個檢查", "ja": "1つが探し、1つが確認", "ko": "하나는 찾고, 하나는 확인", "es": "Uno busca, otro comprueba", "fr": "L’un trouve, l’autre vérifie", "de": "Eins findet, eins prüft", "pt-BR": "Um acha, outro verifica", "ru": "Одна ищет, другая проверяет"},
+  "info": {
+    "en": "A model finds every click, and another checks each action before and after.",
+    "zh-Hans": "一个模型找每次点哪里，另一个在动手前后各查一遍。",
+    "zh-Hant": "一個模型找出每次要點的位置，另一個在操作前後各檢查一次。",
+    "ja": "1つのモデルがクリックの位置を探し、別のモデルが操作の前後に確認します。",
+    "ko": "한 모델이 클릭할 곳을 찾고, 다른 모델이 동작마다 앞뒤로 확인해요.",
+    "es": "Un modelo encuentra el sitio de cada clic y otro comprueba cada acción antes y después.",
+    "fr": "Un modèle trouve l’endroit de chaque clic, un autre vérifie chaque action avant et après.",
+    "de": "Ein Modell findet die Stelle für jeden Klick, ein anderes prüft jede Aktion vorher und nachher.",
+    "pt-BR": "Um modelo acha o lugar de cada clique, e outro verifica cada ação antes e depois.",
+    "ru": "Одна модель находит место для каждого нажатия, другая проверяет каждое действие до и после."
+  },
+  "params": {"fast": "planner"},
+  "hand": {
+    "find": ["number", "point", "name", {"model": "locator", "always": true}, "own_point"],
+    "check": "decider",
+    "verify": "decider"
+  }
+}

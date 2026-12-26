@@ -1,0 +1,10 @@
+{
+  "class": "watch",
+  "version": 1,
+  "params": {
+    "worker": "planner",
+    "strong": "reader",
+    "check_done": false,
+    "every_s": 5
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "name": "The language's own name for itself, as the list of languages shows it.",
+    "gap": "What stands between two sentences put one after the other: a space, or nothing where the full stop has its room already.",
+    "comma": "Between the things of a list without a last \"and\".",
+    "lists": "Not a word: the tag by which Intl.ListFormat writes \"A, B and C\" as this language does (en-GB: no comma before \"and\").",
+    "named": "A name and what belongs to it.",
+    "quoted": "In the language's own quotation marks: what the user or a model wrote.",
+    "dollar": "Not a word: how Intl.NumberFormat writes the US dollar here. \"narrowSymbol\" is \"$\" alone; \"symbol\" says which dollar it is (\"US$\") where \"$\" alone could be the country's own money."
+  },
+  "titles": {
+    "nav": "The list of pages at the left, for who has it read aloud."
+  },
+  "common": {
+    "save_key": "A provider's API key, not one of the keyboard.",
+    "back": "To the step before, in the setup.",
+    "allow": "Button: asks the system for a permission.",
+    "test": "Button: one small request to a model, to see that it answers.",
+    "done": "Button: closes what was opened to change something.",
+    "add_more": "Button at the end of a list."
+  },
+  "system": {
+    "settings": "macOS's own app; its name as macOS has it in this language.",
+    "show": "As macOS says it in this language.",
+    "asks_to_hear": "“Allow”: the button in macOS's own window, as macOS names it in this language."
+  },
+  "time": {
+    "seconds": "\"0.8 s\", \"38 s\": short, as everywhere below."
+  },
+  "units": {
+    "minutes": "Beside a number field: the unit alone, as after a large number.",
+    "tokens": "What a model reads and writes is counted in tokens."
+  },
+  "keys": {
+    "how": "{{keys}}: \"⌃, ⌥, ⇧ or ⌘\".",
+    "press": "In the place of a hot key while the new one is waited for.",
+    "of": "The field for a provider's API key.",
+    "in_words": "The keys by their printed names. {{held}}: \"Control and Shift\", {{key}}: \"Space\"."
+  },
+  "bubbles": {
+    "talk": "Her menu: speak instead of typing.",
+    "live": "A name: the mode in which the user just talks with it. It stays.",
+    "persistent": "The mode in which a task goes on by itself until its goal is reached.",
+    "type": "Opens the box where a task is typed.",
+    "card": "Shows the panel with the last task again.",
+    "stop": "The button that stops a task: the same word everywhere."
+  },
+  "permissions": {
+    "accessibility": "The four permissions: as macOS names them in this language.",
+    "reopen": "Button: quits the app and opens it again.",
+    "given": "Beside a permission the user has given.",
+    "waiting": "While the user is on their way to the switch in System Settings.",
+    "skip": "Link: goes on without the microphone.",
+    "reopening": "“Quit & Reopen”: the button in macOS's own window, as macOS names it in this language.",
+    "for_accessibility": "The permission by what it is for; the system's own name stands beside it.",
+    "reopen_app": "Link under the button that opens System Settings: for whoever has turned the switch on and sees no change."
+  },
+  "phones": {
+    "paired": "{{day}}: a date, \"December 24, 2026\".",
+    "left": "{{time}}: \"4:07\"."
+  },
+  "download": {
+    "progress": "{{done}}, {{all}}: \"960 MB\", \"2.3 GB\"."
+  },
+  "history": {
+    "answer": "Heading: what the task came to.",
+    "under_a_cent": "What a task cost.",
+    "rounds_other": "How many times the models were asked."
+  },
+  "storage": {
+    "all": "How much of the disk the app takes: \"4.2 GB in all\".",
+    "again": "One of the speech models.",
+    "half": "After a size: \"167 MB · downloaded in part\".",
+    "for_ever": "In an empty number field: without an end.",
+    "most": "So many gigabytes of the disk.",
+    "for_other": "How long records are kept, in a menu: \"30 days\", beside `a_year` and `for_ever`."
+  },
+  "give": {
+    "title": "Also what somebody looks for who has a problem.",
+    "given": "The Finder or the Explorer has opened with the file.",
+    "did": "Heading over the steps of a task, in what the user reads through before giving the file away.",
+    "rest": "Heading over all other texts in the file.",
+    "as_file": "A link that shows the file itself, which is JSON; `in_words` leads back.",
+    "hide_example": "An example in the empty field: a common name and a telephone number that is nobody's."
+  },
+  "outcomes": {
+    "done": "How a task ended. One word for each of the ways, the same wherever it is said: here, on the card (`card`), on the phone (Localizable.xcstrings) and by the core (crates/words).",
+    "denied": "The user said no to what they were asked last, such as sending: grey, for nothing went wrong.",
+    "failed": "Something went wrong.",
+    "stopped": "The user stopped it or took over: nothing went wrong.",
+    "running": "The same word wherever something is under way."
+  },
+  "statuses": {
+    "rejected": "What became of an action; \"it\" is the action. The reason follows: \"Stopped before it ran: you said no\"."
+  },
+  "reasons": {
+    "not_holder": "Reasons why an action did not run, each after a colon: \"Stopped before it ran: …\". \"It\" is the app."
+  },
+  "answers": {
+    "withdrawn": "The question."
+  },
+  "policy": {
+    "any": "Policy: a small program a model wrote that sees the screen and acts by itself. The same word everywhere.",
+    "asked": "The model that does the task wants one written.",
+    "changed": "A newer version of the policy acts from now on.",
+    "better_by": "The numbers are scores, before and now.",
+    "round": "Of a game. These short ones stand in one line: \"Round 7 · last 38 · average 21 · best 49 · version 3\".",
+    "use": "Button: takes a policy kept from before.",
+    "use_well": "Goes on after “Use “Snake””: \", 38 on average\".",
+    "yes_replace": "Button.",
+    "yes_keep": "Button.",
+    "no_replace": "Button.",
+    "no_keep": "Button.",
+    "used_on": "{{day}}: \"2026-12-24\".",
+    "you_use": "{{policy}}: its title in quotation marks, or \"The policy\"."
+  },
+  "cli_known": {
+    "claude_code": "The words in quotation marks are commands, and stay."
+  },
+  "setup": {
+    "begin": "Button on the first page.",
+    "chatgpt": "Button.",
+    "download_and_go_on": "Button: the download goes on in the background.",
+    "start_without": "Link: closes the setup without a first task.",
+    "turn_on": "Link: turns on what was skipped.",
+    "download": "Link: fetches the speech model.",
+    "for_example": "Over a task one could give, on the first page.",
+    "none": "A link under the three ways to an account.",
+    "plan_line": "{{usd}}: a number, from costs.json.",
+    "key_costs_line": "{{usd}}: a number, from costs.json.",
+    "speech_sub_sent": "When OpenAI writes it down, to which the sound is sent.",
+    "costs": "What a minute of talk costs, a text of the model's maker, as a sentence.",
+    "do_it": "Button: does the thing over it, on the last page.",
+    "has_persistent": "From here on: four cards on the first page, each with the name the thing has in the app.",
+    "done_talk": "{{keys}}: signs, \"⌃⇧Space\".",
+    "try_saying": "Over a sentence in quotation marks, which the user is to say aloud.",
+    "try_typing": "The same for whoever has no microphone.",
+    "talk": "From here on: a word beside a hot key or a picture, and what goes with it in a few words."
+  },
+  "card": {
+    "idle": "The panel speaks, on its line while nothing is under way.",
+    "yes": "The answer to a question before an action, \"Click “Send” in Mail?\": yes, do it.",
+    "answer": "Button: opens the box to answer what the model asked.",
+    "actions": "Tab: only what it did.",
+    "all": "Tab: every step, also requests and waits.",
+    "switches": "{{keys}}: the hot key that goes from one tab to the other.",
+    "done": "How the task stands.",
+    "go_on": "Button on a task that was stopped: a new task with the same words, which knows what was done.",
+    "done_already": "A line of the user's own words to a new task that goes on where the last one stopped; `what` is what was sent, paid or deleted."
+  },
+  "pause": {
+    "left_other": "Heading over what is still to do.",
+    "ends_in": "{{time}}: \"4:56\".",
+    "end": "Button: ends the task.",
+    "more_rounds_other": "Beside \"Continue\" on its button."
+  },
+  "results": {
+    "risky_why": "After \"Refused: \": a button that sends, pays or deletes, and \"you said no\".",
+    "rejected": "What became of an action; the reason follows after a colon."
+  },
+  "short_reasons": {
+    "not_holder": "As \"reasons\", shorter, for the panel: \"Refused: the screen had changed\"."
+  },
+  "watch": {
+    "for": "{{what}}: “an incoming call” or “a message”, in quotation marks already.",
+    "yes": "What a small model said when it looked for what is waited for."
+  },
+  "actor": {
+    "now": "{{name}}: one of several models that work together."
+  },
+  "jobs": {
+    "title": "Work handed to a command-line agent such as Codex."
+  },
+  "requests": {
+    "act": "A request to a model, by what it is for.",
+    "round": "One turn of a team that is a program and asks no model.",
+    "first": "How long the model's answer took to begin.",
+    "cut": "The rest of the model's answer was not read."
+  },
+  "cuts": {
+    "bad_line": "Why the rest of a model's answer was not read."
+  },
+  "folds": {
+    "request": "A row that stands for several of one kind: \"Model requests ×3\"."
+  },
+  "avatar": {
+    "off": "Live's state, on a small mark on her.",
+    "live_again": "On that mark once Live broke off: a click turns it on again."
+  },
+  "live_did": {
+    "click": "One line in her balloon for each thing Live did; the outcome follows: \"Click Send: done\"."
+  },
+  "live_sheet": {
+    "is": "The sheet before Live is turned on for the first time: one sentence, then three lines without a full stop, short enough to be read.",
+    "costs": "{{costs}}: a sentence of its own, without a full stop: \"Billed by use\"."
+  },
+  "pages": {
+    "team": "Who does the work: one model, or several that work together.",
+    "policies": "Small programs that models write, for what is too fast to click by hand."
+  },
+  "bars": {
+    "not_running": "Over the page; the reason follows.",
+    "task_until": "A changed setting."
+  },
+  "test": {
+    "no_reason": "In the place of {{why}}."
+  },
+  "talk_mode": {
+    "hold_or_tap": "Held, it listens as long as it is held; tapped, until the next tap."
+  },
+  "appearance": {
+    "avatar": "The figure in the corner of the screen, a lightning bolt unless the user chose another: \"it\" everywhere, whoever stands there.",
+    "bubbles": "Round buttons that come out when the pointer is on her.",
+    "panel": "The panel: a small dark one under the avatar that shows how a task is going.",
+    "bolt": "The character of the app's icon, a lightning bolt with a face.",
+    "model_line": "Live2D: a format of drawn figures that move.",
+    "own": "The last of the things that can be added to the bubbles around the figure: a task that the user writes."
+  },
+  "advanced": {
+    "mcp": "MCP: a protocol between agents and programs; the name stays.",
+    "keys": "The providers' API keys."
+  },
+  "voice": {
+    "recogniser": "The speech recogniser.",
+    "recommended": "Before the model's name: \"Recommended: Cohere Transcribe 2\".",
+    "on_this": "Tag: the model is downloaded.",
+    "live_there": "A link that leads there.",
+    "weak": "Of a speech model that writes more than a fifth of the words wrong in these of the user's languages.",
+    "write_chinese": "Before two buttons, Simplified and Traditional: the characters Chinese speech is written down in."
+  },
+  "sources": {
+    "plan": "Of a ChatGPT account: \"Pro plan\".",
+    "left": "How much of a plan is left. `of` comes from the app: \"week\", \"day\", \"3 days\", \"few hours\"."
+  },
+  "catalogue": {
+    "screen": "What a model can do here; these stand in one line: \"works on the screen · writes programs · quick · cheap\".",
+    "prices": "In: what the model reads; out: what it writes."
+  },
+  "own": {
+    "yes_from": "Before a field with a percentage: from which certainty on the model's answer counts as a yes.",
+    "price_in": "For what the model reads.",
+    "price_out": "For what the model writes."
+  },
+  "lists": {
+    "usual": "In a list of parts to choose from: the usual one.",
+    "its_name": "{{name}}: a member of a team by its place, \"Members 2\".",
+    "new_name": "The name a new member of a team begins with; it is also how the card and History call it."
+  },
+  "team": {
+    "teams": "Heading in a list of models: teams that may stand in the place of one model.",
+    "more_models": "Leads to the page Models."
+  },
+  "python": {
+    "take_back": "The permission for a file to run."
+  },
+  "policies": {
+    "tools": "Small pieces of code that policies are made of."
+  },
+  "kept": {
+    "keep_it": "Button: does not delete it after all.",
+    "left_other": "To decide whether it is kept.",
+    "now_off": "The version that would be used, of a policy that is switched off.",
+    "more": "Button that opens a menu: Versions, Rename…, Share…, Delete….",
+    "versions": "In that menu: opens the list of the versions before."
+  },
+  "cli_agents": {
+    "title": "Programs such as Claude Code or Codex."
+  },
+  "asks": {
+    "send": "The headline of a question before an action: what would be done, as short as can be. The next three of each kind are the button that says no to it, the one that says yes, and the headline of a task that ended without a yes to it.",
+    "it_asks": "Over a question the model itself wrote.",
+    "delete_named": "The headline with the name of the file or the thing.",
+    "delete_for_good": "The same where nothing brings it back.",
+    "delete_all_other": "The headline for several; their names stand below it.",
+    "more_items_other": "The end of a list of names: “a.txt”, “b.txt” and 3 more.",
+    "where": "{{role}}: button, menu item, link…; {{name}}: its name, as its app has it. Small, under what is asked.",
+    "whole_task": "Button: yes, and to all of its kind until the task ends."
+  },
+  "key_names": {
+    "space": "The key, as it stands on a hot key: \"⇧ ⌘ Space\"."
+  },
+  "search": {
+    "field": "The empty search field above the names of the pages.",
+    "found": "Read aloud only."
+  },
+  "search_words": {
+    "language": "This group: other words people type when they look for a row, never shown. As many as are used in your language, with spaces between them."
+  },
+  "safety": {
+    "ask": "The user is \"you\" on every page, in the switches too. \"I\" is what the agent says of itself while it works (`card`, crates/words); the app is \"it\", and so are the figure and Live's voice.",
+    "stop_line": "<keys></keys> is the picture of the hot key."
+  },
+  "members": {
+    "main": "Who worked on a task, by its part in the team; the same words as on the Team page."
+  },
+  "trouble": {
+    "plan_back": "{{when}}: \"9:00 AM\" or \"Thu 9:00 AM\".",
+    "wants_key": "{{name}}: a server of the user's own, by its address: \"127.0.0.1:11434\".",
+    "no_pictures_line": "The controls: the buttons and fields on the screen.",
+    "open": "Button: the provider's page.",
+    "keep": "Link: keeps the key though it could not be checked."
+  },
+  "away": {
+    "quota_until": "{{when}}: \"Thu 9:00\".",
+    "unreachable": "Why a task ended whose model did not answer: who, in the headline; its next is why, in one sentence, and its `_fix` the button that leads to where that is put right."
+  },
+  "first_tasks": {
+    "search": "{{browser}}: a browser's name, or browsers.any. The music is one everybody knows where this language is spoken."
+  },
+  "access": {
+    "name_accessibility": "The list in System Settings, as macOS names it in this language: to macOS 26.",
+    "name_device_control": "The same list on macOS 27.0 to 27.2.",
+    "name_override": "The same list since macOS 27.3.",
+    "name_screen_recording": "The list in System Settings, as macOS names it in this language: to macOS 14.",
+    "name_screen_and_sound": "The same list since macOS 15.",
+    "recent": "From here on: names and buttons in System Settings of macOS 27.3, as it has them in this language.",
+    "some_apps": "Two or three numbered steps follow, which begin with the + under the list.",
+    "asks": "“Open System Settings”: the button in macOS's own window, as macOS names it in this language.",
+    "quit_and_reopen": "“Quit & Reopen”: as in permissions.reopening."
+  },
+  "key": {
+    "label": "The field for a provider's API key.",
+    "save": "Button: checks the key and keeps it when it is good.",
+    "kept_in": "{{place}}: \"login keychain\".",
+    "free": "{{name}} and {{first}}: names of two models. A key without billing gets the first, which costs nothing. Google lets such a key ask only a few times a day; the number may change, so the text has none.",
+    "free_busy": "Said after \"free\": the model has no time now, the key is saved all the same.",
+    "free_used": "Said after \"free\". {{when}}: \"Thu 9:00 AM\", or the time alone.",
+    "others": "Under a company's own field, when the key typed is plainly another company's."
+  },
+  "bubble_does": {
+    "live": "Under the bubble's name when the pointer is on it: half a sentence, small, one line."
+  },
+  "memory": {
+    "kept": "Heading over the list of what is remembered of the user.",
+    "every": "A check mark's label, and in the grey line of one that has it.",
+    "from": "When it was remembered, and what the user had asked for then, in their words.",
+    "kept_now": "On the card, under a task's result, with the button that takes it back.",
+    "asks": "On the card, under what is to be remembered, once a task is over."
+  },
+  "general": {
+    "mouse": "Two choices beside it: mouse_waits and mouse_borrows. Keep them short.",
+    "login": "It is the system's own item for what opens at login. Not \"log in\": that was taken for the sign-in of ChatGPT."
+  },
+  "hello": {
+    "words": "The mascot says it once, as the setup is done."
+  },
+  "try_voice": {
+    "opening": "While the speech model loads: the microphone is still off."
+  },
+  "page_has": {
+    "general": "This group: one short line under each page's name on the left, which says what is there. At most about 22 letters; a longer one takes two lines."
+  },
+  "mcp": {
+    "in_terminal": "This group: what to copy for another program, on the Advanced page."
+  },
+  "leaves": {
+    "short": "The whole block in one sentence, on the row it is folded under. `to`: one or several companies, \"OpenAI and Google\".",
+    "screen_line": "`to`: one or several companies, \"OpenAI and Google\"."
+  },
+  "table": {
+    "started": "The heads of the columns in the table of tasks that is exported for a spreadsheet: short."
+  },
+  "engines": {
+    "apple_line": "\"Speech Recognition\" is the name of a permission of macOS."
+  },
+  "browsers": {
+    "any": "In first_tasks.search, where no browser is known by its name."
+  },
+  "live_talk": {
+    "asks": "What a user says to it, then its answer, then the user breaking in. Any music that everybody knows.",
+    "changes": "Said into its work: they change their mind."
+  }
+}

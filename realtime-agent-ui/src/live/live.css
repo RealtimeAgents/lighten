@@ -1,0 +1,78 @@
+/* Live mode's first-time sheet: dark, like the overlay's other surfaces, whatever the system's
+   appearance; the page around it is clear. The blue is the pages' own. */
+@import "../styles/theme.css";
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", var(--font-own), sans-serif;
+  color: #f2f2f2;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#sheet {
+  box-sizing: border-box;
+  width: 100vw;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: rgba(26, 26, 26, 0.96);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 11px;
+  color: #d6d6d6;
+}
+
+svg {
+  color: #8fc1ff;
+}
+
+.answers {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 15px;
+  font: inherit;
+  font-weight: 550;
+  color: #fff;
+  cursor: pointer;
+}
+
+#no {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+#yes {
+  background: var(--color-background-ui);
+}

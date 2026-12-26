@@ -1,0 +1,23 @@
+{
+  "class": "single",
+  "version": 1,
+  "title": {"en": "Live only talks", "zh-Hans": "Live 只说话", "zh-Hant": "Live 只說話", "ja": "Liveは話すだけ", "ko": "Live는 말만 함", "es": "Live solo habla", "fr": "Live ne fait que parler", "de": "Live spricht nur", "pt-BR": "O Live só fala", "ru": "Live только говорит"},
+  "info": {
+    "en": "All there is to do is handed to the main model.",
+    "zh-Hans": "要动手的事全交给主模型。",
+    "zh-Hant": "要動手的事都交給主模型。",
+    "ja": "することはすべてメインモデルに任せます。",
+    "ko": "할 일은 모두 주 모델에 맡겨요.",
+    "es": "Todo lo que hay que hacer se pasa al modelo principal.",
+    "fr": "Tout ce qu’il y a à faire est confié au modèle principal.",
+    "de": "Alles, was zu tun ist, geht an das Hauptmodell.",
+    "pt-BR": "Tudo o que há para fazer vai para o modelo principal.",
+    "ru": "Всё, что нужно сделать, передаётся главной модели."
+  },
+  "params": {"fast": "planner"},
+  "live": {
+    "class": "live_front",
+    "version": 1,
+    "params": {"voice": "voice", "acts": false}
+  }
+}

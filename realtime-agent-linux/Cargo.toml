@@ -1,0 +1,60 @@
+[package]
+name = "realtime-agent-linux"
+description = "The Linux app: screen, mouse, keyboard, controls and pages around the core, on X11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# One workspace, so one lock file and one release profile, with the core it is linked with.
+workspace = "../realtime-agent-core"
+
+[lib]
+name = "ra_linux"
+
+# For a terminal: one task, and the self-tests. `lighten` is the command of crates/cli.
+[[bin]]
+name = "ra-desktop"
+doc = false
+path = "src/main.rs"
+
+# The app: an icon, windows with pages in them, hot keys, the microphone.
+[[bin]]
+name = "lighten-app"
+path = "src/bin/app.rs"
+required-features = ["app"]
+
+[features]
+# The app's windows need the desktop's GTK, WebKitGTK and ALSA (docs/install/linux.md says which
+# packages).
+# Without them the rest builds anywhere, and with it the whole workspace.
+app = ["dep:gdkx11", "dep:gtk", "dep:ra-desktop", "dep:tao", "dep:tray-icon", "dep:wry"]
+
+# Elsewhere there is nothing to build: the program is an empty one.
+[target.'cfg(target_os = "linux")'.dependencies]
+# The controls of other programs. It speaks D-Bus itself: no library of the system's is needed.
+atspi = { version = "0.30", default-features = false, features = ["proxies", "connection", "tokio"] }
+# The apps of the menu, as the files that describe them say.
+freedesktop-desktop-entry = "0.7"
+gdkx11 = { version = "0.19", optional = true }
+gtk = { version = "0.19", optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# The keys and the ChatGPT sign-in, in the Secret Service: GNOME's keyring or KDE's wallet.
+keyring = { version = "3", features = ["async-secret-service", "crypto-rust", "tokio"] }
+libc = "0.2"
+memmap2 = "0.9"
+ra-browser.workspace = true
+ra-core.workspace = true
+ra-desktop = { workspace = true, features = ["app"], optional = true }
+ra-embed.workspace = true
+ra-protocol.workspace = true
+ra-shell.workspace = true
+ra-words.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tao = { version = "0.38", default-features = false, features = ["rwh_06", "x11"], optional = true }
+tokio = { version = "1", features = ["rt", "time"] }
+# The icon speaks to the desktop's tray over D-Bus itself.
+tray-icon = { version = "0.28", default-features = false, features = ["ksni"], optional = true }
+wry = { version = "0.58", default-features = false, features = ["os-webview", "x11"], optional = true }
+x11rb = { version = "0.13", features = ["composite", "damage", "randr", "res", "screensaver", "shape", "shm", "xfixes", "xinput", "xkb", "xtest"] }
+xkeysym = "0.2"

@@ -1,0 +1,11 @@
+/* Where a line may end, in the languages the browser would otherwise break inside a word: Korean
+   breaks at its spaces, Japanese between phrases (where the browser can tell them; elsewhere as before). */
+:lang(ko) {
+  word-break: keep-all;
+  /* A Chinese sentence among it has no spaces. */
+  overflow-wrap: break-word;
+}
+
+:lang(ja) {
+  word-break: auto-phrase;
+}

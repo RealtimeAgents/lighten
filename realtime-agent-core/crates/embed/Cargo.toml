@@ -1,0 +1,32 @@
+[package]
+name = "ra-embed"
+description = "The gate and the core inside a shell's process, behind two calls: an event in, a command out"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-cli-agent.workspace = true
+ra-commands.workspace = true
+ra-core.workspace = true
+ra-gate.workspace = true
+ra-model.workspace = true
+ra-protocol.workspace = true
+ra-settings.workspace = true
+ra-speech.workspace = true
+ra-words.workspace = true
+# Live's voice in a command (the command callback carries JSON only), and the picture an MCP client
+# gets.
+base64 = "0.23"
+bytes = "1"
+# The Model Context Protocol, for agents outside the app (src/mcp/server.rs).
+rmcp = { version = "3.16", default-features = false, features = ["elicitation", "server"] }
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Names the argument that is wrong in an MCP client's call.
+serde_path_to_error = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+# Decodes the two frames the gate compares around an action's point.
+zune-jpeg = "0.5"

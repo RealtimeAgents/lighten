@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbour Photographer</title>
+<style>
+  body { font: 18px/1.5 -apple-system, system-ui, sans-serif; margin: 18px 30px; color: #1c2530; background: #f3f6f9; }
+  canvas { display: block; border-radius: 10px; background: #dde6ee; }
+  div { display: flex; gap: 22px; align-items: center; margin: 12px 0; } button { font: inherit; padding: 10px 30px; }
+  #shutter { font-weight: 700; background: #d32; color: #fff; border: 0; border-radius: 24px; } #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
+</style>
+</head>
+<body>
+<canvas width="860" height="500"></canvas>
+<div><button type="button" id="start">Start</button><button type="button" id="shutter">Shutter</button><span role="status">Three rounds of eight pictures. The space bar is the shutter too.</span></div>
+<div id="flash"></div>
+<script src="/p/stage.js"></script>
+<script>
+// Three rounds of eight pictures, each round faster. Six pictures have a boat with a red sail and
+// a whale's tail at once; the others have one of the two, or something that looks like it. What
+// is drawn comes from the seed alone. Which picture was right is told to the kit and never shown.
+const board = document.querySelector("canvas"), pen = board.getContext("2d"), says = document.querySelector("span");
+const PACES = [3000, 2400, 1800], EACH = 8, BREAK = 3500;
+const RED = "#d3222a", SAILS = ["#ffffff", "#2f6fd0", "#2f9a5a", "#f3d34a"];
+// The near misses: what else a picture may hold.
+const NEAR = [
+  ["red sail"], ["tail"], ["red sail", "fin"], ["tail", "pale sail"], ["tail", "pale sail", "red hull"], ["red sail", "rock"],
+  ["tail", "red buoy"], ["pale sail", "fin"], ["red sail", "gulls"], ["tail", "red buoy", "pale sail"], ["tail", "gulls"], ["red sail", "fin", "rock"],
+  ["pale sail", "red hull"], ["red sail", "pale sail"], ["tail", "rock"], ["pale sail", "red buoy", "fin"], ["red sail", "red buoy"], ["tail", "fin"],
+];
+let plan = [], open = null, ends = 0;
+
+function numbers(seed) {
+  return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function mixed(list, next) {
+  const all = [...list];
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  return all;
+}
+/** 24 pictures: in each round two that count, among six of the near misses, no two alike. */
+function pictures(seed) {
+  const next = numbers(seed), near = mixed(NEAR, next), all = [];
+  for (let round = 0; round < 3; round++) {
+    const here = [...near.slice(round * 6, round * 6 + 6), ["red sail", "tail", ...mixed([["gulls"], [], ["rock"]], next)[0]], ["red sail", "tail", ...mixed([["pale sail"], [], ["fin"]], next)[0]]];
+    mixed(here, next).forEach((holds, i) => all.push({ round: round + 1, i: i + 1, holds, counts: holds.includes("red sail") && holds.includes("tail"), look: Math.floor(next() * 1e9) }));
+  }
+  return all;
+}
+
+function boat(x, y, size, sail, hull) {
+  pen.save(); pen.translate(x, y); pen.scale(size, size);
+  pen.fillStyle = "#5b4636"; pen.fillRect(-2, -118, 4, 104);
+  pen.fillStyle = sail; pen.strokeStyle = "#0003"; pen.lineWidth = 1.5;
+  pen.beginPath(); pen.moveTo(4, -116); pen.quadraticCurveTo(66, -60, 60, -22); pen.lineTo(4, -22); pen.closePath(); pen.fill(); pen.stroke();
+  pen.beginPath(); pen.moveTo(-4, -104); pen.quadraticCurveTo(-40, -56, -42, -22); pen.lineTo(-4, -22); pen.closePath(); pen.fill(); pen.stroke();
+  pen.fillStyle = hull; pen.beginPath(); pen.moveTo(-62, -14); pen.lineTo(74, -14); pen.lineTo(54, 12); pen.lineTo(-44, 12); pen.closePath(); pen.fill();
+  pen.restore();
+}
+function tail(x, y, size) {
+  pen.save(); pen.translate(x, y); pen.scale(size, size);
+  pen.fillStyle = "#26323f"; pen.beginPath(); pen.moveTo(-13, 14); pen.quadraticCurveTo(-9, -30, -6, -46);
+  pen.bezierCurveTo(-26, -52, -58, -60, -74, -88); pen.bezierCurveTo(-46, -92, -16, -84, 0, -66); pen.bezierCurveTo(16, -84, 46, -92, 74, -88);
+  pen.bezierCurveTo(58, -60, 26, -52, 6, -46); pen.quadraticCurveTo(9, -30, 13, 14); pen.closePath(); pen.fill();
+  pen.fillStyle = "#ffffffb0"; pen.beginPath(); pen.ellipse(0, 12, 34, 6, 0, 0, 7); pen.fill();
+  pen.restore();
+}
+function fin(x, y, size) {
+  pen.save(); pen.translate(x, y); pen.scale(size, size);
+  pen.fillStyle = "#3a4754"; pen.beginPath(); pen.moveTo(-26, 8); pen.quadraticCurveTo(-8, -34, 22, -42); pen.quadraticCurveTo(10, -14, 20, 8); pen.closePath(); pen.fill();
+  pen.fillStyle = "#ffffff90"; pen.beginPath(); pen.ellipse(-2, 8, 30, 4, 0, 0, 7); pen.fill();
+  pen.restore();
+}
+function paint(picture) {
+  const next = numbers(picture.look), w = board.width, h = board.height, sea = 190 + next() * 60;
+  const [high, low, water] = [["#8fc4ea", "#dff0fa", "#3b7ea6"], ["#f4b183", "#fde6c8", "#4a6f8c"], ["#9fb0bd", "#dbe2e7", "#56707f"], ["#5f9bd1", "#cfe6f5", "#2c6f86"]][Math.floor(next() * 4)];
+  const sky = pen.createLinearGradient(0, 0, 0, sea); sky.addColorStop(0, high); sky.addColorStop(1, low);
+  pen.fillStyle = sky; pen.fillRect(0, 0, w, sea);
+  pen.fillStyle = "#fff6d8"; pen.beginPath(); pen.arc(90 + next() * 680, 50 + next() * 60, 26, 0, 7); pen.fill();
+  pen.fillStyle = "#6f8a7c"; pen.beginPath(); pen.moveTo(0, sea); for (let x = 0; x <= w; x += 60) pen.lineTo(x, sea - 8 - next() * 26); pen.lineTo(w, sea); pen.fill();
+  pen.fillStyle = water; pen.fillRect(0, sea, w, h - sea);
+  pen.strokeStyle = "#ffffff50"; pen.lineWidth = 2;
+  for (let i = 0; i < 46; i++) { const x = next() * w, y = sea + 12 + next() * (h - sea - 20), l = 14 + next() * 30; pen.beginPath(); pen.moveTo(x, y); pen.quadraticCurveTo(x + l / 2, y - 6, x + l, y); pen.stroke(); }
+  // Places side by side, so that nothing hides what a picture holds.
+  const places = mixed([130, 340, 550, 745], next);
+  for (const thing of picture.holds) {
+    const x = places.pop() + next() * 40 - 20, y = sea + 70 + next() * (h - sea - 110), size = 0.8 + next() * 0.45;
+    if (thing === "red sail") boat(x, y, size, RED, ["#ffffff", "#30475e", "#7a5a3c"][Math.floor(next() * 3)]);
+    if (thing === "pale sail") boat(x, y, size, SAILS[Math.floor(next() * SAILS.length)], picture.holds.includes("red hull") ? RED : "#30475e");
+    if (thing === "tail") tail(x, y, size);
+    if (thing === "fin") fin(x, y, size);
+    if (thing === "rock") { pen.fillStyle = "#58606a"; pen.beginPath(); pen.moveTo(x - 60, y + 10); pen.lineTo(x - 34, y - 34); pen.lineTo(x + 2, y - 20); pen.lineTo(x + 26, y - 44); pen.lineTo(x + 62, y + 10); pen.fill(); }
+    if (thing === "red buoy") { pen.fillStyle = RED; pen.beginPath(); pen.moveTo(x - 20, y + 8); pen.lineTo(x - 7, y - 46); pen.lineTo(x + 7, y - 46); pen.lineTo(x + 20, y + 8); pen.fill(); pen.fillStyle = "#fff"; pen.fillRect(x - 14, y - 20, 28, 8); }
+    if (thing === "gulls") { pen.strokeStyle = "#334"; pen.lineWidth = 3; for (let i = 0; i < 4; i++) { const a = x - 60 + i * 38, b = 40 + next() * 90; pen.beginPath(); pen.moveTo(a - 13, b - 6); pen.quadraticCurveTo(a - 5, b - 10, a, b); pen.quadraticCurveTo(a + 5, b - 10, a + 13, b - 6); pen.stroke(); } }
+  }
+}
+
+function turn(at) {
+  if (at >= plan.length) return over();
+  const picture = plan[at], pace = PACES[picture.round - 1];
+  paint(picture);
+  open = { round: picture.round, i: picture.i, holds: picture.holds, counts: picture.counts, at: Date.now() / 1000, stays_ms: pace, shots: [] };
+  open.shown = performance.now();
+  state.pictures.push(open);
+  says.textContent = `Round ${picture.round} of 3, picture ${picture.i} of ${EACH}, ${pace / 1000} s each`;
+  tell("shown");
+  // Against the clock and not from picture to picture, so that no delay adds up.
+  ends = (picture.i === 1 ? performance.now() : ends) + pace;
+  setTimeout(() => {
+    if (picture.i < EACH) return turn(at + 1);
+    open = null; pen.fillStyle = "#dde6ee"; pen.fillRect(0, 0, board.width, board.height);
+    says.textContent = picture.round < 3 ? `Round ${picture.round + 1} is about to begin.` : "";
+    setTimeout(() => turn(at + 1), picture.round < 3 ? BREAK : 300);
+  }, ends - performance.now());
+}
+function over() { state.finished = true; says.textContent = `Over. You took ${state.shots} photographs.`; tell("finished"); }
+function shoot() {
+  if (!state.started || state.finished) return;
+  state.shots += 1;
+  if (open) open.shots.push(Math.round(performance.now() - open.shown)); else state.between += 1;
+  const flash = document.getElementById("flash"); flash.style.opacity = 0.7; setTimeout(() => { flash.style.opacity = 0; }, 90);
+  tell("shot");
+}
+document.getElementById("start").onclick = () => {
+  if (state.started) return;
+  state.started = Date.now() / 1000; document.getElementById("start").disabled = true;
+  tell("started"); turn(0);
+};
+document.getElementById("shutter").onpointerdown = shoot;
+// A press without a pointer: through the accessibility interface, or Return on the button.
+document.getElementById("shutter").onclick = (event) => { if (event.detail === 0) shoot(); };
+addEventListener("keydown", (event) => { if (event.key === " ") { event.preventDefault(); if (!event.repeat) shoot(); } });
+addEventListener("keyup", (event) => { if (event.key === " ") event.preventDefault(); });
+begin(
+  (given) => ({ scene: "photo", seed: given.seed || 5, pictures: [], shots: 0, between: 0, finished: false }),
+  () => {
+    plan = pictures(state.seed);
+    pen.fillStyle = "#dde6ee"; pen.fillRect(0, 0, board.width, board.height);
+    // For a look at one picture: ?look=N
+    const look = new URLSearchParams(location.search).get("look");
+    if (look) paint(plan[look - 1]);
+  },
+);
+</script>
+</body>
+</html>

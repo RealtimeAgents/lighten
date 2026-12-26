@@ -1,0 +1,34 @@
+{
+  "macos": [
+    {"name": "Google Chrome", "paths": [
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "~/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]},
+    {"name": "Microsoft Edge", "paths": [
+      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+      "~/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]},
+    {"name": "Chromium", "paths": [
+      "/Applications/Chromium.app/Contents/MacOS/Chromium",
+      "~/Applications/Chromium.app/Contents/MacOS/Chromium",
+      "/opt/homebrew/bin/chromium"]}
+  ],
+  "windows": [
+    {"name": "Google Chrome", "paths": [
+      "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+      "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe",
+      "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"]},
+    {"name": "Microsoft Edge", "paths": [
+      "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe",
+      "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"]},
+    {"name": "Chromium", "paths": [
+      "%LOCALAPPDATA%\\Chromium\\Application\\chrome.exe",
+      "%ProgramFiles%\\Chromium\\Application\\chrome.exe"]}
+  ],
+  "linux": [
+    {"name": "Google Chrome", "paths": [
+      "google-chrome", "google-chrome-stable", "/opt/google/chrome/chrome"]},
+    {"name": "Microsoft Edge", "paths": [
+      "microsoft-edge", "microsoft-edge-stable", "/opt/microsoft/msedge/msedge"]},
+    {"name": "Chromium", "paths": [
+      "chromium", "chromium-browser", "/usr/lib/chromium/chromium", "/snap/bin/chromium"]}
+  ]
+}

@@ -1,0 +1,39 @@
+For the crate transcribe-cpp-sys 0.6.0 (transcribe.cpp with its copy of ggml), applied with
+`patch -p1` in the crate's folder by realtime-agent-mac/scripts/speech-engine.sh, which also
+compiles the library this patch loads.
+
+ggml's Metal backend, built as the crate builds it (GGML_METAL_EMBED_LIBRARY), compiles its 37
+kernel sources each time a process starts. macOS caches the result per bundle identifier and
+bundle path, so an app that is new, moved or renamed waits 23 to 26 s (M1 Pro) for its first
+speech model. With this patch a library compiled when the app was built is loaded instead.
+
+--- a/ggml/src/ggml-metal/ggml-metal-device.m
++++ b/ggml/src/ggml-metal/ggml-metal-device.m
+@@ -467,6 +467,27 @@
+ #endif
+ 
+ #if GGML_METAL_EMBED_LIBRARY
++    // realtime-agent: a library compiled from these same kernels when the app was built
++    // (ggml-metal.metallib among the bundle's resources or beside the program, made with
++    // GGML_METAL_HAS_BF16 and without the tensor API) is loaded in place of compiling the
++    // embedded sources, which takes 23 s where the system has no shader cache for the app.
++    // On a device it was not made for, or when the file does not load, the sources are compiled.
++    if (ggml_metal_device_get_props(dev)->has_bfloat && !ggml_metal_device_get_props(dev)->has_tensor) {
++        NSString * path_pre = ggml_metal_find_metallib([NSBundle mainBundle], @"ggml-metal");
++        if (path_pre != nil) {
++            const int64_t t_start = ggml_time_us();
++            NSError * error = nil;
++
++            res->objs[0] = [device newLibraryWithURL:[NSURL fileURLWithPath:path_pre] error:&error];
++            if (res->objs[0]) {
++                res->single_library = true;
++                GGML_LOG_INFO("%s: loaded precompiled '%s' in %.3f sec\n", __func__, [path_pre UTF8String], (ggml_time_us() - t_start) / 1e6);
++                return res;
++            }
++            GGML_LOG_WARN("%s: '%s' did not load: %s\n", __func__, [path_pre UTF8String], [[error description] UTF8String]);
++        }
++    }
++
+     GGML_LOG_INFO("%s: using embedded metal library\n", __func__);
+ 
+     // start/end symbols emitted by CMake (see CMakeLists.txt), one pair per kind

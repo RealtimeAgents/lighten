@@ -1,0 +1,193 @@
+{
+  "about": {
+    "file": "What is known of how models of a family are used: the defaults of an entry of `models` in the app's configuration (config.json). A field the entry sets itself wins; a field neither sets, and a model of no family here, gets the general default named below. To make a model known to everyone, add its family here: no code changes. To try one, set the same fields in your own entry.",
+    "family": "Its name, for the reader.",
+    "match": "The family's ids begin with one of these, written here in lower case and matched whatever the case. Only the last part of the provider's id counts, after any `/`: `google/gemini-3.8-flash` is `gemini-3.8-flash`. The first family that fits is taken.",
+    "sources": "Where the values come from.",
+    "observation": "What the model is shown of the screen: `screenshot_a11y_tree`, the picture and the list of controls (the general default); `som`, the picture with the controls' numbers drawn on it; `a11y_tree`, the list alone, for a model that takes no pictures: no request to it carries one; `screenshot`, the picture alone, for a model that points well by itself.",
+    "points": "How the model writes a point: `\"pixels\"` of the picture it was sent (the general default); `{\"scale\": 1000}`, 0 to 1000 on both axes; `{\"multiple_of\": 28}`, pixels of the picture as the model's own preprocessing resized it, each side to the nearest multiple of 28; `{\"fixed\": {\"told\": [1280, 720], \"spans\": [1280, 736]}}`, pixels of a screen of one size it has learned and keeps to whatever it is sent: it is told its picture has the size `told`, and the whole picture, whatever its size and shape, is `spans` wide and high in the points it writes.",
+    "effort": "How much the model reasons before it answers, in the words of an entry's `effort`: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. For a model whose own default thinks so long that a reply's tokens (`max_output_tokens`, 300) are used up before its first command. The general default is the provider's.",
+    "ask": "As the pointing model (a model in `session.hand.find`): the question it is asked about the picture, sent without other instructions. `{target}` is what to find, `{width}` and `{height}` the picture's size in pixels. The general default asks for `x y` or `none`.",
+    "answer": "As the pointing model: how its answer is read, a regular expression whose groups `x` and `y` are the point. The general default takes the first two numbers.",
+    "ask_extra": "As the pointing model: JSON merged into the request body of that question, after the entry's own `extra`. Its answer may take 64 tokens and a few seconds, so a model that reasons by default is told not to here.",
+    "instruction": "What an agent of this model is told after the instructions every model gets: for what they say too and it does not keep to. The general default is nothing.",
+    "lines": "Lines the model writes in a form of its own: `written`, a regular expression that finds the line or a part of it, and `read`, what stands in its place, with the expression's groups as `$1`, `$2`. Each goes over what the one before it left. A line is then carried out, and told back to the model, as the command it stands for; its text comes once the line is whole. For a small model that keeps to the commands' language but for some habits; only forms that a model was seen to write. The general default is none: a line is read as it is written.",
+    "costs": "Up to how many dollars a million tokens it writes a model costs little, and up to how many it is in the middle: for the words Settings has for it.",
+    "unfit": "What stands in the ids of models that cannot act on a screen step by step though they take pictures: Settings does not offer them.",
+    "models": "What this project says of single models, by the last part of the provider's id. `title`: what the user reads, where `prices.json` does not have the model. `live`: it is one that is talked with. `speed`: how quick its steps are, `fast`, `medium` or `slow`. `recommended`: it is on from the start, and Settings lists it first. `best_for`: what it is recommended for, in two to four words, in each language. `on`: it is on from the start all the same. `talk_costs`: of one that is talked with, what that costs: `says`, the prices a minute that its maker publishes, or that it is billed by use where the maker names none, and never a figure worked out here; `source` and `read`, where that stands and on which day it was read. Where the voice chosen for Live has no key, the first of those here that has one talks. `note`: a sentence for the user, in each language: its maker's own, where the maker has one.",
+    "cache_breakpoints": "`true` for a model whose prompt cache takes OpenAI's `prompt_cache_breakpoint`: its requests then mark what the next one repeats, and nothing else is cached. No field of an entry: one that has `prompt_cache_options` in its `extra` is sent as it says instead."
+  },
+  "costs": {"low": 6, "medium": 16},
+  "unfit": ["deep-research", "-image", "lyria", "embedding", "computer-use"],
+  "families": [
+    {
+      "family": "Gemini",
+      "match": ["gemini-"],
+      "sources": [
+        "gemini-3.8-flash points best on its own scale, from 0 to 1000, not in pixels."
+      ],
+      "points": {"scale": 1000}
+    },
+    {
+      "family": "DeepSeek Flash",
+      "match": ["deepseek-flash", "deepseek-v4"],
+      "sources": [
+        "deepseek-flash points best from 0 to 1000; its thinking is on by default at high effort, and delays the first command."
+      ],
+      "points": {"scale": 1000},
+      "effort": "none"
+    },
+    {
+      "family": "GPT-5.6 and later",
+      "match": ["gpt-5.6", "gpt-5.7", "gpt-5.8", "gpt-5.9", "gpt-6", "gpt-7", "gpt-8", "gpt-9"],
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/prompt-caching (explicit breakpoints: \"GPT-5.6 and later\")",
+        "https://openrouter.ai/docs/guides/best-practices/prompt-caching (the same through OpenRouter, in both of its forms)"
+      ],
+      "cache_breakpoints": true
+    },
+    {
+      "family": "Qwen4",
+      "match": ["qwen4"],
+      "sources": [
+        "Qwen4-35B-A3B reads a screen in 1280x720 pixels, and points best when it is told so. A \"no thinking\" line in its prompt costs it tasks: hence the effort `low`.",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B (it reasons at `high` unless told `xhigh`, `low` or `off`; nothing on how it writes points)",
+        "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (the effort in the request's `reasoning_effort`, where `none` is off)",
+        "https://www.alibabacloud.com/help/en/model-studio/vision (0 to 999 on both axes for Qwen3-VL and Qwen3.5 to 3.8, pixels of the resized picture for Qwen2.5-VL; Qwen4 is not named there, and the older models are not in this family)"
+      ],
+      "points": {"fixed": {"told": [1280, 720], "spans": [1280, 736]}},
+      "effort": "low",
+      "ask_extra": {"reasoning_effort": "none"}
+    },
+    {
+      "family": "Qwen3-VL",
+      "match": ["qwen3-vl"],
+      "sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/vision (0 to 999 on both axes)",
+        "qwen3-vl:8b and qwen3-vl:8b-instruct write points from 0 to 1000 whatever they are told. Each of `lines` is a form they write; `(click 320 244)` is the usual one of qwen3-vl:8b, which thinks before it writes and cannot be told not to."
+      ],
+      "points": {"scale": 1000},
+      "lines": [
+        {"written": "^\\(((?:click|double|triple|right|middle|move|hover|scroll|drag|type|press|wait|open) .*)\\)$", "read": "$1"},
+        {"written": "^\\(((?:click|double|triple|right) #\\d+ \"[^\"]*\")\\) (?:click|double|triple|right) \\d+ \\d+$", "read": "$1"},
+        {"written": "^\\((click|double|triple|right)\\) (\\d+ \\d+)$", "read": "$1 $2"},
+        {"written": "^\\((click \\d+ \\d+)\\) (type .*)$", "read": "$1\n$2"},
+        {"written": "^((?:\\([^()]*\\)\\s*)?type) \"([^\"]*)\"$", "read": "$1 $2"},
+        {"written": "^type #(\\d+) \"([^\"]+)\"$", "read": "type #$1 \"\" $2"}
+      ]
+    },
+    {
+      "family": "Holo 3.1",
+      "match": ["holo-3.1", "holo3.1", "holo3-1"],
+      "sources": [
+        "https://hub.hcompany.ai/models-api/element-localization (the question, its schema and the request's settings)",
+        "https://hub.hcompany.ai/models-api/build-an-agent/core-concepts (coordinates in [0, 1000])",
+        "https://huggingface.co/Hcompany/Holo-3.1-4B (chat_template.jinja: it reasons unless told not to)"
+      ],
+      "points": {"scale": 1000},
+      "ask": "Localize an element on the GUI image according to the provided target and output a click position.\n * You must output a valid JSON following the format: {\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":1000,\"description\":\"X coordinate as integer in [0, 1000]\"},\"y\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":1000,\"description\":\"Y coordinate as integer in [0, 1000]\"}},\"required\":[\"x\",\"y\"]}\n Your target is:\n{target}",
+      "answer": "\"x\"\\s*:\\s*(?<x>\\d+)\\s*,\\s*\"y\"\\s*:\\s*(?<y>\\d+)",
+      "ask_extra": {
+        "temperature": 0.0,
+        "chat_template_kwargs": {"enable_thinking": false},
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "integer", "minimum": 0, "maximum": 1000, "description": "X coordinate as integer in [0, 1000]"},
+              "y": {"type": "integer", "minimum": 0, "maximum": 1000, "description": "Y coordinate as integer in [0, 1000]"}
+            },
+            "required": ["x", "y"]
+          }
+        }
+      }
+    },
+    {
+      "family": "Holo 4",
+      "match": ["holo4", "holo-4"],
+      "sources": [
+        "https://hub.hcompany.ai/models-api/build-an-agent/core-concepts (coordinates in [0, 1000]; thinking on for agents, off and temperature 0 for a single question)",
+        "Holo4 points best on its own scale, from 0 to 1000. With a little thinking (`low`) it keeps its way in tasks of several steps, and `thinking_budget_tokens`, which llama.cpp takes, keeps a reply from thinking until its tokens are used up. `instruction` says again what it is told already and does not keep to by itself. Each of `lines` is a form it writes: most of all it puts what it types in quotes, and tells in brackets what it sees at its point, not the control's label."
+      ],
+      "points": {"scale": 1000},
+      "effort": "low",
+      "extra": {"thinking_budget_tokens": 300},
+      "ask_extra": {"reasoning_effort": "none", "temperature": 0.0},
+      "instruction": "Every control in the list is acted on by its number and name, never by a point: `click #12 \"Pause\"`. To fill a box write one line, which clicks it and takes the place of what it holds: `type #5 \"Search\" weather in Austin\\n`, or `type #5 \"\" weather in Austin\\n` when the box has no name. Write X Y only for what the list does not have.",
+      "lines": [
+        {"written": "^`([^`]+)`$", "read": "$1"},
+        {"written": "^((?:\\([^()]*\\)\\s*)?(?:type|say|ask|remember|done|fail)) \"([^\"]*)\"$", "read": "$1 $2"},
+        {"written": "^((?:\\([^()]*\\)\\s*)?type #\\d+ \"[^\"]*\") \"([^\"]*)\"$", "read": "$1 $2"},
+        {"written": "^\\(type \"([^\"]*)\"\\)$", "read": "type $1"},
+        {"written": "^\\(((?:click|double|triple|right) #\\d+(?: \"[^\"]*\")?)\\)$", "read": "$1"},
+        {"written": "^((?i:click|double|triple|right) #\\d+ \"[^\"]*\")\\.$", "read": "$1"},
+        {"written": "^\\(type #(\\d+)\\)\\s*type (.*)$", "read": "type #$1 \"\" $2"},
+        {"written": "^(?:\\([^()]*\\)\\s*)?type #(\\d+) \"([^\"]+)\"$", "read": "type #$1 \"\" $2"},
+        {"written": "^\\([^()]*\\)\\s*((?:click|double|triple|right|middle|move|hover|scroll|mousedown|mouseup|drag) \\d+[ ,].*)$", "read": "$1"},
+        {"written": "^\\(?wait (\\d+) ?ms\\)?$", "read": "wait $1"},
+        {"written": "\\\\r\\\\n", "read": "\\n"}
+      ]
+    },
+    {
+      "family": "UI-TARS 1.5",
+      "match": ["ui-tars-1.5"],
+      "sources": [
+        "https://github.com/bytedance/UI-TARS/blob/main/codes/ui_tars/prompt.py (GROUNDING_DOUBAO, the question)",
+        "https://github.com/bytedance/UI-TARS/blob/main/README_coordinates.md (smart_resize: pixels of the picture resized to multiples of 28; its limits, 100 to 16384 times 28x28 pixels, matter only for pictures smaller or larger than those)",
+        "https://github.com/bytedance/UI-TARS/blob/main/codes/ui_tars/action_parser.py (both forms of the answer: start_box='(x,y)' and point='<point>x y</point>')",
+        "https://github.com/bytedance/UI-TARS/blob/main/README_deploy.md (temperature 0)"
+      ],
+      "points": {"multiple_of": 28},
+      "ask": "You are a GUI agent. You are given a task and your action history, with screenshots. You need to perform the next action to complete the task. \n\n## Output Format\n\nAction: ...\n\n\n## Action Space\nclick(point='<point>x1 y1</point>'')\n\n## User Instruction\nClick \"{target}\"",
+      "answer": "click\\(\\w+='\\D*(?<x>\\d+)\\D+(?<y>\\d+)",
+      "ask_extra": {"temperature": 0.0}
+    }
+  ],
+  "models": [
+    {
+      "ids": ["gpt-6.1-terra"],
+      "speed": "fast",
+      "recommended": true,
+      "best_for": {"en": "Recommended as main model", "zh-Hans": "推荐用作主模型", "es": "Recomendado como modelo principal", "ja": "メインモデルにおすすめ", "fr": "Recommandé comme modèle principal", "pt-BR": "Recomendado como modelo principal", "de": "Als Hauptmodell empfohlen", "zh-Hant": "推薦作為主模型", "ko": "주 모델로 추천", "ru": "Рекомендуем как главную модель"},
+      "note": {"en": "Efficient model that excels at visual understanding and computer use.", "zh-Hans": "高效的模型，擅长看懂画面和操作电脑。", "es": "Modelo eficiente que destaca en comprensión visual y uso del ordenador.", "ja": "視覚的な理解とコンピュータ操作に優れた、効率的なモデル。", "fr": "Modèle efficace, excellent en compréhension visuelle et en utilisation de l’ordinateur.", "pt-BR": "Modelo eficiente que se destaca em compreensão visual e uso do computador.", "de": "Effizientes Modell, besonders stark im Verstehen von Bildern und im Bedienen des Computers.", "zh-Hant": "高效率的模型，擅長視覺理解和操作電腦。", "ko": "시각적 이해와 컴퓨터 사용에 뛰어난 효율적인 모델.", "ru": "Эффективная модель, сильная в понимании изображений и управлении компьютером."}
+    },
+    {
+      "ids": ["gpt-6.2-sol"],
+      "speed": "medium",
+      "recommended": true,
+      "best_for": {"en": "Recommended for policies", "zh-Hans": "推荐用于写策略", "es": "Recomendado para estrategias", "ja": "戦略におすすめ", "fr": "Recommandé pour les stratégies", "pt-BR": "Recomendado para estratégias", "de": "Für Strategien empfohlen", "zh-Hant": "推薦用於策略", "ko": "전략용으로 추천", "ru": "Рекомендуем для стратегий"},
+      "note": {"en": "Fast, go-to model for coding and everyday work.", "zh-Hans": "速度快，写代码和日常工作的首选。", "es": "Modelo rápido, el preferido para programar y para el trabajo diario.", "ja": "コーディングや日常の作業に最適な、高速な定番モデル。", "fr": "Modèle rapide, de référence pour le code et le travail de tous les jours.", "pt-BR": "Rápido, o modelo de referência para programação e trabalho do dia a dia.", "de": "Schnell, die erste Wahl fürs Programmieren und die tägliche Arbeit.", "zh-Hant": "快速，寫程式和日常工作的首選模型。", "ko": "코딩과 일상 업무에 가장 먼저 쓰는 빠른 모델.", "ru": "Быстрая модель, первый выбор для кода и повседневной работы."}
+    },
+    {
+      "ids": ["gpt-6.3-astra"],
+      "speed": "slow",
+      "note": {"en": "OpenAI's most capable and intuitive model.", "zh-Hans": "OpenAI 能力最强、最懂你意思的模型。", "es": "El modelo más capaz e intuitivo de OpenAI.", "ja": "OpenAIの中で最も高性能で、最も直感的なモデル。", "fr": "Le modèle le plus performant et le plus intuitif d’OpenAI.", "pt-BR": "O modelo mais capaz e intuitivo da OpenAI.", "de": "Das leistungsfähigste und intuitivste Modell von OpenAI.", "zh-Hant": "OpenAI 能力最強、最直覺的模型。", "ko": "OpenAI에서 가장 유능하고 직관적인 모델.", "ru": "Самая мощная и интуитивная модель OpenAI."}
+    },
+    {
+      "ids": ["gemini-live-1"],
+      "title": "Gemini Live 1",
+      "live": true,
+      "speed": "fast",
+      "recommended": true,
+      "talk_costs": {"says": {"en": "Google's prices a minute: hearing $0.005, seeing about $0.015 (one picture a second), speaking $0.018", "zh-Hans": "Google 定价，每分钟：听 $0.005，看屏幕约 $0.015（每秒 1 张），说话 $0.018", "es": "Precios de Google por minuto: escuchar $0.005, ver unos $0.015 (una imagen por segundo), hablar $0.018", "ja": "Googleの1分あたりの料金：聞き取り$0.005、画面の読み取り約$0.015（1秒に1枚）、発話$0.018", "fr": "Tarifs de Google à la minute : écouter 0,005 $, voir environ 0,015 $ (une image par seconde), parler 0,018 $", "pt-BR": "Preços do Google por minuto: ouvir US$ 0,005, ver cerca de US$ 0,015 (uma imagem por segundo), falar US$ 0,018", "de": "Preise von Google pro Minute: Hören 0,005 $, Sehen etwa 0,015 $ (ein Bild pro Sekunde), Sprechen 0,018 $", "zh-Hant": "Google 的每分鐘價格：聽 $0.005，看約 $0.015（每秒一張圖），說 $0.018", "ko": "Google의 분당 요금: 듣기 $0.005, 보기 약 $0.015(초당 이미지 한 장), 말하기 $0.018", "ru": "Цены Google за минуту: слушать — $0.005, видеть — около $0.015 (один снимок в секунду), говорить — $0.018"}, "source": "https://aistudio.google.com/docs/pricing", "read": "2026-12-25"},
+      "note": {"en": "Realtime voice for Live, billed while Live is on", "zh-Hans": "Live 用的实时语音模型，Live 开着就计费", "zh-Hant": "Live 用的即時語音，Live 開啟期間計費", "ja": "Live用のリアルタイム音声、Liveがオンの間は課金", "ko": "Live용 실시간 음성, Live가 켜져 있는 동안 요금 청구", "es": "Voz en tiempo real para Live, se cobra mientras Live está activado", "fr": "Voix en temps réel pour Live, facturée tant que Live est activé", "de": "Echtzeitstimme für Live, berechnet, solange Live an ist", "pt-BR": "Voz em tempo real para o Live, cobrada enquanto ele está ativado", "ru": "Голос в реальном времени для Live, плата идёт, пока Live включён"}
+    },
+    {
+      "ids": ["gpt-realtime-2.1"],
+      "live": true,
+      "on": true,
+      "talk_costs": {"says": {"en": "Billed by use", "zh-Hans": "按用量计费", "es": "Se cobra por uso", "ja": "従量課金", "fr": "Facturé à l’usage", "pt-BR": "Cobrado pelo uso", "de": "Abrechnung nach Verbrauch", "zh-Hant": "依用量計費", "ko": "쓴 만큼 청구", "ru": "Оплата по расходу"}, "source": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1", "read": "2026-12-25"}
+    },
+    {
+      "ids": ["gpt-realtime-2.1-mini"],
+      "live": true,
+      "on": true,
+      "talk_costs": {"says": {"en": "Billed by use", "zh-Hans": "按用量计费", "es": "Se cobra por uso", "ja": "従量課金", "fr": "Facturé à l’usage", "pt-BR": "Cobrado pelo uso", "de": "Abrechnung nach Verbrauch", "zh-Hant": "依用量計費", "ko": "쓴 만큼 청구", "ru": "Оплата по расходу"}, "source": "https://developers.openai.com/api/docs/pricing", "read": "2026-12-25"}
+    },
+    {"ids": ["gemini-4-neon"], "speed": "fast", "recommended": true, "best_for": {"en": "Recommended as main model", "zh-Hans": "推荐用作主模型", "es": "Recomendado como modelo principal", "ja": "メインモデルにおすすめ", "fr": "Recommandé comme modèle principal", "pt-BR": "Recomendado como modelo principal", "de": "Als Hauptmodell empfohlen", "zh-Hant": "推薦作為主模型", "ko": "주 모델로 추천", "ru": "Рекомендуем как главную модель"}},
+    {"ids": ["gemini-helium"], "speed": "fast"},
+    {"ids": ["gemini-3.6-flash"], "speed": "fast", "on": true},
+    {"ids": ["claude-haiku-5-5", "claude-haiku-5.5"], "speed": "fast", "recommended": true, "best_for": {"en": "Recommended as main model", "zh-Hans": "推荐用作主模型", "es": "Recomendado como modelo principal", "ja": "メインモデルにおすすめ", "fr": "Recommandé comme modèle principal", "pt-BR": "Recomendado como modelo principal", "de": "Als Hauptmodell empfohlen", "zh-Hant": "推薦作為主模型", "ko": "주 모델로 추천", "ru": "Рекомендуем как главную модель"}},
+    {"ids": ["claude-sonnet-5-5"], "speed": "medium", "on": true}
+  ]
+}

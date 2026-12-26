@@ -1,0 +1,15 @@
+{
+  "models": [
+    {"name": "worker", "provider": "openai_chat", "model": "worker", "base_url": "http://127.0.0.1:8123/v1",
+     "limits": {"first_ms": 5000, "idle_ms": 5000, "total_ms": 20000}},
+    {"name": "coach", "provider": "openai_chat", "model": "coach", "base_url": "http://127.0.0.1:8123/v1",
+     "limits": {"first_ms": 5000, "idle_ms": 5000, "total_ms": 20000}},
+    {"name": "judge", "provider": "openai_chat", "model": "judge", "base_url": "http://127.0.0.1:8123/v1",
+     "limits": {"first_ms": 5000, "idle_ms": 5000, "total_ms": 20000}},
+    {"name": "finder", "provider": "openai_chat", "model": "finder", "base_url": "http://127.0.0.1:8123/v1",
+     "limits": {"first_ms": 5000, "idle_ms": 5000, "total_ms": 20000}}
+  ],
+  "session": {
+    "team": "one-model@one_model.py"
+  }
+}

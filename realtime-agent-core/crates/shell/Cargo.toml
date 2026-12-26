@@ -1,0 +1,54 @@
+[package]
+name = "ra-shell"
+description = "What a shell of the core's own language is made of beside the system it runs on: frames, actions, questions, the talk key and the pages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The model's voice comes as text in a command of the core's.
+base64 = "0.23"
+bytes = "1"
+dirs = "6"
+jiff = "1"
+ra-core.workspace = true
+ra-embed.workspace = true
+ra-model.workspace = true
+ra-protocol.workspace = true
+ra-settings.workspace = true
+ra-speech.workspace = true
+ra-words.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# A text is cut between characters as people count them.
+unicode-segmentation = "1"
+# Signs that nobody sees, which a page's editor puts into a text.
+icu_properties = "2"
+# A frame is made as small as the core asks and encoded; both run on every frame. The encoder is
+# the core's own too, and with its `simd` feature here the core's pictures would come out in other
+# bytes than on a Mac.
+fast_image_resize = "5"
+jpeg-encoder = "0.7"
+# Chinese in simplified characters or in traditional ones, by words and not by characters.
+ferrous-opencc = "0.4"
+# How much room the disk has for a speech model.
+fs4 = { version = "1", default-features = false, features = ["sync"] }
+# Whether there is a newer version of the app.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+# Live's own voice out of what the microphone hears: WebRTC's echo canceller, in Rust.
+sonora = "0.3"
+# What the microphone gives, at the speech models' rate.
+rubato = "5"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync"] }
+# A configuration to take to another computer is one file.
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+
+[target.'cfg(windows)'.dependencies]
+# A pipe that only this user can open.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Threading",
+] }

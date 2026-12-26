@@ -1,0 +1,28 @@
+{
+  "class": "single",
+  "version": 1,
+  "title": {"en": "Three vote on each action", "zh-Hans": "三个模型给每一步投票", "zh-Hant": "三個模型為每個操作投票", "ja": "操作ごとに3つで投票", "ko": "동작마다 셋이 투표", "es": "Tres votan cada acción", "fr": "Trois votent sur chaque action", "de": "Drei stimmen über jede Aktion ab", "pt-BR": "Três votam em cada ação", "ru": "Три голосуют за каждое действие"},
+  "info": {
+    "en": "Two of them have to agree before it is done. Two are the same model, told to look at different things.",
+    "zh-Hans": "两票通过才做。其中两个是同一个模型，看的东西不同。",
+    "zh-Hant": "兩票同意才會做。其中兩個是同一個模型，負責看不同的東西。",
+    "ja": "2つが賛成すると実行します。うち2つは同じモデルで、見るところが違います。",
+    "ko": "둘이 동의해야 실행해요. 그중 둘은 같은 모델이고, 서로 다른 것을 봐요.",
+    "es": "Dos tienen que estar de acuerdo antes de hacerla. Dos son el mismo modelo, que mira cosas distintas.",
+    "fr": "Deux doivent être d’accord avant qu’elle soit faite. Deux sont le même modèle, chargé de regarder des choses différentes.",
+    "de": "Zwei müssen zustimmen, bevor sie ausgeführt wird. Zwei sind dasselbe Modell, das auf Verschiedenes achtet.",
+    "pt-BR": "Dois precisam concordar antes de ser feita. Dois são o mesmo modelo, olhando coisas diferentes.",
+    "ru": "Чтобы его выполнить, нужны два голоса. Две из них — одна и та же модель, но смотрят на разное."
+  },
+  "params": {"fast": "planner"},
+  "hand": {
+    "check": {
+      "ask": [
+        "reader",
+        {"model": "reader", "name": "recipient", "instruction": "Check who it is sent to."},
+        {"model": "decider", "name": "strict", "instruction": "Say yes only when you are sure."}
+      ],
+      "votes": 2
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "claude_code",
+    "name": "Claude Code",
+    "install": "npm install -g @anthropic-ai/claude-code",
+    "command": "claude",
+    "connector": { "npm": "@agentclientprotocol/claude-agent-acp", "told_by": "CLAUDE_CODE_EXECUTABLE", "node": 22 },
+    "mode": "default",
+    "about": "writes and runs scripts, searches a repository, changes files",
+    "source": "https://github.com/agentclientprotocol/claude-agent-acp",
+    "checked": "version 0.119.2, with real jobs on Linux"
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "install": "npm install -g @openai/codex",
+    "command": "codex",
+    "connector": { "npm": "@agentclientprotocol/codex-acp", "told_by": "CODEX_PATH", "node": 22 },
+    "mode": "workspace-write",
+    "about": "writes and runs scripts, searches a repository, changes files",
+    "source": "https://github.com/agentclientprotocol/codex-acp",
+    "checked": "version 2.17.0, with real jobs on Linux"
+  },
+  {
+    "id": "gemini_cli",
+    "name": "Gemini CLI",
+    "install": "npm install -g @google/gemini-cli",
+    "command": "gemini --acp",
+    "mode": "",
+    "about": "writes and runs scripts, searches a repository, changes files",
+    "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/acp-mode.md",
+    "checked": "version 0.74.1"
+  },
+  {
+    "id": "qwen_code",
+    "name": "Qwen Code",
+    "install": "npm install -g @qwen-code/qwen-code",
+    "command": "qwen --acp",
+    "mode": "",
+    "about": "writes and runs scripts, searches a repository, changes files",
+    "source": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/integration-zed.md",
+    "checked": "version 0.30.9"
+  }
+]

@@ -1,0 +1,38 @@
+[package]
+name = "ra-core"
+description = "The part that decides: tasks, agents, who may act, records"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-cli-agent.workspace = true
+ra-commands.workspace = true
+ra-model.workspace = true
+ra-policy.workspace = true
+ra-protocol.workspace = true
+ra-words.workspace = true
+bytes = "1"
+# A policy's steps, where they are kept (`src/records/steps.rs`).
+flate2 = "1"
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+# Encodes the contact sheet of `recent` (`src/sheet.rs`).
+jiff = "1"
+jpeg-encoder = { version = "0.7", default-features = false, features = ["std"] }
+# Reads a pointing model's answer in the form its configuration gives.
+regex-lite = "0.1"
+serde.workspace = true
+# `raw_value`: a configuration that is edited keeps the text of all that is not changed.
+serde_json = { workspace = true, features = ["raw_value"] }
+# Names the place of a mistake in a team's file that was imported.
+serde_path_to_error = "0.1"
+# A file of the user's is written beside the old one first (`src/classes/files.rs`).
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+# Which letters are drawn alike, for text read off the picture (`src/reading.rs`).
+unicode-security = "0.1"
+# The words of a text in any script, to tell what of the user's memory fits a task (`src/memory.rs`).
+unicode-segmentation = "1"
+# Decodes the frames that go on the contact sheet of `recent`.
+zune-jpeg = "0.5"

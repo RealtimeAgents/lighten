@@ -1,0 +1,1 @@
+{"class": "vote@vote.py", "version": 1, "params": {"worker": "worker", "judges": ["judge"]}}

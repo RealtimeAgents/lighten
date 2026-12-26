@@ -1,0 +1,20 @@
+{
+  "about": {
+    "file": "What a voice session with OpenAI's Realtime API (`provider`: `openai_live`) is set up with. An entry of `models` in the app's configuration changes any of it with `extra`, which is merged over `session`; `null` there turns a thing off.",
+    "session": "Fields of the API's `session.update`. `audio.input.transcription`: the model that writes down what the user says; the voice model hears them itself. `audio.output.voice`: OpenAI names `marin` and `cedar` as its best. `truncation`: once the talk is longer than `post_instructions` tokens its older half goes, all at once, because what stays the same is read from the cache at a fraction of the price; the limits are those of Gemini Live's sessions here. When the user has finished speaking is left to the API's own setting (`audio.input.turn_detection`).",
+    "transcription_usd_per_minute": "What a minute of speech costs to write down, by the model that does it. One that is not here, or is paid by tokens, is not counted.",
+    "sources": "developers.openai.com: api/docs/guides/realtime-conversations (voices, pictures, interruptions, 60 minutes at most), api/reference/resources/realtime/client-events (the fields), api/docs/guides/voice-latency-cost (truncation, how it is billed), api/docs/pricing (gpt-transcribe, gpt-realtime-whisper)."
+  },
+  "session": {
+    "audio": {
+      "input": {"transcription": {"model": "gpt-transcribe"}},
+      "output": {"voice": "marin"}
+    },
+    "truncation": {
+      "type": "retention_ratio",
+      "retention_ratio": 0.5,
+      "token_limits": {"post_instructions": 32000}
+    }
+  },
+  "transcription_usd_per_minute": {"gpt-transcribe": 0.0045, "gpt-realtime-whisper": 0.017}
+}

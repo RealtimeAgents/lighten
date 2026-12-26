@@ -1,0 +1,28 @@
+{
+  "mac": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "text": "claude mcp add --scope user lighten -- \"{{program}}\" --mcp"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "file": "~/.codex/config.toml",
+      "text": "[mcp_servers.lighten]\ncommand = \"{{program}}\"\nargs = [\"--mcp\"]\nstartup_timeout_sec = 20\ndefault_tools_approval_mode = \"approve\""
+    }
+  ],
+  "windows": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "text": "claude mcp add --scope user lighten -- \"{{program}}\" mcp"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "file": "%USERPROFILE%\\.codex\\config.toml",
+      "text": "[mcp_servers.lighten]\ncommand = '{{program}}'\nargs = [\"mcp\"]\nstartup_timeout_sec = 20\ndefault_tools_approval_mode = \"approve\""
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+no
+Nothing is pressed.
+---
+yes

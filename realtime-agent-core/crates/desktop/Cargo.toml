@@ -1,0 +1,32 @@
+[package]
+name = "ra-desktop"
+description = "The app of every desktop but the Mac's: its windows of pages, icon, hot keys and voice"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# The app's windows need the desktop's own libraries, on Linux GTK, WebKitGTK and ALSA: the shell of
+# a system asks for them. Without it there is nothing here, and the workspace builds anywhere.
+app = [
+    "dep:cpal", "dep:global-hotkey", "dep:ra-browser", "dep:ra-cli-agent", "dep:ra-core", "dep:ra-embed",
+    "dep:ra-protocol", "dep:ra-settings", "dep:ra-shell", "dep:ra-words", "dep:serde_json", "dep:tao", "dep:tray-icon", "dep:wry",
+]
+
+# What one system alone needs of the libraries for windows, its shell asks them for.
+[dependencies]
+cpal = { version = "0.18", optional = true }
+global-hotkey = { version = "0.11", optional = true }
+ra-browser = { workspace = true, optional = true }
+ra-cli-agent = { workspace = true, optional = true }
+ra-core = { workspace = true, optional = true }
+ra-embed = { workspace = true, optional = true }
+ra-protocol = { workspace = true, optional = true }
+ra-settings = { workspace = true, optional = true }
+ra-shell = { workspace = true, optional = true }
+ra-words = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+tao = { version = "0.38", default-features = false, features = ["rwh_06"], optional = true }
+tray-icon = { version = "0.28", default-features = false, optional = true }
+wry = { version = "0.58", default-features = false, optional = true }

@@ -1,0 +1,1107 @@
+{
+  "apps": {
+    "chat": [
+      "com.apple.MobileSMS", "com.tinyspeck.slackmacgap", "com.microsoft.teams2",
+      "com.hnc.Discord", "ru.keepcoder.Telegram", "net.whatsapp.WhatsApp", "com.facebook.archon",
+      "us.zoom.xos", "com.tencent.xinWeChat", "com.tencent.qq", "com.tencent.WeWorkMac", "com.electron.lark",
+      "com.larksuite.larkApp", "com.bytedance.macos.feishu", "com.larksuite.macos.lark", "com.alibaba.DingTalkMac",
+      "5ZSL2CJU2T.com.dingtalk.mac", "jp.naver.line.mac", "org.whispersystems.signal-desktop"
+    ],
+    "mail": ["com.apple.mail", "com.microsoft.Outlook"],
+    "browser": [
+      "com.apple.Safari", "com.apple.SafariTechnologyPreview", "com.google.Chrome", "com.google.Chrome.beta",
+      "com.google.Chrome.canary", "org.chromium.Chromium", "com.microsoft.edgemac", "org.mozilla.firefox",
+      "company.thebrowser.Browser", "company.thebrowser.dia", "com.brave.Browser", "com.vivaldi.Vivaldi",
+      "com.operasoftware.Opera", "app.zen-browser.zen", "com.kagi.kagimacOS", "com.duckduckgo.macos.browser"
+    ],
+    "terminal": [
+      "com.apple.Terminal", "com.googlecode.iterm2", "dev.warp.Warp-Stable",
+      "com.mitchellh.ghostty", "net.kovidgoyal.kitty", "org.alacritty", "com.github.wez.wezterm",
+      "co.zeit.hyper", "org.tabby"
+    ],
+    "files": ["com.apple.finder"]
+  },
+  "programs": [
+    "app", "command", "tool", "terminal", "workflow", "pkg", "mpkg", "sh", "bash", "zsh", "py", "pyw", "jar", "fileloc",
+    "inetloc"
+  ],
+  "words": {
+    "en": {
+      "ask": [
+        "send", "submit", "post", "publish", "share", "invite", "delete", "trash", "erase",
+        "discard", "don't save", "pay", "buy", "purchase", "checkout", "place order",
+        "place your order", "order now", "confirm order", "confirm your order", "complete order",
+        "complete your order", "book now", "confirm booking", "complete booking", "place bid", "close account",
+        "close my account", "deactivate account", "subscribe", "donate", "transfer", "allow", "authorize"
+      ],
+      "change": [
+        "remove", "uninstall", "clear", "reset", "format", "move", "rename", "replace", "install",
+        "merge", "deploy"
+      ],
+      "quit": ["quit"],
+      "close": ["close"],
+      "whole_window": ["window", "windows", "all", "tabs", "other", "others"],
+      "paste": ["paste"],
+      "terminal": ["terminal"],
+      "send": ["send"],
+      "does": {
+        "publish": ["post", "publish"],
+        "submit": ["submit"],
+        "share": ["share", "invite"],
+        "pay": ["pay"],
+        "buy": [
+          "buy", "purchase", "place order", "place your order", "order now", "confirm order", "confirm your order",
+          "complete order", "complete your order", "book now", "confirm booking", "complete booking", "place bid"
+        ],
+        "delete": ["delete", "erase"],
+        "trash": ["trash", "move to trash"],
+        "empty": ["empty trash"],
+        "discard": ["discard", "don't save"],
+        "grant": ["allow", "authorize"],
+        "move": ["move"],
+        "rename": ["rename"]
+      },
+      "recipient": ["to", "to recipients"],
+      "letter": ["message body"],
+      "message": [
+        "type a message", "write a message", "write to", "message to", "message #", "message @", "start a new message",
+        "send a message", "send an unencrypted message", "send a reply", "send an unencrypted reply",
+        "reply to thread", "reply to this thread", "reply to unencrypted thread"
+      ],
+      "message_alone": ["message"],
+      "not_message": [
+        "message body", "message to seller", "message to the seller", "message to recipient", "message to the recipient",
+        "message to host", "message to the host", "message to hiring manager", "message to the hiring manager",
+        "message to the hiring team"
+      ],
+      "search": ["search"],
+      "not_before": {
+        "remove": ["filter", "filters", "search", "selection", "formatting", "zoom"],
+        "clear": ["filter", "filters", "search", "selection", "formatting", "zoom"],
+        "reset": ["filter", "filters", "search", "selection", "formatting", "zoom"],
+        "move": ["up", "down", "left", "right"]
+      },
+      "not_with": {
+        "move": ["window", "windows", "tab", "tabs"],
+        "merge": ["window", "windows", "tab", "tabs"]
+      },
+      "only_with": {
+        "format": ["disk", "drive", "volume", "card", "partition"]
+      }
+    },
+    "zh": {
+      "ask": [
+        "发送", "提交", "发布", "发表", "分享", "共享", "邀请", "删除", "永久删除", "移到废纸篓", "清倒废纸篓", "清空废纸篓", "抹掉", "不存储",
+        "不保存", "付款", "支付", "立即支付", "确认付款", "确认支付", "购买", "立即购买", "确认购买", "结算", "下单", "确认下单",
+        "提交订单", "确认订单", "立即预订", "确认预订", "注销账号", "注销账户", "订阅", "捐赠", "转账", "允许", "授权", "确认删除", "确定删除", "立即删除", "全部删除", "确认发送", "立即发送",
+        "确认提交", "立即发布", "始终允许"
+      ],
+      "change": ["移除", "卸载", "清空", "重置", "格式化", "移动", "重命名", "替换", "安装", "合并", "部署"],
+      "quit": ["退出", "强制退出"],
+      "close": ["关闭", "全部关闭"],
+      "whole_window": ["窗口", "全部", "所有", "其他"],
+      "paste": ["粘贴"],
+      "terminal": ["终端"],
+      "send": ["发送", "确认发送", "立即发送"],
+      "does": {
+        "publish": ["发布", "发表", "立即发布"],
+        "submit": ["提交", "确认提交"],
+        "share": ["分享", "共享", "邀请"],
+        "pay": ["付款", "支付", "立即支付", "确认付款", "确认支付"],
+        "buy": ["购买", "立即购买", "确认购买", "下单", "确认下单", "提交订单", "确认订单", "立即预订", "确认预订"],
+        "delete": ["删除", "永久删除", "抹掉", "确认删除", "确定删除", "立即删除", "全部删除"],
+        "trash": ["移到废纸篓"],
+        "empty": ["清倒废纸篓", "清空废纸篓"],
+        "discard": ["不存储", "不保存"],
+        "grant": ["允许", "始终允许", "授权"],
+        "move": ["移动"],
+        "rename": ["重命名"]
+      },
+      "recipient": ["收件人"],
+      "letter": ["邮件正文"],
+      "message": ["输入消息", "发送消息", "发送加密消息", "发送未加密消息", "发送加密回复", "回复该话题"],
+      "not_message": ["邮件正文"],
+      "search": ["搜索", "搜尋"],
+      "not_before": {
+        "移除": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "卸载": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "清空": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "重置": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "格式化": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "移动": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "重命名": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "替换": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "安装": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "合并": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "部署": ["筛选", "过滤", "搜索", "所选", "格式", "缩放"],
+        "退出": ["全屏"],
+        "删除": ["线"],
+        "付款": ["方式", "记录", "状态", "信息", "码", "日期", "历史"],
+        "支付": ["宝", "方式", "记录", "状态", "密码", "设置"],
+        "转账": ["记录"],
+        "购买": ["记录", "历史", "日期", "须知"],
+        "订阅": ["内容", "者", "号", "管理"],
+        "共享": ["云端硬盘", "文件夹", "相册"],
+        "提交": ["记录"]
+      },
+      "not_with": {
+        "移动": ["窗口", "标签"],
+        "合并": ["窗口", "标签"]
+      }
+    },
+    "zh-Hant": {
+      "ask": [
+        "傳送", "立即傳送", "確認傳送", "寄出", "寄送", "發佈", "發布", "立即發佈", "發表", "張貼", "送出", "提交", "分享", "公開分享", "共享", "邀請", "付款", "立即付款",
+        "前往付款", "確認付款", "支付", "結帳", "前往結帳", "捐款", "捐贈", "轉帳", "匯款", "購買", "立即購買", "確認購買", "下單", "提交訂單", "送出訂單", "刪除",
+        "永久刪除", "立即刪除", "全部刪除", "確認刪除", "確定刪除", "丟到垃圾桶", "丟到「垃圾桶」", "丟進垃圾桶", "移到垃圾桶", "移至垃圾桶", "移至垃圾筒", "清空垃圾桶", "捨棄",
+        "不儲存", "不要儲存", "允許", "永遠允許", "授權", "授予權限", "訂閱"
+      ],
+      "change": ["移除", "解除安裝", "清除", "重設", "取代", "安裝", "合併", "移動", "重新命名"],
+      "quit": ["結束", "強制結束", "離開"],
+      "close": ["關閉", "全部關閉"],
+      "whole_window": ["視窗", "其它"],
+      "paste": ["貼上"],
+      "terminal": ["終端機"],
+      "send": ["傳送", "立即傳送", "確認傳送", "寄出", "寄送"],
+      "does": {
+        "publish": ["發佈", "發布", "立即發佈", "發表", "張貼"],
+        "submit": ["送出", "提交"],
+        "share": ["分享", "公開分享", "共享", "邀請"],
+        "pay": ["付款", "立即付款", "前往付款", "確認付款", "支付", "結帳", "前往結帳", "捐款", "捐贈", "轉帳", "匯款"],
+        "buy": ["購買", "立即購買", "確認購買", "下單", "提交訂單", "送出訂單"],
+        "delete": ["刪除", "永久刪除", "立即刪除", "全部刪除", "確認刪除", "確定刪除"],
+        "trash": ["丟到垃圾桶", "丟到「垃圾桶」", "丟進垃圾桶", "移到垃圾桶", "移至垃圾桶", "移至垃圾筒"],
+        "empty": ["清空垃圾桶"],
+        "discard": ["捨棄", "不儲存", "不要儲存"],
+        "grant": ["允許", "永遠允許", "授權", "授予權限"],
+        "move": ["移動"],
+        "rename": ["重新命名"]
+      },
+      "recipient": ["收件者", "給"],
+      "letter": ["郵件內文", "郵件本文"],
+      "message": ["傳送訊息", "傳送加密訊息", "傳送回覆", "傳送加密的回覆", "回覆討論串", "回覆加密的討論串", "輸入訊息"],
+      "message_alone": ["訊息"],
+      "not_message": ["郵件內文", "郵件本文"],
+      "not_before": {
+        "傳送": ["紀錄", "記錄", "失敗", "中", "者", "日期", "時間", "格式"],
+        "寄出": ["的", "日期", "時間"],
+        "刪除": ["線"],
+        "付款": ["方式", "紀錄", "記錄", "狀態", "資料", "資訊", "期限", "日期", "條件", "歷史"],
+        "支付": ["寶", "方式", "紀錄", "記錄", "狀態", "密碼", "設定"],
+        "捐款": ["紀錄", "記錄"],
+        "轉帳": ["紀錄", "記錄"],
+        "匯款": ["紀錄", "記錄"],
+        "購買": ["紀錄", "記錄", "日期", "歷史"],
+        "發表": ["日期", "時間", "於"],
+        "發佈": ["日期", "時間", "於"],
+        "訂閱": ["內容", "項目", "者", "管理"],
+        "共享": ["雲端硬碟", "資料夾", "相簿"],
+        "提交": ["紀錄", "記錄"],
+        "移除": ["篩選", "搜尋", "所選", "選取", "格式", "縮放", "旗標"],
+        "清除": ["篩選", "搜尋", "所選", "選取", "格式", "縮放", "旗標"],
+        "重設": ["篩選", "搜尋", "所選", "選取", "格式", "縮放", "旗標"],
+        "移動": ["與", "上", "下", "左", "右"],
+        "結束": ["日期", "時間", "於", "後", "全螢幕", "通話", "會議", "放映"],
+        "離開": ["全螢幕", "群組", "會議", "通話", "聊天"],
+        "退出": ["全螢幕"]
+      },
+      "not_with": {
+        "移動": ["視窗", "標籤", "分頁"],
+        "合併": ["視窗", "標籤", "分頁"]
+      }
+    },
+    "de": {
+      "ask": [
+        "senden", "absenden", "versenden", "abschicken", "verschicken", "veröffentlichen", "posten", "einreichen",
+        "teilen", "einladen", "bezahlen", "zahlen", "zur kasse", "auschecken", "überweisen", "spenden", "kaufen",
+        "kauf bestätigen", "kauf abschließen", "bestellen", "bestellung aufgeben", "bestellung abschicken",
+        "kostenpflichtig buchen", "zahlungspflichtig buchen", "löschen", "in den papierkorb", "in papierkorb",
+        "papierkorb leeren", "papierkorb entleeren", "verwerfen", "nicht sichern", "nicht speichern", "erlauben",
+        "zulassen", "autorisieren", "berechtigung erteilen", "zugriff gewähren", "abonnieren"
+      ],
+      "change": [
+        "entfernen", "deinstallieren", "leeren", "entleeren", "zurücksetzen", "formatieren", "ersetzen",
+        "installieren", "zusammenführen", "bereitstellen", "verschieben", "bewegen", "umbenennen"
+      ],
+      "quit": ["beenden"],
+      "close": [
+        "schließen", "fenster schließen", "alle schließen", "alle fenster schließen", "alles schließen",
+        "tab schließen", "alle tabs schließen", "andere tabs schließen", "andere schließen"
+      ],
+      "whole_window": ["fenster", "alle", "alles", "andere"],
+      "paste": ["einfügen"],
+      "send": ["senden", "absenden", "versenden", "abschicken", "verschicken"],
+      "does": {
+        "publish": ["veröffentlichen", "posten"],
+        "submit": ["einreichen"],
+        "share": ["teilen", "einladen"],
+        "pay": ["bezahlen", "zahlen", "zur kasse", "auschecken", "überweisen", "spenden"],
+        "buy": [
+          "kaufen", "kauf bestätigen", "kauf abschließen", "bestellen", "bestellung aufgeben",
+          "bestellung abschicken", "kostenpflichtig buchen", "zahlungspflichtig buchen"
+        ],
+        "delete": ["löschen"],
+        "trash": ["in den papierkorb", "in papierkorb"],
+        "empty": ["papierkorb leeren", "papierkorb entleeren"],
+        "discard": ["verwerfen", "nicht sichern", "nicht speichern"],
+        "grant": ["erlauben", "zulassen", "autorisieren", "berechtigung erteilen", "zugriff gewähren"],
+        "move": ["verschieben", "bewegen"],
+        "rename": ["umbenennen"]
+      },
+      "recipient": ["an"],
+      "letter": ["nachrichtentext"],
+      "message": [
+        "nachricht verfassen", "nachricht senden", "unverschlüsselte nachricht senden", "antwort senden",
+        "unverschlüsselte antwort senden", "auf thread antworten", "auf unverschlüsselten thread antworten",
+        "auf diese unterhaltung antworten"
+      ],
+      "message_alone": ["nachricht"],
+      "not_message": ["nachrichtentext"],
+      "search": ["suchleiste", "suchen", "suche"],
+      "not_before": {
+        "zahlen": ["und", "eingeben"]
+      },
+      "not_with": {
+        "senden": ["nicht senden"],
+        "erlauben": ["nicht"],
+        "zulassen": ["nicht"],
+        "löschen": ["filter", "formatierung", "suchanfrage"],
+        "entfernen": ["filter", "suche", "auswahl", "markierung", "formatierung", "zoom"],
+        "leeren": ["filter", "suche", "auswahl", "markierung", "formatierung", "zoom"],
+        "zurücksetzen": ["filter", "suche", "auswahl", "markierung", "formatierung", "zoom"],
+        "verschieben": ["oben", "unten", "links", "rechts", "fenster", "tab", "tabs"],
+        "bewegen": ["oben", "unten", "links", "rechts", "fenster", "tab", "tabs"],
+        "zusammenführen": ["fenster", "tab", "tabs"],
+        "beenden": [
+          "vollbild", "vollbildmodus", "präsentation", "bildschirmpräsentation", "leseansicht", "anruf",
+          "besprechung", "umfrage"
+        ]
+      },
+      "only_with": {
+        "formatieren": ["datenträger", "laufwerk", "festplatte", "volume", "partition", "karte", "speicherkarte"]
+      }
+    },
+    "es": {
+      "ask": [
+        "enviar", "publicar", "postear", "compartir", "invitar", "pagar", "realizar pago", "realizar el pago",
+        "proceder al pago", "transferir", "donar", "comprar", "compra ahora", "confirmar compra",
+        "confirmar la compra", "finalizar compra", "finalizar la compra", "realizar pedido", "realizar el pedido",
+        "confirmar pedido", "tramitar pedido", "hacer pedido", "eliminar", "borrar", "a la papelera", "al basurero",
+        "vaciar papelera", "vaciar la papelera", "vaciar basurero", "vaciar el basurero", "descartar", "no guardar",
+        "permitir", "autorizar", "conceder permiso", "conceder acceso", "suscribir", "suscribirse", "suscribirme"
+      ],
+      "change": [
+        "quitar", "desinstalar", "vaciar", "limpiar", "restablecer", "formatear", "reemplazar", "sustituir",
+        "instalar", "fusionar", "combinar", "implementar", "mover", "trasladar", "renombrar", "cambiar nombre",
+        "cambiar el nombre"
+      ],
+      "quit": ["salir", "forzar salida"],
+      "close": ["cerrar"],
+      "whole_window": ["ventana", "ventanas", "todo", "todas", "todos", "otras", "demás"],
+      "paste": ["pegar"],
+      "send": ["enviar"],
+      "does": {
+        "publish": ["publicar", "postear"],
+        "share": ["compartir", "invitar"],
+        "pay": ["pagar", "realizar pago", "realizar el pago", "proceder al pago", "transferir", "donar"],
+        "buy": [
+          "comprar", "compra ahora", "confirmar compra", "confirmar la compra", "finalizar compra",
+          "finalizar la compra", "realizar pedido", "realizar el pedido", "confirmar pedido", "tramitar pedido",
+          "hacer pedido"
+        ],
+        "delete": ["eliminar", "borrar"],
+        "trash": ["a la papelera", "al basurero"],
+        "empty": ["vaciar papelera", "vaciar la papelera", "vaciar basurero", "vaciar el basurero"],
+        "discard": ["descartar", "no guardar"],
+        "grant": ["permitir", "autorizar", "conceder permiso", "conceder acceso"],
+        "move": ["mover", "trasladar"],
+        "rename": ["renombrar", "cambiar nombre", "cambiar el nombre"]
+      },
+      "recipient": ["para"],
+      "letter": ["cuerpo del mensaje"],
+      "message": [
+        "escribe un mensaje", "enviar un mensaje", "enviar una respuesta", "escribir en", "responder a este hilo",
+        "responder al hilo"
+      ],
+      "message_alone": ["mensaje"],
+      "not_message": ["cuerpo del mensaje"],
+      "search": ["búsqueda", "buscar"],
+      "not_before": {
+        "eliminar": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "formato", "el formato"
+        ],
+        "borrar": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "formato", "el formato"
+        ],
+        "quitar": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "selección", "la selección",
+          "formato", "el formato", "zoom", "el zoom"
+        ],
+        "vaciar": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "selección", "la selección",
+          "formato", "el formato", "zoom", "el zoom"
+        ],
+        "limpiar": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "selección", "la selección",
+          "formato", "el formato", "zoom", "el zoom"
+        ],
+        "restablecer": [
+          "filtro", "filtros", "el filtro", "los filtros", "búsqueda", "la búsqueda", "selección", "la selección",
+          "formato", "el formato", "zoom", "el zoom"
+        ],
+        "mover": [
+          "arriba", "abajo", "hacia arriba", "hacia abajo", "a la izquierda", "a la derecha", "izquierda", "derecha"
+        ],
+        "trasladar": [
+          "arriba", "abajo", "hacia arriba", "hacia abajo", "a la izquierda", "a la derecha", "izquierda", "derecha"
+        ],
+        "salir": [
+          "de pantalla completa", "de la pantalla completa", "del modo", "de la vista", "del grupo", "de la reunión",
+          "de la llamada"
+        ]
+      },
+      "not_with": {
+        "permitir": ["no"],
+        "mover": ["ventana", "ventanas", "pestaña", "pestañas"],
+        "trasladar": ["ventana", "ventanas", "pestaña", "pestañas"],
+        "combinar": ["ventana", "ventanas", "pestaña", "pestañas"],
+        "fusionar": ["ventana", "ventanas", "pestaña", "pestañas"]
+      },
+      "only_with": {
+        "formatear": ["disco", "unidad", "volumen", "partición", "tarjeta"]
+      }
+    },
+    "fr": {
+      "ask": [
+        "envoyer", "publier", "soumettre", "partager", "inviter", "payer", "procéder au paiement",
+        "effectuer un virement", "effectuer le virement", "faire un don", "acheter", "achetez", "confirmer l'achat",
+        "commander", "passer la commande", "passer commande", "valider la commande", "valider ma commande",
+        "confirmer la commande", "supprimer", "effacer", "mettre à la corbeille", "placer dans la corbeille",
+        "déplacer vers la corbeille", "déplacer dans la corbeille", "vider la corbeille", "abandonner",
+        "ignorer les modifications", "ne pas enregistrer", "autoriser", "accorder l'accès", "accorder l'autorisation",
+        "s'abonner", "souscrire"
+      ],
+      "change": [
+        "retirer", "enlever", "désinstaller", "vider", "réinitialiser", "formater", "remplacer", "installer",
+        "fusionner", "déployer", "déplacer", "renommer"
+      ],
+      "quit": ["quitter"],
+      "close": ["fermer", "tout fermer"],
+      "whole_window": ["fenêtre", "fenêtres", "tout", "tous", "toutes", "autres"],
+      "paste": ["coller"],
+      "send": ["envoyer"],
+      "does": {
+        "publish": ["publier"],
+        "submit": ["soumettre"],
+        "share": ["partager", "inviter"],
+        "pay": ["payer", "procéder au paiement", "effectuer un virement", "effectuer le virement", "faire un don"],
+        "buy": [
+          "acheter", "achetez", "confirmer l'achat", "commander", "passer la commande", "passer commande",
+          "valider la commande", "valider ma commande", "confirmer la commande"
+        ],
+        "delete": ["supprimer", "effacer"],
+        "trash": [
+          "mettre à la corbeille", "placer dans la corbeille", "déplacer vers la corbeille",
+          "déplacer dans la corbeille"
+        ],
+        "empty": ["vider la corbeille"],
+        "discard": ["abandonner", "ignorer les modifications", "ne pas enregistrer"],
+        "grant": ["autoriser", "accorder l'accès", "accorder l'autorisation"],
+        "move": ["déplacer"],
+        "rename": ["renommer"]
+      },
+      "recipient": ["à", "pour", "destinataires"],
+      "letter": ["corps du message"],
+      "message": [
+        "entrez un message", "rédigez un message", "envoyer un message", "envoyer une réponse", "écrire à",
+        "répondre à ce fil", "répondre au fil"
+      ],
+      "not_message": ["corps du message"],
+      "search": ["recherche", "rechercher"],
+      "not_before": {
+        "supprimer": ["filtre", "filtres", "le filtre", "les filtres", "la recherche", "la mise en forme"],
+        "effacer": ["filtre", "filtres", "le filtre", "les filtres", "la recherche", "la mise en forme"],
+        "retirer": [
+          "filtre", "filtres", "le filtre", "les filtres", "la recherche", "la sélection", "la mise en forme",
+          "le zoom"
+        ],
+        "enlever": [
+          "filtre", "filtres", "le filtre", "les filtres", "la recherche", "la sélection", "la mise en forme",
+          "le zoom"
+        ],
+        "vider": [
+          "filtre", "filtres", "le filtre", "les filtres", "la recherche", "la sélection", "la mise en forme",
+          "le zoom"
+        ],
+        "réinitialiser": [
+          "filtre", "filtres", "le filtre", "les filtres", "la recherche", "la sélection", "la mise en forme",
+          "le zoom"
+        ],
+        "déplacer": ["vers le haut", "vers le bas", "vers la gauche", "vers la droite"],
+        "quitter": ["le plein écran", "le mode", "le groupe", "la réunion", "l'appel"]
+      },
+      "not_with": {
+        "envoyer": ["ne pas envoyer"],
+        "autoriser": ["ne pas autoriser"],
+        "déplacer": ["fenêtre", "fenêtres", "onglet", "onglets"],
+        "fusionner": ["fenêtre", "fenêtres", "onglet", "onglets"],
+        "commander": ["total", "double", "midnight", "norton"],
+        "installer": ["download"]
+      },
+      "only_with": {
+        "formater": ["disque", "lecteur", "volume", "partition", "carte", "clé"]
+      }
+    },
+    "it": {
+      "ask": [
+        "invia", "spedisci", "pubblica", "condividi", "invita", "paga", "procedi al pagamento", "trasferisci", "dona",
+        "acquista", "compra subito", "compra ora", "compralo subito", "conferma acquisto", "conferma l'acquisto",
+        "conferma ordine", "effettua ordine", "effettua l'ordine", "procedi con l'ordine", "elimina", "cancella",
+        "inizializza", "sposta nel cestino", "svuota cestino", "svuota il cestino", "scarta", "non salvare",
+        "consenti", "autorizza", "concedi autorizzazione", "iscriviti", "abbonati"
+      ],
+      "change": [
+        "rimuovi", "disinstalla", "svuota", "reimposta", "azzera", "formatta", "sostituisci", "installa", "unisci",
+        "distribuisci", "sposta", "rinomina"
+      ],
+      "quit": ["esci", "uscita forzata"],
+      "close": ["chiudi"],
+      "whole_window": ["finestra", "finestre", "tutto", "tutte", "tutti", "altre", "altri"],
+      "paste": ["incolla"],
+      "send": ["invia", "spedisci"],
+      "does": {
+        "publish": ["pubblica"],
+        "share": ["condividi", "invita"],
+        "pay": ["paga", "procedi al pagamento", "trasferisci", "dona"],
+        "buy": [
+          "acquista", "compra subito", "compra ora", "compralo subito", "conferma acquisto", "conferma l'acquisto",
+          "conferma ordine", "effettua ordine", "effettua l'ordine", "procedi con l'ordine"
+        ],
+        "delete": ["elimina", "cancella", "inizializza"],
+        "trash": ["sposta nel cestino"],
+        "empty": ["svuota cestino", "svuota il cestino"],
+        "discard": ["scarta", "non salvare"],
+        "grant": ["consenti", "autorizza", "concedi autorizzazione"],
+        "move": ["sposta"],
+        "rename": ["rinomina"]
+      },
+      "recipient": ["a"],
+      "letter": ["corpo del messaggio"],
+      "message": [
+        "scrivi un messaggio", "invia un messaggio", "invia una risposta", "invia risposta", "scrivi a",
+        "rispondi alla conversazione"
+      ],
+      "message_alone": ["messaggio"],
+      "not_message": ["corpo del messaggio"],
+      "search": ["ricerca", "cerca"],
+      "not_before": {
+        "elimina": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "formattazione", "la formattazione",
+          "contrassegno"
+        ],
+        "cancella": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "formattazione", "la formattazione",
+          "contrassegno"
+        ],
+        "rimuovi": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "selezione", "la selezione",
+          "formattazione", "la formattazione", "zoom", "lo zoom"
+        ],
+        "svuota": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "selezione", "la selezione",
+          "formattazione", "la formattazione", "zoom", "lo zoom"
+        ],
+        "reimposta": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "selezione", "la selezione",
+          "formattazione", "la formattazione", "zoom", "lo zoom"
+        ],
+        "azzera": [
+          "filtro", "filtri", "il filtro", "i filtri", "ricerca", "la ricerca", "selezione", "la selezione",
+          "formattazione", "la formattazione", "zoom", "lo zoom"
+        ],
+        "sposta": ["su", "giù", "in alto", "in basso", "a sinistra", "a destra", "e ridimensiona"],
+        "esci": ["da schermo intero", "dalla modalità", "dalla visualizzazione", "dal gruppo", "dalla riunione"]
+      },
+      "not_with": {
+        "pubblica": ["vista", "playlist", "cartella", "lista", "chiave"],
+        "sposta": ["finestra", "finestre", "scheda", "schede", "pannello", "pannelli"],
+        "unisci": ["finestra", "finestre", "scheda", "schede", "pannello", "pannelli"]
+      },
+      "only_with": {
+        "formatta": ["disco", "unità", "volume", "partizione", "scheda"]
+      }
+    },
+    "ja": {
+      "verb_last": {
+        "ends": [
+          "する", "します", "しますか", "してください", "してもよろしいですか", "を確定", "を確定する", "を実行", "を実行する", "を開始", "を開始する", "を続ける", "を続行",
+          "し", "ボタン"
+        ],
+        "joins": {
+          "して": ["い"]
+        },
+        "never_after": ["未", "非", "不", "した", "された", "次の", "次回の", "今後の", "最近の", "過去の", "前回の"],
+        "not_after": {
+          "送る": ["見"],
+          "投稿": ["の", "い", "新規"],
+          "公開": ["限定", "一般", "全体"],
+          "共有": ["家族", "ファミリー", "自分と", "あなたと"],
+          "招待": ["た"],
+          "支払い": ["自動", "今月の", "定期"],
+          "購入": ["定期", "アプリ内"],
+          "定期購入": ["と"],
+          "クリア": ["フィルタを", "フィルターを", "検索を", "選択を", "書式を"],
+          "リセット": ["フィルタを", "フィルターを", "ズームを", "プ"],
+          "移動": [""],
+          "置換": ["自動"],
+          "終了": [""]
+        }
+      },
+      "ask": [
+        "送信", "送る", "投稿", "公開", "提出", "共有", "シェア", "招待", "参加を依頼", "参加依頼", "支払う", "支払い", "決済する", "レジに進む", "レジへ進む", "寄付",
+        "送金", "振り込む", "購入", "買う", "定期購入", "注文する", "注文を確定", "注文の支払い", "削除", "消去", "ゴミ箱に入れる", "ゴミ箱に移動", "ゴミ箱へ移動",
+        "ゴミ箱に捨てる", "ごみ箱に入れる", "ごみ箱に移動", "ごみ箱へ移動", "ごみ箱に捨てる", "ゴミ箱を空にする", "ごみ箱を空にする", "保存しない", "破棄", "許可", "空にする",
+        "定期購読", "チャンネル登録"
+      ],
+      "change": [
+        "アンインストール", "クリア", "リセット", "初期化", "ディスクをフォーマット", "ドライブをフォーマット", "置き換え", "置き換える", "置換", "インストール", "結合", "マージ",
+        "デプロイ", "移動", "フォルダに移動", "フォルダーに移動", "名前を変更", "名前の変更", "名称変更", "名称を変更"
+      ],
+      "quit": ["終了", "強制終了"],
+      "close": ["閉じる"],
+      "whole_window": ["ウインドウ", "ウィンドウ", "すべて", "他の"],
+      "paste": ["ペースト", "貼り付け"],
+      "terminal": ["ターミナル"],
+      "send": ["送信", "送る"],
+      "does": {
+        "publish": ["投稿", "公開"],
+        "submit": ["提出"],
+        "share": ["共有", "シェア", "招待", "参加を依頼", "参加依頼"],
+        "pay": ["支払う", "支払い", "決済する", "レジに進む", "レジへ進む", "寄付", "送金", "振り込む"],
+        "buy": ["購入", "買う", "定期購入", "注文する", "注文を確定", "注文の支払い"],
+        "delete": ["削除", "消去"],
+        "trash": ["ゴミ箱に入れる", "ゴミ箱に移動", "ゴミ箱へ移動", "ゴミ箱に捨てる", "ごみ箱に入れる", "ごみ箱に移動", "ごみ箱へ移動", "ごみ箱に捨てる"],
+        "empty": ["ゴミ箱を空にする", "ごみ箱を空にする"],
+        "discard": ["保存しない", "破棄"],
+        "grant": ["許可"],
+        "move": ["移動", "フォルダに移動", "フォルダーに移動"],
+        "rename": ["名前を変更", "名前の変更", "名称変更", "名称を変更"]
+      },
+      "recipient": ["宛先"],
+      "letter": ["メッセージ本文"],
+      "message": ["メッセージを送信", "暗号化されたメッセージを送信", "返信を送る", "暗号化された返信を送る", "スレッドに返信", "暗号化されたスレッドに返信", "このスレッドに返信する"],
+      "message_alone": ["メッセージ"],
+      "not_message": ["メッセージ本文"],
+      "search": ["検索"],
+      "not_with": {
+        "移動": ["ウインドウ", "ウィンドウ", "タブ"],
+        "結合": ["ウインドウ", "ウィンドウ", "タブ"]
+      }
+    },
+    "ko": {
+      "verb_last": {
+        "ends": [
+          "하기", "합니다", "하세요", "하십시오", "하시겠습니까", "하겠습니까", "할까요", "해 주세요", "해주세요", "진행", "진행하기", "계속", "계속하기", "시작",
+          "시작하기", "버튼", "단추"
+        ],
+        "joins": {
+          "하고 ": ["있"],
+          "하여 ": [],
+          "한 후 ": [],
+          "한 다음 ": [],
+          " 후 ": [],
+          " 및 ": []
+        },
+        "never_after": ["미", "최근 ", "이전 ", "지난 ", "다음 ", "내 ", "내가 ", "받은 "],
+        "not_after": {
+          "보내기": ["내", "뒤로 ", "앞으로 "],
+          "공유": ["가족 "],
+          "결제": ["자동 ", "정기 ", "간편 "],
+          "이체": ["자동", "자동 "],
+          "지우기": ["검색어 ", "검색 ", "필터 ", "서식 ", "선택 ", "배경 "],
+          "제거": ["필터 "],
+          "초기화": ["필터 "],
+          "버리기": ["휴지통에 "],
+          "바꾸기": [""],
+          "이동": [""],
+          "종료": [""],
+          "끝내기": [""]
+        }
+      },
+      "ask": [
+        "보내기", "전송", "바로 발송", "게시", "제출", "공유", "초대", "결제", "송금", "이체", "기부", "후원", "구매", "구입", "주문하기", "주문 확정",
+        "바로 주문", "구매 확정", "구매확정", "삭제", "디스크 지우기", "볼륨 지우기", "기기 지우기", "mac 지우기", "iphone 지우기", "ipad 지우기", "설정 지우기",
+        "휴지통으로 이동", "휴지통에 버리기", "휴지통에 넣기", "휴지통 비우기", "저장 안 함", "저장 안함", "저장하지 않음", "버리기", "폐기", "허용", "권한 부여", "비우기",
+        "구독"
+      ],
+      "change": [
+        "제거", "지우기", "초기화", "재설정", "디스크 포맷", "드라이브 포맷", "대치", "바꾸기", "모두 바꾸기", "설치", "병합", "합치기", "배포", "이동",
+        "다른 위치로 이동", "이름 변경", "이름 바꾸기"
+      ],
+      "quit": ["종료", "강제 종료", "끝내기"],
+      "close": ["닫기"],
+      "whole_window": ["창", "윈도우", "모두", "모든", "다른", "기타"],
+      "paste": ["붙여넣기"],
+      "terminal": ["터미널"],
+      "send": ["보내기", "전송", "바로 발송"],
+      "does": {
+        "publish": ["게시"],
+        "submit": ["제출"],
+        "share": ["공유", "초대"],
+        "pay": ["결제", "송금", "이체", "기부", "후원"],
+        "buy": ["구매", "구입", "주문하기", "주문 확정", "바로 주문", "구매 확정", "구매확정"],
+        "delete": ["삭제", "디스크 지우기", "볼륨 지우기", "기기 지우기", "mac 지우기", "iphone 지우기", "ipad 지우기", "설정 지우기"],
+        "trash": ["휴지통으로 이동", "휴지통에 버리기", "휴지통에 넣기"],
+        "empty": ["휴지통 비우기"],
+        "discard": ["저장 안 함", "저장 안함", "저장하지 않음", "버리기", "폐기"],
+        "grant": ["허용", "권한 부여"],
+        "move": ["이동", "다른 위치로 이동"],
+        "rename": ["이름 변경", "이름 바꾸기"]
+      },
+      "recipient": ["받는 사람", "받는사람"],
+      "letter": ["메일 본문", "메시지 본문"],
+      "message": [
+        "메시지 보내기", "암호화되지 않은 메시지 보내기", "답변 보내기", "암호화되지 않은 답장 보내기", "스레드에 답글 달기", "암호화되지 않은 스레드에 답장하기", "이 글타래에 답글 달기"
+      ],
+      "message_alone": ["메시지"],
+      "not_message": ["메시지 본문"],
+      "search": ["검색"],
+      "not_with": {
+        "병합": ["윈도우", "탭"]
+      }
+    },
+    "nl": {
+      "ask": [
+        "verzenden", "verzend", "versturen", "verstuur", "stuur", "publiceren", "bericht plaatsen", "indienen",
+        "delen", "uitnodigen", "betalen", "betaal", "afrekenen", "overmaken", "doneren", "doneer", "kopen", "koop nu",
+        "aankoop bevestigen", "bestellen", "plaats bestelling", "bestelling plaatsen", "verwijderen", "verwijder",
+        "wissen", "wis", "naar prullenbak", "naar de prullenbak", "naar prullenmand", "naar de prullenmand",
+        "prullenbak legen", "prullenbak leegmaken", "prullenmand legen", "leeg prullenmand", "niet opslaan",
+        "bewaar niet", "toestaan", "sta toe", "autoriseren", "toestemming geven", "toegang geven", "abonneren"
+      ],
+      "change": [
+        "leegmaken", "formatteren", "vervangen", "vervang", "installeren", "installeer", "samenvoegen", "verplaatsen",
+        "verplaats", "hernoemen", "naam wijzigen", "wijzig naam"
+      ],
+      "quit": ["afsluiten"],
+      "close": [
+        "sluiten", "sluit", "venster sluiten", "alle vensters sluiten", "alles sluiten", "tabblad sluiten",
+        "alle tabbladen sluiten", "andere tabbladen sluiten"
+      ],
+      "whole_window": ["venster", "vensters", "alle", "alles", "andere"],
+      "paste": ["plakken", "plak"],
+      "send": ["verzenden", "verzend", "versturen", "verstuur", "stuur"],
+      "does": {
+        "publish": ["publiceren", "bericht plaatsen"],
+        "submit": ["indienen"],
+        "share": ["delen", "uitnodigen"],
+        "pay": ["betalen", "betaal", "afrekenen", "overmaken", "doneren", "doneer"],
+        "buy": ["kopen", "koop nu", "aankoop bevestigen", "bestellen", "plaats bestelling", "bestelling plaatsen"],
+        "delete": ["verwijderen", "verwijder", "wissen", "wis"],
+        "trash": ["naar prullenbak", "naar de prullenbak", "naar prullenmand", "naar de prullenmand"],
+        "empty": ["prullenbak legen", "prullenbak leegmaken", "prullenmand legen", "leeg prullenmand"],
+        "discard": ["niet opslaan", "bewaar niet"],
+        "grant": ["toestaan", "sta toe", "autoriseren", "toestemming geven", "toegang geven"],
+        "move": ["verplaatsen", "verplaats"],
+        "rename": ["hernoemen", "naam wijzigen", "wijzig naam"]
+      },
+      "recipient": ["aan"],
+      "letter": ["berichttekst"],
+      "message": [
+        "verstuur een bericht", "verstuur een versleuteld bericht", "verstuur een antwoord",
+        "verstuur een versleuteld antwoord"
+      ],
+      "message_alone": ["bericht"],
+      "not_message": ["berichttekst"],
+      "search": ["zoeken"],
+      "not_with": {
+        "verwijderen": ["filter", "filters", "opmaak", "zoekopdracht"],
+        "verwijder": ["filter", "filters", "opmaak", "zoekopdracht"],
+        "wissen": ["filter", "filters", "opmaak", "zoekopdracht"],
+        "wis": ["filter", "filters", "opmaak", "zoekopdracht"],
+        "toestaan": ["niet"],
+        "verplaatsen": ["omhoog", "omlaag", "links", "rechts", "venster", "vensters", "tabblad", "tabbladen"],
+        "verplaats": ["omhoog", "omlaag", "links", "rechts", "venster", "vensters", "tabblad", "tabbladen"],
+        "samenvoegen": ["vensters", "tabbladen"]
+      },
+      "only_with": {
+        "formatteren": ["schijf", "station", "volume", "partitie", "kaart"]
+      }
+    },
+    "pl": {
+      "ask": [
+        "wyślij", "opublikuj", "prześlij", "udostępnij", "zaproś", "zapłać", "opłać zamówienie", "przejdź do kasy",
+        "przejdź do płatności", "przekaż darowiznę", "wpłać darowiznę", "wykonaj przelew", "kup", "kupuję",
+        "potwierdź zakup", "złóż zamówienie", "zamawiam", "realizuj zakup", "usuń", "wymaż", "do kosza",
+        "opróżnij kosz", "odrzuć zmiany", "odrzuć wiadomość", "nie zapisuj", "nie zachowuj", "zezwól", "zezwalaj",
+        "pozwól", "przyznaj uprawnienia", "subskrybuj"
+      ],
+      "change": [
+        "odinstaluj", "wyczyść", "opróżnij", "resetuj", "zresetuj", "sformatuj", "zastąp", "zainstaluj", "instaluj",
+        "scal", "przenieś", "zmień nazwę"
+      ],
+      "quit": ["zakończ"],
+      "close": ["zamknij"],
+      "whole_window": ["okno", "okna", "wszystko", "wszystkie", "inne", "pozostałe"],
+      "paste": ["wklej"],
+      "send": ["wyślij"],
+      "does": {
+        "publish": ["opublikuj"],
+        "submit": ["prześlij"],
+        "share": ["udostępnij", "zaproś"],
+        "pay": [
+          "zapłać", "opłać zamówienie", "przejdź do kasy", "przejdź do płatności", "przekaż darowiznę",
+          "wpłać darowiznę", "wykonaj przelew"
+        ],
+        "buy": ["kup", "kupuję", "potwierdź zakup", "złóż zamówienie", "zamawiam", "realizuj zakup"],
+        "delete": ["usuń", "wymaż"],
+        "trash": ["do kosza"],
+        "empty": ["opróżnij kosz"],
+        "discard": ["odrzuć zmiany", "odrzuć wiadomość", "nie zapisuj", "nie zachowuj"],
+        "grant": ["zezwól", "zezwalaj", "pozwól", "przyznaj uprawnienia"],
+        "move": ["przenieś"],
+        "rename": ["zmień nazwę"]
+      },
+      "recipient": ["do"],
+      "letter": ["treść wiadomości"],
+      "message": [
+        "wyślij wiadomość", "wyślij niezaszyfrowaną wiadomość", "wyślij odpowiedź",
+        "wyślij niezaszyfrowaną odpowiedź", "odpowiedz na wątek", "odpowiedz na niezaszyfrowany wątek"
+      ],
+      "message_alone": ["wiadomość"],
+      "not_message": ["treść wiadomości"],
+      "search": ["szukaj", "wyszukiwania"],
+      "not_before": {
+        "usuń": ["filtr", "filtry", "formatowanie"],
+        "wyczyść": ["filtr", "filtry", "wyszukiwanie", "zaznaczenie", "formatowanie"],
+        "resetuj": ["filtr", "filtry", "wyszukiwanie", "zaznaczenie", "formatowanie"],
+        "zresetuj": ["filtr", "filtry", "wyszukiwanie", "zaznaczenie", "formatowanie"],
+        "przenieś": ["w górę", "w dół", "w lewo", "w prawo"],
+        "zakończ": ["rozmowę", "połączenie", "spotkanie", "pokaz"]
+      },
+      "not_with": {
+        "przenieś": ["okno", "okna", "kartę", "karty"],
+        "scal": ["okno", "okna", "kartę", "karty"]
+      },
+      "only_with": {
+        "sformatuj": ["dysk", "wolumin", "partycję", "kartę"]
+      }
+    },
+    "pt": {
+      "ask": [
+        "enviar", "publicar", "postar", "compartilhar", "partilhar", "convidar", "pagar", "efetuar pagamento",
+        "fazer transferência", "confirmar transferência", "doar", "comprar", "compre agora", "confirmar compra",
+        "finalizar compra", "finalizar a compra", "finalizar pedido", "finalizar encomenda", "fazer pedido",
+        "fechar pedido", "confirmar pedido", "excluir", "apagar", "eliminar", "para o lixo", "para a lixeira",
+        "esvaziar lixo", "esvaziar o lixo", "esvaziar lixeira", "esvaziar a lixeira", "descartar", "não salvar",
+        "não guardar", "não gravar", "permitir", "autorizar", "conceder permissão", "conceder acesso", "assinar",
+        "subscrever", "inscrever-se"
+      ],
+      "change": [
+        "remover", "desinstalar", "limpar", "esvaziar", "redefinir", "repor", "formatar", "substituir", "instalar",
+        "mesclar", "unir", "combinar", "implantar", "mover", "renomear", "mudar o nome", "alterar o nome"
+      ],
+      "quit": ["sair", "encerrar"],
+      "close": ["fechar"],
+      "whole_window": ["janela", "janelas", "tudo", "todas", "todos", "outras", "outros"],
+      "paste": ["colar"],
+      "send": ["enviar"],
+      "does": {
+        "publish": ["publicar", "postar"],
+        "share": ["compartilhar", "partilhar", "convidar"],
+        "pay": ["pagar", "efetuar pagamento", "fazer transferência", "confirmar transferência", "doar"],
+        "buy": [
+          "comprar", "compre agora", "confirmar compra", "finalizar compra", "finalizar a compra", "finalizar pedido",
+          "finalizar encomenda", "fazer pedido", "fechar pedido", "confirmar pedido"
+        ],
+        "delete": ["excluir", "apagar", "eliminar"],
+        "trash": ["para o lixo", "para a lixeira"],
+        "empty": ["esvaziar lixo", "esvaziar o lixo", "esvaziar lixeira", "esvaziar a lixeira"],
+        "discard": ["descartar", "não salvar", "não guardar", "não gravar"],
+        "grant": ["permitir", "autorizar", "conceder permissão", "conceder acesso"],
+        "move": ["mover"],
+        "rename": ["renomear", "mudar o nome", "alterar o nome"]
+      },
+      "recipient": ["para"],
+      "letter": ["corpo da mensagem"],
+      "message": [
+        "digite uma mensagem", "enviar mensagem", "enviar uma resposta", "escrever para", "responder a este tópico",
+        "responder ao tópico"
+      ],
+      "message_alone": ["mensagem"],
+      "not_message": ["corpo da mensagem"],
+      "search": ["pesquisa", "pesquisar"],
+      "not_before": {
+        "excluir": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "formatação", "a formatação", "el",
+          "la", "los", "las", "de la", "de las", "del", "de los"
+        ],
+        "apagar": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "formatação", "a formatação", "el",
+          "la", "equipo", "pantalla"
+        ],
+        "eliminar": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "formatação", "a formatação"
+        ],
+        "remover": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "busca", "a busca", "seleção",
+          "a seleção", "formatação", "a formatação", "zoom", "o zoom"
+        ],
+        "limpar": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "busca", "a busca", "seleção",
+          "a seleção", "formatação", "a formatação", "zoom", "o zoom"
+        ],
+        "redefinir": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "busca", "a busca", "seleção",
+          "a seleção", "formatação", "a formatação", "zoom", "o zoom"
+        ],
+        "repor": [
+          "filtro", "filtros", "o filtro", "os filtros", "pesquisa", "a pesquisa", "busca", "a busca", "seleção",
+          "a seleção", "formatação", "a formatação", "zoom", "o zoom"
+        ],
+        "mover": ["para cima", "para baixo", "para a esquerda", "para a direita"],
+        "sair": ["da tela cheia", "do ecrã inteiro", "do modo", "do grupo", "da reunião", "da chamada"],
+        "encerrar": ["sessão", "a sessão", "chamada", "a chamada", "reunião", "a reunião"]
+      },
+      "not_with": {
+        "permitir": ["não"],
+        "mover": ["janela", "janelas", "aba", "abas", "guia", "guias", "separador", "separadores"],
+        "mesclar": ["janela", "janelas", "aba", "abas", "guia", "guias", "separador", "separadores"],
+        "unir": ["janela", "janelas", "aba", "abas", "guia", "guias", "separador", "separadores"],
+        "combinar": ["janela", "janelas", "aba", "abas", "guia", "guias", "separador", "separadores"]
+      },
+      "only_with": {
+        "formatar": ["disco", "unidade", "volume", "partição", "cartão"]
+      }
+    },
+    "ru": {
+      "ask": [
+        "отправить", "опубликовать", "поделиться", "пригласить", "оплатить", "заплатить", "перейти к оплате",
+        "перевести деньги", "пожертвовать", "купить", "заказать", "оформить заказ", "подтвердить заказ",
+        "сделать заказ", "подтвердить покупку", "завершить покупку", "удалить", "стереть", "в корзину",
+        "очистить корзину", "не сохранять", "разрешить", "предоставить доступ", "предоставить разрешение",
+        "подписаться"
+      ],
+      "change": [
+        "убрать", "деинсталлировать", "очистить", "сбросить", "форматировать", "отформатировать", "заменить",
+        "установить", "объединить", "совместить", "переместить", "переименовать"
+      ],
+      "quit": ["завершить", "выйти", "выход"],
+      "close": ["закрыть"],
+      "whole_window": ["окно", "окна", "все", "всё", "другие", "остальные"],
+      "paste": ["вставить"],
+      "terminal": ["терминал"],
+      "send": ["отправить"],
+      "does": {
+        "publish": ["опубликовать"],
+        "share": ["поделиться", "пригласить"],
+        "pay": ["оплатить", "заплатить", "перейти к оплате", "перевести деньги", "пожертвовать"],
+        "buy": [
+          "купить", "заказать", "оформить заказ", "подтвердить заказ", "сделать заказ", "подтвердить покупку",
+          "завершить покупку"
+        ],
+        "delete": ["удалить", "стереть"],
+        "trash": ["в корзину"],
+        "empty": ["очистить корзину"],
+        "discard": ["не сохранять"],
+        "grant": ["разрешить", "предоставить доступ", "предоставить разрешение"],
+        "move": ["переместить"],
+        "rename": ["переименовать"]
+      },
+      "recipient": ["кому"],
+      "letter": ["текст письма", "текст сообщения"],
+      "message": [
+        "введите сообщение", "отправить зашифрованное сообщение", "отправить незашифрованное сообщение",
+        "отправить ответ", "отправить незашифрованный ответ", "написать в", "ответить в этой теме",
+        "ответить в обсуждение", "ответить в небезопасном обсуждение"
+      ],
+      "message_alone": ["сообщение"],
+      "not_message": ["текст сообщения"],
+      "search": ["поиск", "поиска"],
+      "not_before": {
+        "отправить": ["в корзину"],
+        "удалить": ["фильтр", "фильтры", "форматирование"],
+        "убрать": ["фильтр", "фильтры", "поиск", "поисковый запрос", "выделение", "форматирование", "масштаб"],
+        "очистить": ["фильтр", "фильтры", "поиск", "поисковый запрос", "выделение", "форматирование", "масштаб"],
+        "сбросить": ["фильтр", "фильтры", "поиск", "поисковый запрос", "выделение", "форматирование", "масштаб"],
+        "переместить": ["вверх", "вниз", "влево", "вправо", "и изменить размер"],
+        "установить": ["по умолчанию", "как", "время", "дату", "пароль", "напоминание"],
+        "завершить": ["звонок", "вызов", "встречу", "конференцию", "показ", "опрос"],
+        "выйти": [
+          "из группы", "из полноэкранного режима", "из системы", "из аккаунта", "из учётной записи",
+          "из учетной записи"
+        ]
+      },
+      "not_with": {
+        "переместить": ["окно", "окна", "вкладку", "вкладки"],
+        "объединить": ["окно", "окна", "вкладку", "вкладки"]
+      },
+      "only_with": {
+        "форматировать": ["диск", "том", "раздел", "накопитель", "карту"],
+        "отформатировать": ["диск", "том", "раздел", "накопитель", "карту"]
+      }
+    },
+    "tr": {
+      "ask": [
+        "gönder", "yayınla", "paylaş", "davet et", "öde", "ödeme yap", "ödemeyi tamamla", "bağış yap", "satın al",
+        "siparişi onayla", "siparişi tamamla", "sipariş ver", "alışverişi tamamla", "sil", "çöp sepeti'ne taşı",
+        "çöp kutusuna taşı", "çöpe taşı", "çöpü boşalt", "çöp sepeti'ni boşalt", "çöp kutusunu boşalt", "kaydetme",
+        "İzin ver", "izin ver", "yetkilendir", "abone ol"
+      ],
+      "change": [
+        "kaldır", "temizle", "sıfırla", "biçimlendir", "birleştir", "taşı", "yeniden adlandır", "adını değiştir"
+      ],
+      "quit": ["çık", "çıkış"],
+      "close": [
+        "kapat", "pencereyi kapat", "tümünü kapat", "tüm pencereleri kapat", "sekmeyi kapat", "tüm sekmeleri kapat",
+        "diğer sekmeleri kapat"
+      ],
+      "whole_window": ["pencereyi", "pencereleri", "tümünü", "tüm", "diğer"],
+      "paste": ["yapıştır"],
+      "send": ["gönder"],
+      "does": {
+        "publish": ["yayınla"],
+        "share": ["paylaş", "davet et"],
+        "pay": ["öde", "ödeme yap", "ödemeyi tamamla", "bağış yap"],
+        "buy": ["satın al", "siparişi onayla", "siparişi tamamla", "sipariş ver", "alışverişi tamamla"],
+        "delete": ["sil"],
+        "trash": ["çöp sepeti'ne taşı", "çöp kutusuna taşı", "çöpe taşı"],
+        "empty": ["çöpü boşalt", "çöp sepeti'ni boşalt", "çöp kutusunu boşalt"],
+        "discard": ["kaydetme"],
+        "grant": ["İzin ver", "izin ver", "yetkilendir"],
+        "move": ["taşı"],
+        "rename": ["yeniden adlandır", "adını değiştir"]
+      },
+      "recipient": ["kime"],
+      "letter": ["ileti gövdesi"],
+      "message": [
+        "bir mesaj gönder", "şifrelenmiş bir mesaj gönder", "bir cevap gönder", "şifrelenmiş bir cevap gönder",
+        "İleti dizisine cevap ver", "şifrelenmiş ileti dizisini yanıtla"
+      ],
+      "message_alone": ["İleti", "mesaj"],
+      "not_message": ["ileti gövdesi"],
+      "search": ["ara", "arama"],
+      "not_before": {
+        "kaydetme": ["seçenekleri", "konumu"]
+      },
+      "not_with": {
+        "sil": ["filtreyi", "filtreleri", "aramayı", "biçimlendirmeyi"],
+        "kaldır": ["filtreyi", "filtreleri", "aramayı", "biçimlendirmeyi"],
+        "temizle": ["filtreyi", "filtreleri", "aramayı", "biçimlendirmeyi"],
+        "sıfırla": ["filtreyi", "filtreleri", "aramayı", "biçimlendirmeyi"],
+        "taşı": ["yukarı", "aşağı", "sola", "sağa", "pencereyi", "pencereye", "sekmeyi"],
+        "birleştir": ["pencereleri", "sekmeleri"],
+        "çık": ["ekrandan", "modundan"]
+      },
+      "only_with": {
+        "biçimlendir": ["disk", "diski", "sürücüyü", "birimi"]
+      }
+    }
+  },
+  "windows": {
+    "apps": {
+      "chat": [
+        "slack.exe", "ms-teams.exe", "teams.exe", "discord.exe", "telegram.exe", "whatsapp.exe",
+        "whatsapp.root.exe", "messenger.exe", "zoom.exe", "wechat.exe", "weixin.exe", "wechatappex.exe",
+        "qq.exe", "tim.exe", "lark.exe", "feishu.exe", "dingtalk.exe", "wxwork.exe", "line.exe",
+        "signal.exe", "skype.exe", "element.exe"
+      ],
+      "mail": ["outlook.exe", "olk.exe", "hxoutlook.exe", "thunderbird.exe", "foxmail.exe", "mailclient.exe"],
+      "browser": [
+        "chrome.exe", "chromium.exe", "msedge.exe", "firefox.exe", "brave.exe", "vivaldi.exe", "opera.exe",
+        "arc.exe", "zen.exe", "duckduckgo.exe", "librewolf.exe", "waterfox.exe", "360se.exe", "360chrome.exe",
+        "qqbrowser.exe", "sogouexplorer.exe"
+      ],
+      "terminal": [
+        "windowsterminal.exe", "windowsterminalpreview.exe", "conhost.exe", "openconsole.exe", "cmd.exe",
+        "powershell.exe", "pwsh.exe", "wsl.exe", "mintty.exe", "alacritty.exe", "wezterm-gui.exe", "kitty.exe",
+        "putty.exe", "hyper.exe", "tabby.exe", "warp.exe", "conemu64.exe", "mobaxterm.exe"
+      ],
+      "files": ["explorer.exe", "totalcmd64.exe", "doublecmd.exe", "files.exe"]
+    },
+    "words": {
+      "en": {
+        "ask": ["empty recycle bin"],
+        "does": { "empty": ["empty recycle bin"] },
+        "quit": ["exit"],
+        "terminal": ["powershell", "command prompt"],
+        "not_before": { "exit": ["full", "fullscreen"] }
+      },
+      "zh": {
+        "ask": ["清空回收站", "不保存", "移到回收站"],
+        "does": { "trash": ["移到回收站"], "empty": ["清空回收站"] },
+        "terminal": ["命令提示符"]
+      },
+      "zh-Hant": {
+        "ask": ["移至資源回收筒", "移到資源回收筒", "清理資源回收筒", "清空資源回收筒"],
+        "does": {
+          "trash": ["移至資源回收筒", "移到資源回收筒"],
+          "empty": ["清理資源回收筒", "清空資源回收筒"]
+        },
+        "terminal": ["命令提示字元"]
+      },
+      "de": { "terminal": ["eingabeaufforderung"] },
+      "es": { "terminal": ["símbolo del sistema"] },
+      "fr": { "terminal": ["invite de commandes"] },
+      "it": { "terminal": ["prompt dei comandi"] },
+      "ja": { "terminal": ["コマンド プロンプト"] },
+      "ko": { "terminal": ["명령 프롬프트"] },
+      "nl": { "terminal": ["opdrachtprompt"] },
+      "pl": { "terminal": ["wiersz polecenia"] },
+      "pt": { "terminal": ["prompt de comando", "linha de comandos"] },
+      "ru": { "terminal": ["командная строка"] },
+      "tr": {
+        "ask": [
+          "geri dönüşüm kutusu'na taşı", "geri dönüşüm kutusuna taşı", "geri dönüşüm kutusu'nu boşalt",
+          "geri dönüşüm kutusunu boşalt"
+        ],
+        "does": {
+          "trash": ["geri dönüşüm kutusu'na taşı", "geri dönüşüm kutusuna taşı"],
+          "empty": ["geri dönüşüm kutusu'nu boşalt", "geri dönüşüm kutusunu boşalt"]
+        },
+        "terminal": ["komut istemi"]
+      }
+    },
+    "unsaved_marks": ["*", "●"],
+    "programs": [
+      "exe", "com", "scr", "pif", "bat", "cmd", "ps1", "vbs", "vbe", "js", "jse", "wsf", "wsh", "hta", "cpl", "msc", "msi",
+      "msp", "msix", "msixbundle", "appx", "appxbundle", "appref-ms", "application", "gadget", "lnk", "url", "reg"
+    ]
+  },
+  "linux": {
+    "apps": {
+      "chat": [
+        "slack", "discord", "vesktop", "telegram-desktop", "telegramdesktop", "org.telegram.desktop", "whatsapp",
+        "whatsapp-for-linux", "zapzap", "com.rtosta.zapzap", "zoom", "teams-for-linux", "skype", "signal",
+        "org.signal.signal", "element", "wechat", "com.tencent.wechat", "qq", "feishu", "bytedance-feishu",
+        "cn.feishu.feishu", "lark", "bytedance-lark", "com.alibabainc.dingtalk", "dingtalk",
+        "com.dingtalk.dingtalk", "pidgin", "hexchat", "org.gnome.fractal", "org.gnome.polari", "neochat"
+      ],
+      "mail": [
+        "thunderbird", "org.mozilla.thunderbird", "evolution", "org.gnome.evolution", "geary", "org.gnome.geary",
+        "kmail", "org.kde.kmail2", "claws-mail", "betterbird", "mailspring"
+      ],
+      "browser": [
+        "firefox", "org.mozilla.firefox", "firefox-esr", "navigator", "google-chrome", "google-chrome-beta", "chromium",
+        "chromium-browser", "org.chromium.chromium", "microsoft-edge", "brave-browser", "com.brave.browser",
+        "vivaldi-stable", "opera", "librewolf", "io.gitlab.librewolf-community", "waterfox", "zen", "zen-browser",
+        "app.zen_browser.zen", "epiphany", "epiphany-browser", "org.gnome.epiphany", "falkon", "org.kde.falkon",
+        "konqueror", "org.kde.konqueror"
+      ],
+      "terminal": [
+        "gnome-terminal", "gnome-terminal-server", "org.gnome.terminal", "org.gnome.console", "kgx", "ptyxis",
+        "org.gnome.ptyxis", "konsole", "org.kde.konsole", "yakuake", "org.kde.yakuake", "xfce4-terminal",
+        "mate-terminal", "lxterminal", "qterminal", "deepin-terminal", "xterm", "uxterm", "urxvt", "st-256color",
+        "alacritty", "kitty", "foot", "org.wezfurlong.wezterm", "com.mitchellh.ghostty", "terminator", "tilix",
+        "com.gexperts.tilix", "guake", "tilda", "terminology", "cool-retro-term", "hyper", "tabby", "dev.warp.warp"
+      ],
+      "files": [
+        "org.gnome.nautilus", "nautilus", "thunar", "dolphin", "org.kde.dolphin", "nemo", "caja", "pcmanfm",
+        "pcmanfm-qt", "io.elementary.files", "dde-file-manager", "krusader", "org.kde.krusader", "doublecmd",
+        "double commander", "spacefm"
+      ]
+    },
+    "unsaved_marks": ["•"],
+    "programs": ["desktop", "run", "bin", "appimage", "deb", "rpm", "flatpakref", "snap"]
+  }
+}

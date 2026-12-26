@@ -1,0 +1,19 @@
+{
+  "name": "lighten-connectors",
+  "description": "What connects Claude Code and Codex to the app, each as one file in dist/. `npm ci --omit=optional && npm run build` makes them: without what is optional their own copies of Claude Code and Codex stay out.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.119.2",
+    "@agentclientprotocol/codex-acp": "2.17.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

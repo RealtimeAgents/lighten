@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Only the page's own files, and no network: the app sends the steps through the bridge. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'"
+    />
+    <title>Lighten cursor</title>
+  </head>
+  <body class="ring">
+    <svg class="sheet" aria-hidden="true">
+      <defs>
+        <!-- What it is put on, some 2 px wider all around with a round edge, and light around that. -->
+        <filter id="edge" x="-24" y="-24" width="100" height="100" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" />
+          <feComponentTransfer result="wide"><feFuncA type="linear" slope="16" intercept="-1.1" /></feComponentTransfer>
+          <feFlood flood-color="#1f6bff" />
+          <feComposite in2="wide" operator="in" result="blue" />
+          <feGaussianBlur in="blue" stdDeviation="3.6" result="near" />
+          <feMerge><feMergeNode in="near" /><feMergeNode in="near" /><feMergeNode in="blue" /></feMerge>
+        </filter>
+      </defs>
+      <path id="tail" />
+      <g id="marks"></g>
+    </svg>
+    <div id="cursor" hidden>
+      <div id="halo"></div>
+      <!-- The real pointer's shape, whose point is at 0, 0: the pointer itself is over it. -->
+      <div id="blue"><div id="shape"></div></div>
+    </div>
+    <script type="module" src="./src/cursor/main.ts"></script>
+  </body>
+</html>

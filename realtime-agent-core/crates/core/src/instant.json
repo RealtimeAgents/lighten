@@ -1,0 +1,158 @@
+[
+  {
+    "show": "Scroll down",
+    "line": "scroll X Y down 5",
+    "phrases": {
+      "en": ["scroll down"],
+      "zh": ["向下滚动", "往下滚动", "向下滚", "往下滚"]
+    }
+  },
+  {
+    "show": "Scroll up",
+    "line": "scroll X Y up 5",
+    "phrases": {
+      "en": ["scroll up"],
+      "zh": ["向上滚动", "往上滚动", "向上滚", "往上滚"]
+    }
+  },
+  {
+    "show": "Page down",
+    "line": "press pagedown",
+    "phrases": {
+      "en": ["page down"],
+      "zh": ["向下翻页", "往下翻页"]
+    }
+  },
+  {
+    "show": "Page up",
+    "line": "press pageup",
+    "phrases": {
+      "en": ["page up"],
+      "zh": ["向上翻页", "往上翻页"]
+    }
+  },
+  {
+    "show": "Next tab",
+    "line": "press ctrl+tab",
+    "phrases": {
+      "en": ["next tab"],
+      "zh": ["下一个标签页", "下一个标签", "下个标签页"]
+    }
+  },
+  {
+    "show": "Previous tab",
+    "line": "press ctrl+shift+tab",
+    "phrases": {
+      "en": ["previous tab"],
+      "zh": ["上一个标签页", "上一个标签", "上个标签页"]
+    }
+  },
+  {
+    "show": "Go back",
+    "line": "press cmd+[",
+    "pc": "press alt+left",
+    "phrases": {
+      "en": ["go back", "back"],
+      "zh": ["返回", "后退"]
+    }
+  },
+  {
+    "show": "Undo",
+    "line": "press cmd+z",
+    "pc": "press ctrl+z",
+    "phrases": {
+      "en": ["undo"],
+      "zh": ["撤销", "撤消"]
+    }
+  },
+  {
+    "show": "Copy",
+    "line": "press cmd+c",
+    "pc": "press ctrl+c",
+    "phrases": {
+      "en": ["copy"],
+      "zh": ["复制"]
+    }
+  },
+  {
+    "show": "Paste",
+    "line": "press cmd+v",
+    "pc": "press ctrl+v",
+    "phrases": {
+      "en": ["paste"],
+      "zh": ["粘贴", "黏贴"]
+    }
+  },
+  {
+    "show": "Enter",
+    "line": "press enter",
+    "phrases": {
+      "en": ["press enter", "enter", "press return"],
+      "zh": ["回车", "按回车", "按回车键", "按enter"]
+    }
+  },
+  {
+    "show": "Escape",
+    "line": "press esc",
+    "phrases": {
+      "en": ["press escape", "escape", "press esc"],
+      "zh": ["按esc", "按esc键"]
+    }
+  },
+  {
+    "show": "Tab",
+    "line": "press tab",
+    "phrases": {
+      "en": ["press tab"],
+      "zh": ["按tab", "按tab键"]
+    }
+  },
+  {
+    "show": "Zoom in",
+    "line": "press cmd+=",
+    "pc": "press ctrl+=",
+    "phrases": {
+      "en": ["zoom in"],
+      "zh": ["放大"]
+    }
+  },
+  {
+    "show": "Zoom out",
+    "line": "press cmd+-",
+    "pc": "press ctrl+-",
+    "phrases": {
+      "en": ["zoom out"],
+      "zh": ["缩小"]
+    }
+  },
+  {
+    "show": "Stop",
+    "stop": true,
+    "phrases": {
+      "en": ["stop", "hold on"],
+      "zh": ["停", "停下", "停止", "等等", "等一下", "停下來"],
+      "de": ["stopp", "halt", "anhalten", "warte"],
+      "es": ["para", "detente", "alto", "espera"],
+      "fr": ["arrête", "arrêtez", "attends", "attendez"],
+      "ja": ["止めて", "止まって", "ストップ", "停止", "待って", "ちょっと待って"],
+      "ko": ["멈춰", "멈춰 줘", "정지", "중지", "그만", "잠깐", "잠깐만"],
+      "pt": ["pare", "parar", "para", "espere", "espera"],
+      "ru": ["стоп", "остановись", "остановитесь", "хватит", "подожди", "подождите"]
+    }
+  },
+  {
+    "show": "Continue",
+    "go_on": true,
+    "phrases": {
+      "en": ["continue", "go on", "keep going", "carry on"],
+      "zh": ["继续", "继续吧", "继续做", "接着做", "繼續", "繼續吧", "繼續做", "接著做"],
+      "de": ["weiter", "weitermachen", "mach weiter"],
+      "es": ["continuar", "continúa", "continúe", "sigue", "siga"],
+      "fr": ["continue", "continuez", "continuer"],
+      "ja": ["続けて", "続ける", "続けてください", "続行"],
+      "ko": ["계속", "계속해", "계속해 줘", "계속해주세요"],
+      "pt": ["continue", "continua", "continuar", "pode continuar"],
+      "ru": ["продолжай", "продолжайте", "продолжить", "дальше"]
+    }
+  }
+]

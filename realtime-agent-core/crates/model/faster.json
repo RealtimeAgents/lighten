@@ -1,0 +1,32 @@
+{
+  "about": {
+    "file": "Which providers answer sooner when a request asks for it and more is paid. An entry of `models` in the app's configuration (config.json) that has these fields in its `extra` is asked so, and Settings has a switch for it. To make another provider's known to everyone, add it here: no code changes.",
+    "providers": "How the model is reached: the `provider` of an entry.",
+    "address": "What the address of its API begins with, after `https://`. Left out: whatever it is.",
+    "extra": "The fields that ask for it, as an entry's `extra` has them: JSON merged into the request body.",
+    "price": "How many times the usual price of a token it costs. An entry that has `prices` of its own keeps them. Left out: a plan pays.",
+    "costs": "What the user is told of it, before they turn it on, in each language.",
+    "sources": "Where the values come from."
+  },
+  "tiers": [
+    {
+      "providers": ["openai_responses", "openai_chat"],
+      "address": "api.openai.com",
+      "extra": {"service_tier": "priority"},
+      "price": 2,
+      "costs": {"en": "Quicker, at twice the price", "zh-Hans": "更快，价钱是 2 倍", "zh-Hant": "更快，價格是 2 倍", "ja": "より高速、料金は2倍", "ko": "더 빠름, 가격은 두 배", "es": "Más rápido, al doble de precio", "fr": "Plus rapide, à deux fois le prix", "de": "Schneller, zum doppelten Preis", "pt-BR": "Mais rápido, pelo dobro do preço", "ru": "Быстрее, по двойной цене"},
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/priority-processing (Responses and Chat Completions; \"Fast mode costs twice the corresponding Standard rate\"; `priority` and `fast` are the same)"
+      ]
+    },
+    {
+      "providers": ["chatgpt"],
+      "extra": {"service_tier": "priority"},
+      "costs": {"en": "Quicker, at 2.5 times the plan usage", "zh-Hans": "更快，额度用量是 2.5 倍", "zh-Hant": "更快，方案用量是 2.5 倍", "ja": "より高速、プランの使用量は2.5倍", "ko": "더 빠름, 요금제 사용량은 2.5배", "es": "Más rápido, con 2.5 veces el consumo del plan", "fr": "Plus rapide, consomme 2,5 fois plus de l’abonnement", "de": "Schneller, mit dem 2,5-fachen Abo-Verbrauch", "pt-BR": "Mais rápido, com 2,5 vezes o uso do plano", "ru": "Быстрее, расход лимита подписки в 2,5 раза больше"},
+      "sources": [
+        "https://developers.openai.com/codex/speed (\"Fast mode uses included subscription limits at 2.5x the Standard rate\")",
+        "A whole policy comes in less than half the time, and the first word of a short answer in about half."
+      ]
+    }
+  ]
+}

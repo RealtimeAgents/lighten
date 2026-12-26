@@ -1,0 +1,8 @@
+[
+  ["gnome-control-center", "sound"],
+  ["systemsettings", "kcm_pulseaudio"],
+  ["cinnamon-settings", "sound"],
+  ["mate-volume-control", "--page=input"],
+  ["xfce4-mixer"],
+  ["pavucontrol", "--tab=4"]
+]

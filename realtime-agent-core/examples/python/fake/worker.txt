@@ -1,0 +1,7 @@
+click 400 300
+---
+click 410 300
+---
+click 420 300
+---
+done "It is pressed."

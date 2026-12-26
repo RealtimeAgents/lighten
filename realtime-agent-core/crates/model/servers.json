@@ -1,0 +1,60 @@
+{
+  "about": {
+    "file": "The servers of models a user can give the address of, in the setup and on Settings' Models page: which are offered by their name, how each is spoken with, and what an address can be missing. To offer another, add it here: no code changes.",
+    "id": "What the pages call it.",
+    "title": "Its name, for the user. A text, or one for each language.",
+    "providers": "The `provider`s an entry of `models` can have there, the usual one first. With more than one the user is asked, by their names in `formats`.",
+    "address": "Where it is unless the user says otherwise. Left out: the user gives the address.",
+    "example": "What an address there looks like, shown while the field is empty.",
+    "info": "A sentence for the user, in each language.",
+    "own_row": "It has a row of its own among the accounts, for whoever looks for it by its name: one that is a company's service, though each user has their own address there. The others are choices of the form for a custom server.",
+    "own_names": "The models there have names each user gave them, which its list does not have: they are typed. `title` is what such a name is called, `example` what stands in the empty field, in each language.",
+    "wants_key": "Nobody gets in there without a key.",
+    "formats": "The ways to speak with a server that writes text, by the name their makers give them. `address_has`: an address with this in it is most likely spoken with so.",
+    "checks": "The same for decision models, which only answer yes or no.",
+    "context": "How many tokens a model is to have room for, what it is told and what it writes together. An entry made for Ollama has it as `num_ctx` in its `extra`, where the user can change it (and `effort` `none`: a model that thinks is slow at home); of any other server it is what the user is told where it has less. Nearly every task stays below 16384, and none below 4096, which is what Ollama gives by itself where it has less than 24 GB for its models (docs.ollama.com/context-length).",
+    "thinking_room": "How many tokens a reply may have of a model on such a server that thinks before it writes though it is told not to, as the check of it finds out: the entry's `extra` says it in the server's own field (`num_predict` of Ollama, `max_tokens`), where the user can change it. Without it a reply has 300, and 900 once they were used up without a word. Many replies of a small model that thinks need more than 900, and most come to an end within 4000. A model elsewhere may cost money for each token: it gets none of this.",
+    "suggests": "A model there that takes pictures and answers at once, of a size most computers have room for: named beside one that thinks long.",
+    "near_limits": "The `limits` an entry gets that is made for a server on this computer or in the same network: its server loads the model when it is first asked and says nothing until then, and without a graphics card it reads a screen slowly. A model of 6 GB on the processor alone took 80 seconds to its first word, 23 for each round after it.",
+    "asked_for": "What a user may paste at the end of an address and each request adds by itself: it is taken off.",
+    "ends": "What is tried after an address at which there is no list of models, in this order: many leave it out."
+  },
+  "servers": [
+    {
+      "id": "custom", "title": {"en": "Custom API", "zh-Hans": "自定义 API", "es": "API personalizada", "ja": "カスタムAPI", "fr": "API personnalisée", "pt-BR": "API personalizada", "de": "Eigene API", "zh-Hant": "自訂 API", "ko": "사용자 지정 API", "ru": "Свой API"}, "providers": ["openai_chat", "openai_responses", "anthropic"], "example": "https://api.example.com/v1",
+      "info": {"en": "A service online or inside your company. Needs its address, and usually a key.", "zh-Hans": "网上的或公司内部的服务，需要网址，通常还要密钥。", "es": "Un servicio en internet o dentro de tu empresa. Necesita su dirección y, por lo general, una clave.", "ja": "オンラインまたは社内のサービス。アドレスと、通常はキーが必要です。", "fr": "Un service en ligne ou interne à votre entreprise. Il faut son adresse, et en général une clé.", "pt-BR": "Um serviço on-line ou dentro da sua empresa. Precisa do endereço e, em geral, de uma chave.", "de": "Ein Dienst im Internet oder in deiner Firma. Braucht seine Adresse und meist einen Schlüssel.", "zh-Hant": "線上或公司內部的服務。需要位址，通常也需要金鑰。", "ko": "온라인이나 회사 내부의 서비스. 주소가 필요하고, 보통 키도 필요해요.", "ru": "Сервис в интернете или внутри вашей компании. Нужен его адрес и обычно ключ."}
+    },
+    {
+      "id": "ollama", "title": "Ollama", "providers": ["ollama"], "address": "http://127.0.0.1:11434", "suggests": "qwen3-vl:8b-instruct",
+      "info": {"en": "Runs models on your own computer. Free, and screenshots stay on it.", "zh-Hans": "在自己电脑上运行模型，免费，截图不外传。", "es": "Ejecuta modelos en tu propio ordenador. Es gratis, y las capturas no salen de él.", "ja": "自分のコンピュータでモデルを実行します。無料で、スクリーンショットは外に出ません。", "fr": "Exécute des modèles sur votre propre ordinateur. Gratuit, et les captures y restent.", "pt-BR": "Executa modelos no seu próprio computador. Grátis, e as capturas ficam nele.", "de": "Führt Modelle auf deinem eigenen Computer aus. Kostenlos, und Bildschirmfotos bleiben dort.", "zh-Hant": "在你自己的電腦上執行模型。免費，截圖也只留在這台電腦上。", "ko": "내 컴퓨터에서 모델을 실행해요. 무료이고, 스크린샷이 컴퓨터 밖으로 나가지 않아요.", "ru": "Запускает модели на вашем компьютере. Бесплатно, и снимки экрана остаются на нём."}
+    },
+    {
+      "id": "lm_studio", "title": "LM Studio", "providers": ["openai_chat"], "address": "http://127.0.0.1:1234/v1",
+      "info": {"en": "Runs models on your own computer. Free, and screenshots stay on it.", "zh-Hans": "在自己电脑上运行模型，免费，截图不外传。", "es": "Ejecuta modelos en tu propio ordenador. Es gratis, y las capturas no salen de él.", "ja": "自分のコンピュータでモデルを実行します。無料で、スクリーンショットは外に出ません。", "fr": "Exécute des modèles sur votre propre ordinateur. Gratuit, et les captures y restent.", "pt-BR": "Executa modelos no seu próprio computador. Grátis, e as capturas ficam nele.", "de": "Führt Modelle auf deinem eigenen Computer aus. Kostenlos, und Bildschirmfotos bleiben dort.", "zh-Hant": "在你自己的電腦上執行模型。免費，截圖也只留在這台電腦上。", "ko": "내 컴퓨터에서 모델을 실행해요. 무료이고, 스크린샷이 컴퓨터 밖으로 나가지 않아요.", "ru": "Запускает модели на вашем компьютере. Бесплатно, и снимки экрана остаются на нём."}
+    },
+    {
+      "id": "vllm", "title": "vLLM", "providers": ["openai_chat"], "address": "http://127.0.0.1:8000/v1",
+      "info": {"en": "Runs models on your own GPU server. If it is another machine, change the address.", "zh-Hans": "在自己的显卡服务器上运行模型。不在本机时，把地址改成那台的。", "es": "Ejecuta modelos en tu propio servidor con GPU. Si es otra máquina, cambia la dirección.", "ja": "自分のGPUサーバでモデルを実行します。別のマシンの場合は、アドレスを変更してください。", "fr": "Exécute des modèles sur votre propre serveur GPU. Si c’est une autre machine, changez l’adresse.", "pt-BR": "Executa modelos no seu próprio servidor com GPU. Se for outra máquina, altere o endereço.", "de": "Führt Modelle auf deinem eigenen GPU-Server aus. Ist das ein anderer Rechner, ändere die Adresse.", "zh-Hant": "在你自己的 GPU 伺服器上執行模型。如果是另一台機器，請更改位址。", "ko": "내 GPU 서버에서 모델을 실행해요. 다른 컴퓨터라면 주소를 바꾸세요.", "ru": "Запускает модели на вашем сервере с GPU. Если это другая машина, измените адрес."}
+    },
+    {
+      "id": "azure", "title": "Azure OpenAI", "providers": ["openai_responses", "openai_chat"], "example": "https://my-resource.openai.azure.com", "own_row": true,
+      "own_names": {"title": {"en": "Deployment", "zh-Hans": "部署名称", "es": "Implementación", "ja": "デプロイ名", "fr": "Déploiement", "pt-BR": "Implantação", "de": "Bereitstellung", "zh-Hant": "部署名稱", "ko": "배포 이름", "ru": "Развёртывание"}, "example": {"en": "The name you gave it in Azure", "zh-Hans": "你在 Azure 里给它起的名字", "es": "El nombre que le diste en Azure", "ja": "Azureで付けた名前", "fr": "Le nom que vous lui avez donné dans Azure", "pt-BR": "O nome que você deu no Azure", "de": "Der Name, den du ihr in Azure gegeben hast", "zh-Hant": "你在 Azure 裡取的名稱", "ko": "Azure에서 지정한 이름", "ru": "Имя, которое вы дали ему в Azure"}}, "wants_key": true,
+      "info": {"en": "The OpenAI models of your Azure resource. Needs its address and a key.", "zh-Hans": "你的 Azure 资源里的 OpenAI 模型，需要资源地址和密钥。", "es": "Los modelos de OpenAI de tu recurso de Azure. Necesita su dirección y una clave.", "ja": "AzureリソースのOpenAIモデル。アドレスとキーが必要です。", "fr": "Les modèles OpenAI de votre ressource Azure. Il faut son adresse et une clé.", "pt-BR": "Os modelos da OpenAI do seu recurso do Azure. Precisa do endereço dele e de uma chave.", "de": "Die OpenAI-Modelle deiner Azure-Ressource. Braucht deren Adresse und einen Schlüssel.", "zh-Hant": "你 Azure 資源中的 OpenAI 模型。需要它的位址和金鑰。", "ko": "내 Azure 리소스의 OpenAI 모델. 주소와 키가 필요해요.", "ru": "Модели OpenAI из вашего ресурса Azure. Нужны его адрес и ключ."}
+    }
+  ],
+  "formats": [
+    {"provider": "openai_chat", "title": "OpenAI Chat Completions"},
+    {"provider": "openai_responses", "title": "OpenAI Responses"},
+    {"provider": "anthropic", "title": "Anthropic Messages", "address_has": "anthropic"}
+  ],
+  "checks": [
+    {"provider": "openai_decisions", "title": "OpenAI", "address": "https://api.openai.com/v1"},
+    {"provider": "openrouter_decisions", "title": "OpenRouter", "address": "https://openrouter.ai/api/v1"},
+    {"provider": "systemone", "title": {"en": "System One, as Ollama has it", "zh-Hans": "System One（Ollama 的接口）", "zh-Hant": "System One（Ollama 的介面）", "ja": "System One（Ollamaの形式）", "ko": "System One(Ollama 방식)", "es": "System One, como en Ollama", "fr": "System One, comme dans Ollama", "de": "System One, wie bei Ollama", "pt-BR": "System One, como no Ollama", "ru": "System One, как в Ollama"}, "address": "http://localhost:11434/v1"}
+  ],
+  "context": 16384,
+  "thinking_room": 4000,
+  "near_limits": {"first_ms": 180000, "idle_ms": 60000, "total_ms": 600000},
+  "asked_for": ["/chat/completions", "/responses", "/messages", "/models"],
+  "ends": ["/v1", "/openai/v1"]
+}

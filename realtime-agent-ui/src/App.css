@@ -1,0 +1,117 @@
+@import "tailwindcss" source(".");
+@import "./styles/theme.css";
+@import "./styles/fonts.css";
+
+@theme inline {
+  --color-text: var(--color-text);
+  --color-background: var(--color-background);
+  --color-background-ui: var(--color-background-ui);
+  --color-background-ui-over: var(--color-background-ui-over);
+  --color-logo-primary: var(--color-logo-primary);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-moss: var(--color-moss);
+  --color-plum: var(--color-plum);
+  --color-plum-pick: var(--color-plum-pick);
+  --color-pick: var(--color-pick);
+  --color-box: var(--color-box);
+  --color-link: var(--color-link);
+  --color-wash: var(--color-wash);
+  --color-moss-wash: var(--color-moss-wash);
+  --color-warning-wash: var(--color-warning-wash);
+  --color-error-wash: var(--color-error-wash);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+}
+
+/* The onboarding's scale in px (rem steps land on fractions at a 15px root). */
+@theme {
+  --font-display:
+    ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", var(--font-own), sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", var(--font-own), sans-serif;
+
+  --text-title: calc(26px * var(--letters, 1)); /* screen titles */
+  --text-name: calc(15px * var(--letters, 1)); /* a model's name on its full card */
+  --text-row: calc(17px * var(--letters, 1)); /* row titles */
+  --text-body: calc(15px * var(--letters, 1)); /* body, subtitles */
+  --text-small: calc(13px * var(--letters, 1)); /* buttons, secondary text, hints */
+  --text-label: calc(12px * var(--letters, 1)); /* labels */
+  --text-tag: calc(11px * var(--letters, 1)); /* tags, column codes, small grade chips */
+  /* The two sizes of a button's words, which stand beside the row's. */
+  --text-sm: calc(0.875rem * var(--letters, 1));
+  --text-base: calc(1rem * var(--letters, 1));
+
+  --radius-panel: 16px; /* panels, the selected card */
+  --radius-card: 12px;
+  --radius-control: 10px; /* the setup's fields, table rows */
+  --radius-lg: 8px; /* buttons, in the windows as on the card and the Live sheet */
+  --radius-md: 8px; /* fields and pickers beside them */
+  --radius-chip: 6px; /* grade chips */
+
+  --spacing-gutter: 64px;
+  --spacing-lead: 20px;
+  --spacing-lead-max: 32px;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Something new rises into place */
+  --animate-rise: rise 260ms var(--ease-glide);
+  /* A shortcut being captured: the empty slot's dashed edge breathes */
+  --animate-key-slot: key-slot 1.2s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  @keyframes key-slot {
+    50% {
+      border-color: var(--color-plum-faint);
+    }
+  }
+}
+
+/* The onboarding honours reduced motion everywhere inside it. */
+@media (prefers-reduced-motion: reduce) {
+  [data-onboarding] *,
+  [data-onboarding] *::before,
+  [data-onboarding] *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+:root {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+/* What went wrong can be selected, to look it up or to pass it on. */
+:is([role="alert"], .text-warning):not(button *) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* A list to pick from, with an arrow of our own: the system's comes with a button of its own look. */
+.pick {
+  appearance: none;
+  padding-inline-end: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+}

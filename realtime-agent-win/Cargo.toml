@@ -1,0 +1,101 @@
+[package]
+name = "realtime-agent-win"
+description = "The Windows app: screen, mouse, keyboard, controls and pages around the core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# One workspace, so one lock file and one release profile, with the core it is linked with.
+workspace = "../realtime-agent-core"
+
+[lib]
+name = "ra_win"
+
+# For a terminal: one task, and the self-tests. `lighten` is the command of crates/cli.
+[[bin]]
+name = "ra-desktop"
+doc = false
+path = "src/main.rs"
+
+# The app, which has no terminal.
+[[bin]]
+name = "realtime-agent-app"
+path = "src/bin/app.rs"
+
+# Elsewhere there is nothing to build: the program is an empty one.
+[target.'cfg(windows)'.dependencies]
+ra-browser.workspace = true
+ra-core.workspace = true
+ra-desktop = { workspace = true, features = ["app"] }
+ra-embed.workspace = true
+ra-protocol.workspace = true
+ra-shell.workspace = true
+ra-words.workspace = true
+serde_json.workspace = true
+# The app's windows, with its pages in them (the WebView2 that Windows has), and its icon beside the
+# clock.
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+tray-icon = { version = "0.28", default-features = false }
+wry = { version = "0.58", default-features = false }
+# Live's microphone and speakers: a stream of the kind that Windows takes the echo out of, and the
+# news of other devices, neither of which cpal has.
+wasapi = "0.28"
+# What declares an interface of Windows' that `windows` has not: `app/microphones.rs`.
+windows-core = "0.101"
+# The user's PATH, for the command.
+windows-registry = "0.101"
+# The keys and the ChatGPT sign-in, in the Windows Credential Manager.
+keyring = { version = "3", features = ["windows-native"] }
+
+[build-dependencies]
+# The icon and the manifest in the two programs; from another system it uses LLVM's compiler.
+embed-resource = "3"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = [
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Core",
+    "Media_Ocr",
+    "Media_SpeechSynthesis",
+    "Security_Cryptography",
+    "Storage_Streams",
+    "System_UserProfile",
+    "Win32_Devices_Display",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_Media_KernelStreaming",
+    "Win32_Security",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+]

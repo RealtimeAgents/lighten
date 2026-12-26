@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google Calendar</title>
+<style>
+  body { font: 14px/1.45 "Google Sans", Roboto, -apple-system, sans-serif; margin: 0; padding: 14px 22px; color: #202124; background: #fff; }
+  header { display: flex; align-items: center; gap: 26px; margin-bottom: 12px; } header b { font-size: 22px; font-weight: 400; color: #5f6368; }
+  button { font: inherit; cursor: pointer; } #create { background: #c2e7ff; border: 0; border-radius: 16px; padding: 12px 22px; }
+  dialog { border: 0; border-radius: 14px; box-shadow: 0 8px 30px #0005; padding: 20px 26px; width: 460px; }
+  dialog label { display: flex; align-items: center; margin: 9px 0; } dialog label span { width: 110px; color: #5f6368; }
+  dialog input, dialog textarea { flex: 1; font: inherit; padding: 7px 10px; border: 1px solid #c4c7c5; border-radius: 6px; }
+  .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; } .foot button { border: 0; border-radius: 18px; padding: 8px 22px; background: #eef1f5; } .foot .save { background: #0b57d0; color: #fff; }
+  footer { font-size: 12px; color: #70757a; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header><b>Calendar</b><button id="create" type="button">+ Create</button></header>
+<div id="calendar"></div>
+<dialog aria-label="Event"><form method="dialog" autocomplete="off">
+  <label><span>Title</span><input name="title" placeholder="Add title"></label>
+  <label><span>Date</span><input name="date" type="date"></label>
+  <label><span>Start time</span><input name="start" type="time"></label>
+  <label><span>End time</span><input name="end" type="time"></label>
+  <label><span>Guests</span><input name="guests" placeholder="Add guests"></label>
+  <label><span>Location</span><input name="location" placeholder="Add location"></label>
+  <label><span>Description</span><textarea name="description" rows="3"></textarea></label>
+  <div class="foot"><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button type="button" class="save" id="save">Save</button></div>
+</form></dialog>
+<footer>A practice calendar on this computer: its events are made up and stay here.</footer>
+<script src="/p/fullcalendar-6.1.22.min.js"></script>
+<script src="/p/stage.js"></script>
+<script>
+// A calendar that works as Google Calendar does where task 2 touches it: the month, week and day,
+// a click on a day or an hour for a new event, a click on an event to change it. The calendar
+// itself is FullCalendar (npm `fullcalendar`); the window for an event is ours.
+const FIELDS = ["title", "date", "start", "end", "guests", "location", "description"];
+const box = document.querySelector("dialog"), form = box.querySelector("form");
+let calendar, now = null;
+
+function edit(event) {
+  now = event;
+  for (const field of FIELDS) form.elements[field].value = event[field] || "";
+  document.getElementById("remove").hidden = !event.id;
+  box.showModal();
+  form.elements.title.focus();
+}
+const hours = (date) => String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+const day = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const shown = (event) => ({ id: event.id, title: event.title || "(No title)", ...(event.start ? { start: `${event.date}T${event.start}`, end: event.end ? `${event.date}T${event.end}` : undefined } : { start: event.date, allDay: true }) });
+
+document.getElementById("create").onclick = () => edit({ date: day(new Date()), start: "09:00", end: "10:00" });
+document.getElementById("cancel").onclick = () => box.close();
+document.getElementById("remove").onclick = () => { state.events = state.events.filter((one) => one.id !== now.id); calendar.getEventById(now.id).remove(); box.close(); tell("removed"); };
+document.getElementById("save").onclick = () => {
+  const event = { id: now.id || "n" + (state.made = (state.made || 0) + 1) };
+  for (const field of FIELDS) event[field] = form.elements[field].value;
+  if (!event.date) return form.elements.date.focus();
+  state.events = [...state.events.filter((one) => one.id !== event.id), event];
+  calendar.getEventById(event.id)?.remove();
+  calendar.addEvent(shown(event));
+  box.close(); tell("saved");
+};
+form.onsubmit = (event) => { event.preventDefault(); document.getElementById("save").click(); };
+
+begin(
+  (given) => ({ scene: "calendar", events: given.events || [] }),
+  () => {
+    calendar = new FullCalendar.Calendar(document.getElementById("calendar"), {
+      initialView: "dayGridMonth", height: Math.max(520, innerHeight - 140), nowIndicator: true, scrollTime: "08:00:00",
+      headerToolbar: { left: "today prev,next title", right: "dayGridMonth,timeGridWeek,timeGridDay" },
+      buttonText: { today: "Today", month: "Month", week: "Week", day: "Day" },
+      events: state.events.map(shown),
+      dateClick: (at) => edit({ date: day(at.date), start: at.allDay ? "09:00" : hours(at.date), end: at.allDay ? "10:00" : hours(new Date(+at.date + 3600e3)) }),
+      eventClick: (at) => edit(state.events.find((one) => one.id === at.event.id)),
+      datesSet: (view) => { document.title = "Google Calendar - " + view.view.title; },
+    });
+    calendar.render();
+  },
+);
+</script>
+</body>
+</html>

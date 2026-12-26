@@ -1,0 +1,11 @@
+{
+  "about": "What `prices.json` has of models, for those that models.dev does not list: from the makers' own pages, by hand, on the date below. A model that models.dev has by now is taken from there. `cached_input`, `cached_audio` and `cached_image` are the prices of what comes from the provider's cache.",
+  "source": "https://developers.openai.com/api/docs/pricing (GPT-Realtime) and https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
+  "date": "2026-12-24",
+  "providers": [
+    {"provider": "openai", "address": "api.openai.com", "models": {
+        "gpt-realtime-2.1": {"name": "GPT-Realtime-2.1", "input": 4, "cached_input": 0.4, "output": 24, "input_audio": 32, "cached_audio": 0.4, "output_audio": 64, "input_image": 5, "cached_image": 0.5, "pictures": true, "live": true, "released": "2026-07-06", "efforts": ["minimal", "low", "medium", "high", "xhigh"]},
+        "gpt-realtime-2.1-mini": {"name": "GPT-Realtime-2.1 mini", "input": 0.6, "cached_input": 0.06, "output": 2.4, "input_audio": 10, "cached_audio": 0.3, "output_audio": 20, "input_image": 0.8, "cached_image": 0.08, "pictures": true, "live": true, "released": "2026-07-06", "efforts": ["minimal", "low", "medium", "high", "xhigh"]}
+    }}
+  ]
+}

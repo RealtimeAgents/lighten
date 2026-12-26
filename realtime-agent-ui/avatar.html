@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Only the page's own files, and no network: the app serves the model and Live2D's Cubism
+         Core beside the page. The Core runs WebAssembly. A figure of the user's own runs in a worker
+         (own.ts) made from a blob, which has these same rules. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src blob:"
+    />
+    <title>Lighten avatar</title>
+  </head>
+  <body>
+    <!-- Her own column of the page, with room over her head for her balloon, and at each side for
+         her bubbles. -->
+    <div id="her">
+      <div id="balloon" hidden>
+        <p id="heard" data-testid="avatar-heard" hidden></p>
+        <p id="speech" data-testid="avatar-speech" hidden></p>
+      </div>
+      <div id="stage-box">
+        <div id="rising" aria-hidden="true"></div>
+        <div id="figure" data-testid="avatar-figure" role="button"></div>
+        <div id="live" data-testid="avatar-live" role="status" hidden>
+          <span class="dot" aria-hidden="true"></span><span class="name">Live</span><span id="live-state"></span><span id="live-cost"></span><span id="live-again"></span>
+        </div>
+        <div id="bubbles" data-testid="avatar-bubbles" role="toolbar" hidden></div>
+      </div>
+    </div>
+    <script type="module" src="./src/avatar/main.ts"></script>
+  </body>
+</html>

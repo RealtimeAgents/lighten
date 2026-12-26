@@ -1,0 +1,37 @@
+[package]
+name = "ra-policy"
+description = "Policies: code the model writes, run on every frame against facts kept outside the model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-commands.workspace = true
+ra-protocol.workspace = true
+bytes = "1"
+# The policy's language. `parallel` makes a runtime Send, so a tick can run off the session's thread.
+rquickjs = { version = "0.15", default-features = false, features = ["std", "parallel"] }
+serde.workspace = true
+# `float_roundtrip`: a number that was written down is read as the same one, or a replay goes another way.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+# Decodes a frame's JPEG when a policy asks about its pixels.
+zune-jpeg = "0.5"
+
+# The limits and the system call filter of the process a policy runs in, and how much it holds.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_JobObjects",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }

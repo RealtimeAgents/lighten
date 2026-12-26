@@ -1,0 +1,28 @@
+{
+  "class": "single",
+  "version": 1,
+  "title": {"en": "Four roles", "zh-Hans": "四个角色", "zh-Hant": "四個角色", "ja": "4つの役割", "ko": "네 가지 역할", "es": "Cuatro papeles", "fr": "Quatre rôles", "de": "Vier Rollen", "pt-BR": "Quatro papéis", "ru": "Четыре роли"},
+  "info": {
+    "en": "One acts, one finds, one checks, and Live in front can ask these two itself.",
+    "zh-Hans": "一个动手，一个找，一个查，前面的 Live 也能问后两个。",
+    "zh-Hant": "一個操作，一個找，一個檢查，前面的 Live 也能自己問後兩個。",
+    "ja": "1つが操作し、1つが探し、1つが確認します。手前のLiveも、あとの2つに直接聞けます。",
+    "ko": "하나는 조작하고, 하나는 찾고, 하나는 확인해요. 앞에 있는 Live도 뒤의 둘에게 직접 물어볼 수 있어요.",
+    "es": "Uno actúa, otro busca, otro comprueba, y Live, delante, puede preguntar a esos dos.",
+    "fr": "L’un agit, l’un cherche, l’un vérifie, et Live, devant, peut interroger ces deux-là.",
+    "de": "Eins handelt, eins findet, eins prüft, und Live davor kann die beiden selbst fragen.",
+    "pt-BR": "Um age, um acha, um verifica, e o Live, na frente, pode perguntar a esses dois.",
+    "ru": "Одна действует, одна ищет, одна проверяет, а Live впереди может сам спрашивать этих двух."
+  },
+  "params": {"fast": "planner"},
+  "hand": {
+    "find": ["number", "point", "name", {"model": "locator", "always": true}, "own_point"],
+    "check": "decider",
+    "verify": "decider"
+  },
+  "live": {
+    "class": "live_front",
+    "version": 1,
+    "params": {"voice": "voice", "may_ask": true}
+  }
+}

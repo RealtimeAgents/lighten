@@ -1,0 +1,1 @@
+{"class": "one-model@one_model.py", "version": 1, "params": {"worker": "worker", "memory": {"part": "last_pictures", "n": 5}}}

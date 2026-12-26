@@ -1,0 +1,50 @@
+{
+  "secret": {
+    "en": ["password", "passcode", "passphrase", "api key", "secret key", "private key", "access token", "recovery phrase", "seed phrase"],
+    "zh": ["密码", "口令", "密钥", "私钥", "助记词", "密碼", "密鑰", "私鑰", "助記詞"],
+    "ja": ["パスワード", "暗証番号", "秘密鍵"],
+    "ko": ["비밀번호", "암호"],
+    "es": ["contraseña", "clave secreta"],
+    "pt": ["senha", "palavra-passe"],
+    "fr": ["mot de passe", "clé secrète"],
+    "de": ["passwort", "kennwort"],
+    "it": ["parola d'ordine"],
+    "ru": ["пароль"]
+  },
+  "secret_with_a_number": {
+    "en": ["pin", "cvv", "cvc", "otp", "card number", "security code", "verification code", "confirmation code", "access code", "one-time code"],
+    "zh": ["验证码", "校验码", "安全码", "卡号", "驗證碼", "安全碼", "卡號"],
+    "ja": ["認証コード", "確認コード", "セキュリティコード", "カード番号"],
+    "ko": ["인증번호", "인증 번호", "카드번호", "카드 번호"],
+    "es": ["número de tarjeta", "código de seguridad", "código de verificación"],
+    "pt": ["número do cartão", "código de segurança", "código de verificação"],
+    "fr": ["numéro de carte", "code de sécurité", "code de vérification", "code secret"],
+    "de": ["geheimzahl", "kartennummer", "prüfnummer", "sicherheitscode", "bestätigungscode"],
+    "it": ["numero di carta", "codice di sicurezza", "codice di verifica"],
+    "ru": ["номер карты", "код подтверждения", "пин-код"]
+  },
+  "not": {
+    "en": ["not", "no", "never", "without", "don't", "doesn't", "didn't", "isn't", "aren't", "won't", "can't", "cannot", "shouldn't"],
+    "zh": ["不", "别", "勿", "没", "無", "无", "別", "沒"],
+    "ja": ["ない", "ません", "ないで", "禁止"],
+    "ko": ["않", "말고", "마세요", "아니"],
+    "es": ["no", "nunca", "jamás", "sin"],
+    "pt": ["não", "nunca", "jamais", "sem"],
+    "fr": ["ne", "pas", "jamais", "sans", "aucun", "aucune"],
+    "de": ["nicht", "nie", "niemals", "kein", "keine", "keinen", "ohne"],
+    "it": ["non", "mai", "senza", "nessun", "nessuno"],
+    "ru": ["не", "никогда", "нет", "без"]
+  },
+  "adds_nothing": {
+    "en": ["always", "user", "user's", "from", "with", "when", "that", "this", "their", "they"],
+    "zh": ["的", "了", "是", "在", "把", "给", "跟", "和", "与", "就", "都", "也", "要", "请", "总", "用", "户", "這", "这", "那", "給", "與", "請", "總"],
+    "ja": ["の", "は", "が", "を", "に", "で", "と", "も", "へ", "す", "ま", "し", "て", "い", "つ", "る", "だ", "さ", "く"],
+    "ko": ["항상", "사용자"],
+    "es": ["siempre", "usuario", "cuando", "para"],
+    "pt": ["sempre", "usuário", "quando", "para"],
+    "fr": ["toujours", "utilisateur", "quand", "avec", "dans"],
+    "de": ["immer", "nutzer", "benutzer", "wenn", "eine", "einen"],
+    "it": ["sempre", "utente", "quando", "della"],
+    "ru": ["всегда", "пользователь", "когда", "меня"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "about": {
+    "file": "What providers say, in the body of an error, where its status does not tell what is wrong: words that stand in it, in lower case, whatever the case they came in. To know another, add its words here.",
+    "key": "The key is not known, though the status is not 401.",
+    "quota": "There is no money on the account, though the status is not 402: also where what is asked for is not in the part that is free (`limit: 0`, Google). Waiting does not help then, whatever the answer says of when to come back.",
+    "expired": "The code of a sign-in is no longer good.",
+    "blocked": "The provider does not serve the place the request came from.",
+    "context": "What the model was sent is longer than what it has room for: OpenAI and vLLM, Ollama, llama.cpp, Anthropic.",
+    "memory": "The computer the server runs on has not enough memory to load the model: Ollama and llama.cpp. `signal: killed`: Linux ended Ollama's runner, as it does when the memory is full."
+  },
+  "key": ["api key not valid", "api_key_invalid"],
+  "quota": ["insufficient_quota", "insufficient_funds", "credit balance is too low", "insufficient balance", "limit: 0,"],
+  "expired": ["expired_token"],
+  "blocked": ["unsupported_country_region_territory", "country, region, or territory not supported", "user location is not supported"],
+  "context": ["context length", "context size", "context window", "prompt is too long"],
+  "memory": ["insufficient memory", "out of memory", "terminated: signal: killed"]
+}

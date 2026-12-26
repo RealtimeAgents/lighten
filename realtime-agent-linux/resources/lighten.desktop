@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Lighten
+GenericName=Desktop agent
+GenericName[zh_CN]=桌面智能体
+Comment=Give it a task: it sees the screen and uses the mouse and keyboard to do it
+Comment[zh_CN]=交给它一件事：它看着屏幕，用鼠标和键盘替你做好
+Exec=lighten-app
+Icon=lighten
+Terminal=false
+Categories=Utility;
+StartupWMClass=lighten-app
+StartupNotify=false
+Actions=start;stop;quit;
+
+[Desktop Action start]
+Name=Type a task
+Name[zh_CN]=写下要做的事
+Exec=lighten-app --start
+
+[Desktop Action stop]
+Name=Stop
+Name[zh_CN]=停下
+Exec=lighten-app --stop
+
+[Desktop Action quit]
+Name=Quit
+Name[zh_CN]=退出
+Exec=lighten-app --quit

@@ -1,0 +1,37 @@
+{
+  "en": {
+    "articles": ["the"],
+    "kinds": [
+      {"words": ["button"], "roles": ["button", "menu_button", "pop_up_button"]},
+      {"words": ["menu button"], "roles": ["menu_button"]},
+      {"words": ["pop-up button"], "roles": ["pop_up_button"]},
+      {"words": ["radio button"], "roles": ["radio_button"]},
+      {"words": ["link"], "roles": ["link"]},
+      {"words": ["text field", "text area", "textbox", "field", "input", "box", "bar"], "roles": ["text_field", "search_field", "text_area", "combo_box", "password_field"]},
+      {"words": ["search box", "search bar"], "keeps": "search", "roles": ["text_field", "search_field", "text_area", "combo_box", "password_field"]},
+      {"words": ["search field"], "keeps": "search", "roles": ["search_field", "text_field", "text_area", "combo_box"]},
+      {"words": ["password field"], "roles": ["password_field"]},
+      {"words": ["combo box"], "roles": ["combo_box"]},
+      {"words": ["checkbox", "check box"], "roles": ["checkbox"]},
+      {"words": ["switch"], "roles": ["switch", "checkbox"]},
+      {"words": ["menu"], "roles": ["menu_item", "menu_button", "pop_up_button"]},
+      {"words": ["menu item"], "roles": ["menu_item"]},
+      {"words": ["tab"], "roles": ["tab", "radio_button"]},
+      {"words": ["row"], "roles": ["row"]},
+      {"words": ["slider"], "roles": ["slider"]},
+      {"words": ["stepper"], "roles": ["stepper"]},
+      {"words": ["disclosure triangle"], "roles": ["disclosure_triangle"]}
+    ]
+  },
+  "zh": {
+    "kinds": [
+      {"words": ["按钮"], "roles": ["button", "menu_button", "pop_up_button"]},
+      {"words": ["链接"], "roles": ["link"]},
+      {"words": ["输入框", "文本框", "框"], "roles": ["text_field", "search_field", "text_area", "combo_box", "password_field"]},
+      {"words": ["搜索框"], "keeps": "搜索", "roles": ["text_field", "search_field", "text_area", "combo_box", "password_field"]},
+      {"words": ["复选框"], "roles": ["checkbox"]},
+      {"words": ["菜单项"], "roles": ["menu_item"]},
+      {"words": ["标签页", "标签"], "roles": ["tab", "radio_button"]}
+    ]
+  }
+}

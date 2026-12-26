@@ -1,0 +1,23 @@
+<!-- The arm and its glove, which make.py puts behind the bolt. The glove is a finger that points, two that are folded, the palm and the thumb: thick white lines over thicker black ones, 28 wider at each side. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 824">
+  <path fill="none" stroke="#10131C" stroke-width="26" d="M 424 440 C 568 558 684 490 660 316"/>
+  <g transform="translate(646 308) rotate(9) scale(.92)" fill="none" stroke-linecap="round">
+    <g stroke="#10131C">
+      <path stroke-width="104" d="M -34 -60 V -204"/>
+      <path stroke-width="98" d="M 26 -60 V -118"/>
+      <path stroke-width="96" d="M 82 -56 V -98"/>
+      <path stroke-width="144" d="M -14 -56 H 58"/>
+      <path stroke-width="98" d="M -36 -44 L -92 -96"/>
+    </g>
+    <g stroke="#fff">
+      <path stroke-width="48" d="M -34 -60 V -204"/>
+      <path stroke-width="42" d="M 26 -60 V -118"/>
+      <path stroke-width="40" d="M 82 -56 V -98"/>
+      <path stroke-width="88" d="M -14 -56 H 58"/>
+      <path stroke-width="42" d="M -36 -44 L -92 -96"/>
+    </g>
+    <path stroke="#10131C" stroke-width="15" d="M -2.5 -118 V -80 M 54.5 -98 V -74"/>
+    <path stroke="#10131C" stroke-width="94" d="M -32 5 H 72"/>
+    <path stroke="#fff" stroke-width="38" d="M -32 5 H 72"/>
+  </g>
+</svg>

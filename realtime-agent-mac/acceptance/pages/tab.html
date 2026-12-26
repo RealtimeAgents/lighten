@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>...</title>
+<style>
+  body { max-width: 720px; margin: 48px auto; padding: 0 24px; font: 18px/1.6 system-ui, sans-serif; color: #222; background: #fff; }
+  h1 { font-size: 32px; line-height: 1.25; }
+</style>
+<body>
+<h1></h1>
+<main></main>
+<script src="/p/stage.js"></script>
+<script>
+// One of the other tabs somebody has open: a title and a few lines, nothing to do on it.
+begin(
+  (given) => ({ scene: "tab", title: given.title }),
+  (given) => {
+    document.title = document.querySelector("h1").textContent = given.title;
+    for (const line of given.lines || []) make("p", document.querySelector("main"), {}, line);
+  },
+);
+</script>
+</body>
+</html>

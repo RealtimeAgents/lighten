@@ -1,0 +1,37 @@
+[package]
+name = "ra-model"
+description = "Calling a model: one streamed reply, timed and archived"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-words.workspace = true
+async-stream = "0.3"
+base64 = "0.23"
+bytes = "1"
+futures-core = "0.3"
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+http = "1"
+ra-commands.workspace = true
+ra-protocol.workspace = true
+regex-lite = "0.1"
+# Pinned exactly: rig's types cross our transport, and its 0.47, 0.48 and main differ there.
+# No default features: the derive macros and rig's own TLS forwarding are not needed.
+rig-core = { version = "=0.48.0-rc.2", default-features = false }
+rig-reqwest = { version = "=0.48.0-rc.2", default-features = false, features = ["rustls"] }
+# The WebSocket under a session that stays open.
+rig-tungstenite = { version = "=0.48.0-rc.2", default-features = false, features = ["rustls"] }
+# OpenAI takes the microphone's sound at another rate than it comes at.
+rubato = "5"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+# Around reqwest's connector, to count the connections it opens.
+tower-layer = "0.3"
+tower-service = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

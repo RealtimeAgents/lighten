@@ -1,0 +1,6 @@
+// The C boundary of the Rust library `ra_embed`. The header is the Rust crate's own, through a
+// link, so there is one copy; the library itself is linked by the target `App` (Package.swift).
+module CRaEmbed {
+    header "include/ra_embed.h"
+    export *
+}

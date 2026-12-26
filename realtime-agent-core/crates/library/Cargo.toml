@@ -1,0 +1,23 @@
+[package]
+name = "ra-library"
+description = "What a shell in another language links: the gate and the core (ra-embed), jobs in a browser of their own (ra-browser) and what carries out an action (ra-shell)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# `rlib` so that Rust code can call the C functions too, as a shell does.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+bytes = "1"
+ra-browser.workspace = true
+ra-core.workspace = true
+ra-embed.workspace = true
+ra-protocol.workspace = true
+ra-settings.workspace = true
+ra-shell.workspace = true
+ra-words.workspace = true
+serde.workspace = true
+serde_json.workspace = true

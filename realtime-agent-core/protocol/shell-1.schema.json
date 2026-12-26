@@ -1,0 +1,4646 @@
+{
+  "core_to_shell": {
+    "$defs": {
+      "About": {
+        "additionalProperties": false,
+        "description": "What a question before an action is about. Each part is there only when it is certain.",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "control": {
+            "description": "The name of the control that is pressed, or of the field a key is pressed in, as its app has\nit.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "does": {
+            "$ref": "#/$defs/Does"
+          },
+          "keys": {
+            "description": "The keys that are pressed, as a keyboard of the system labels them.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "more": {
+            "description": "How many more are selected than are named.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ElementRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind of that control, when it has a name."
+          },
+          "sends": {
+            "description": "The message that goes out, whole, as it was typed.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_before_s": {
+            "description": "The same text went out there this long ago ([`Micros`] in whole seconds).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tabs": {
+            "description": "How many tabs go with the window.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "What the window's field for the recipient holds.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "what": {
+            "description": "The names of what is selected, for what deletes that: the first five, as the app has them.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "whole_task": {
+            "description": "The user may say yes to all of this kind for the rest of the task. The gate says so.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "does",
+          "app"
+        ],
+        "type": "object"
+      },
+      "Action": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "Where a point is absent the action happens at the pointer.",
+            "properties": {
+              "at": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "button": {
+                "$ref": "#/$defs/Button"
+              },
+              "count": {
+                "description": "1 to 3.",
+                "format": "uint8",
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "const": "click",
+                "type": "string"
+              },
+              "modifiers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "button",
+              "count",
+              "modifiers"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "button": {
+                "$ref": "#/$defs/Button"
+              },
+              "kind": {
+                "const": "mouse_down",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "button"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "button": {
+                "$ref": "#/$defs/Button"
+              },
+              "kind": {
+                "const": "mouse_up",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "button"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "move",
+                "type": "string"
+              },
+              "to": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "to"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "button": {
+                "$ref": "#/$defs/Button"
+              },
+              "from": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "drag",
+                "type": "string"
+              },
+              "modifiers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "to": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "to",
+              "button",
+              "modifiers"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "`dx` and `dy` in lines: positive is right and down.",
+            "properties": {
+              "at": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "dx": {
+                "format": "double",
+                "type": "number"
+              },
+              "dy": {
+                "format": "double",
+                "type": "number"
+              },
+              "kind": {
+                "const": "scroll",
+                "type": "string"
+              },
+              "modifiers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "dx",
+              "dy",
+              "modifiers"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "type",
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "text"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Press the keys together and let go, `repeat` times: `[\"cmd\", \"l\"]`. Keys have the names of\n`realtime-agent-core/crates/protocol/src/keys.rs`, here and wherever an action names one.\nWhat `delete` deletes is up to the machine: it is the key so labelled. A key the computer\nitself takes, such as `volumeup`, comes alone, and goes to no window.",
+            "properties": {
+              "keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "key",
+                "type": "string"
+              },
+              "repeat": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "keys",
+              "repeat"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "key_down",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "keys"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "key_up",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "keys"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "duration_ms": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "hold_key",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "keys",
+              "duration_ms"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "wait",
+                "type": "string"
+              },
+              "ms": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "ms"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Let go of every key and mouse button the shell holds.",
+            "properties": {
+              "kind": {
+                "const": "release_all",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Open an app, a folder, a file or a web page, as a click in the Dock or in Finder would.\n`target` is an app's name or bundle id, a path that starts with `/` or `~`, or an http or\nhttps URL. The shell finds what it names.",
+            "properties": {
+              "app": {
+                "description": "For a path or a URL: the app to open it in, by its name or bundle id, found as an app\ntarget is. Absent: the app the system opens it in, such as the default browser.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "open",
+                "type": "string"
+              },
+              "prefer": {
+                "description": "For an app that runs more than once: the processes the agent has worked in, the latest\nfirst. The first of them that is this app is gone back to; without one, the shell goes\nto the copy whose window is nearest to the front.",
+                "items": {
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "target": {
+                "type": "string"
+              },
+              "window": {
+                "description": "For an app that runs: the window of it to bring to the front. Absent: the app's own\nchoice.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "target"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Scroll the front window's control of this role and exact name into view, through the\nsystem's accessibility data: the pointer stays where it is. It fails when no control out\nof view is called so. `rect` is where it was found, in the image pixels of `basis_frame`:\nof several called so the one there is meant, and it fails when none is.",
+            "properties": {
+              "kind": {
+                "const": "reveal",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "rect": {
+                "$ref": "#/$defs/Rect"
+              },
+              "role": {
+                "$ref": "#/$defs/ElementRole"
+              }
+            },
+            "required": [
+              "kind",
+              "role",
+              "name",
+              "rect"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Button": {
+        "enum": [
+          "left",
+          "right",
+          "middle"
+        ],
+        "type": "string"
+      },
+      "CancelTarget": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "actions",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "action_ids"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Every action of one model reply; the shell also refuses its later ones.",
+            "properties": {
+              "kind": {
+                "const": "reply",
+                "type": "string"
+              },
+              "reply_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "reply_id"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Capture": {
+        "additionalProperties": false,
+        "properties": {
+          "excluded_apps": {
+            "description": "Apps whose windows are left out of the image, as the shell's own are, whose controls are\nnever read and in whose windows nothing is clicked: bundle identifiers on macOS.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "heartbeat_ms": {
+            "description": "A frame is sent this often when nothing changes.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "jpeg_quality": {
+            "description": "0 to 1.",
+            "format": "double",
+            "type": "number"
+          },
+          "max_fps": {
+            "description": "The most frames a second the shell sends; it captures faster than it sends.",
+            "format": "double",
+            "type": "number"
+          },
+          "max_image": {
+            "description": "The image is scaled down to fit this width and height, keeping its shape; never up.",
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "target": {
+            "$ref": "#/$defs/CaptureTarget"
+          }
+        },
+        "required": [
+          "target",
+          "max_image",
+          "max_fps",
+          "heartbeat_ms",
+          "jpeg_quality"
+        ],
+        "type": "object"
+      },
+      "CaptureTarget": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "const": "display",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "const": "window",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "bundle_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "app",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "bundle_id"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Check": {
+        "description": "What must be unchanged since the basis frame for the action to be posted. Whatever it says,\nthe shell also checks the epoch, that it still has the basis frame, and the layout.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "By the action: around a click's point, at both ends of a drag, the frontmost window for\nkeys, text and a reveal, nothing for a scroll at a point, a wait, a release or an open.",
+            "properties": {
+              "kind": {
+                "const": "auto",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "These rectangles of the basis frame.",
+            "properties": {
+              "kind": {
+                "const": "regions",
+                "type": "string"
+              },
+              "rects": {
+                "items": {
+                  "$ref": "#/$defs/Rect"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "rects"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "The frontmost window is the same one.",
+            "properties": {
+              "kind": {
+                "const": "focus",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "skip",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Confirm": {
+        "additionalProperties": false,
+        "properties": {
+          "about": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/About"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of the shell's own question: the same as facts, for whoever shows it in words and in a\nlanguage of its own. Left out of a model's question and of one about an app that the user\nkeeps out of the picture."
+          },
+          "folder": {
+            "description": "Of a [`Question`] about work that has not begun: the folder it would be done in, which the user\nmay change first ([`QuestionFolder`]).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "$ref": "#/$defs/Wording"
+          },
+          "timeout_ms": {
+            "description": "No answer for this long is a no.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text",
+          "timeout_ms"
+        ],
+        "type": "object"
+      },
+      "Does": {
+        "description": "What an action would do, by the name of what it presses, or by the key and what has the keyboard.",
+        "oneOf": [
+          {
+            "enum": [
+              "send",
+              "publish",
+              "submit",
+              "share",
+              "pay",
+              "buy",
+              "delete",
+              "quit",
+              "move",
+              "rename"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "trash",
+            "description": "What is selected goes to the Trash, from which it can be taken back.",
+            "type": "string"
+          },
+          {
+            "const": "empty",
+            "description": "The Trash is emptied.",
+            "type": "string"
+          },
+          {
+            "const": "discard",
+            "description": "Changes are thrown away.",
+            "type": "string"
+          },
+          {
+            "const": "grant",
+            "description": "Something is allowed to an app, a person or a site.",
+            "type": "string"
+          },
+          {
+            "const": "close_unsaved",
+            "description": "A window goes that has changes which are not saved.",
+            "type": "string"
+          },
+          {
+            "const": "close_tabs",
+            "description": "A window goes with all its tabs.",
+            "type": "string"
+          },
+          {
+            "const": "run",
+            "description": "A command that is typed in a terminal runs.",
+            "type": "string"
+          },
+          {
+            "const": "paste",
+            "description": "What is pasted into a terminal runs, if it has a line end.",
+            "type": "string"
+          },
+          {
+            "const": "change",
+            "description": "Something kept is changed or removed.",
+            "type": "string"
+          },
+          {
+            "const": "password",
+            "description": "Text goes into a password field, or may go into one.",
+            "type": "string"
+          },
+          {
+            "const": "press",
+            "description": "One of the words the user is asked about, and nothing more is known of it.",
+            "type": "string"
+          }
+        ]
+      },
+      "Element": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "name": {
+            "description": "What it is called: its title, else its description, else its placeholder text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "out_of_sight": {
+            "description": "It is scrolled out of view, `rect` where it would be: only a [`LocateQuery::Name`] that\nasks for such controls finds one, and an [`Action::Reveal`] brings it into view.",
+            "type": "boolean"
+          },
+          "rect": {
+            "$ref": "#/$defs/Rect",
+            "description": "Where it is, in image pixels."
+          },
+          "role": {
+            "$ref": "#/$defs/ElementRole"
+          },
+          "value": {
+            "description": "Its value when short: a text field's text, `on` or `off` for a checkbox. Never a\npassword field's. A stepper has one only when text can be typed into it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "within": {
+            "description": "The text around it that tells it from others of its kind and name in the same reading, or\nof its kind and without a name: \"April\" for the button \"Report\" in April's row. It is what\nthe smallest thing that holds it and none of them (a row, an item, a card, a group, a\ndialog) is called or first says, else the heading it stands under; at most [`MAX_WITHIN`]\ncharacters. Left out for a control whose name is its own, and where the shell found no\nsuch text in its time.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "role",
+          "enabled",
+          "rect"
+        ],
+        "type": "object"
+      },
+      "ElementRole": {
+        "oneOf": [
+          {
+            "enum": [
+              "button",
+              "link",
+              "text_field",
+              "search_field",
+              "password_field",
+              "text_area",
+              "combo_box",
+              "checkbox",
+              "switch",
+              "radio_button",
+              "tab",
+              "pop_up_button",
+              "menu_button",
+              "menu_item",
+              "slider",
+              "disclosure_triangle",
+              "stepper"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "row",
+            "description": "A row of a list or a table.",
+            "type": "string"
+          }
+        ]
+      },
+      "ElementsWhen": {
+        "oneOf": [
+          {
+            "enum": [
+              "every_frame"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "on_change",
+            "description": "After the picture changed, as in `normal`.",
+            "type": "string"
+          },
+          {
+            "const": "off",
+            "description": "Never: frames carry no controls.",
+            "type": "string"
+          }
+        ]
+      },
+      "Evidence": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "No frame after the basis frame changed this rectangle of it: also where the screen was\nchanging by itself, which other checks let pass.",
+            "properties": {
+              "kind": {
+                "const": "unchanged",
+                "type": "string"
+              },
+              "rect": {
+                "$ref": "#/$defs/Rect"
+              }
+            },
+            "required": [
+              "kind",
+              "rect"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "The newest frame's controls hold exactly one control of this role and name, with this\nvalue (absent: none) and this enabled state.",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "kind": {
+                "const": "control",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "rect": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Rect"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Where the decision saw it, in the frame's pixels: the control must still cover this\nrectangle's centre, where a click on it goes. Absent: it may be anywhere."
+              },
+              "role": {
+                "$ref": "#/$defs/ElementRole"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "role",
+              "name",
+              "enabled"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Guard": {
+        "additionalProperties": false,
+        "description": "What a policy's decision to act rested on. Besides `check`, the gate then also requires the\nbasis frame's front window to be the front window still.",
+        "properties": {
+          "evidence": {
+            "description": "Each must still hold.",
+            "items": {
+              "$ref": "#/$defs/Evidence"
+            },
+            "type": "array"
+          },
+          "expires_us": {
+            "description": "The decision is void after this time on the shell's clock. The time the user is asked\nabout the action does not count.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "process": {
+            "description": "The app the policy works in, by its process: the one in front when the policy was given,\nor one it opened since. The action goes to no other. Absent where the shell has not said\nwhich app is in front.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "revision": {
+            "description": "The revision of the policy that decided it, for the records.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "transaction": {
+            "description": "A purchase, a submission or another step that must not happen twice: its id, the same\nfor every try of the same step.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "expires_us",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "LivePhase": {
+        "oneOf": [
+          {
+            "const": "off",
+            "description": "Live is off: the microphone need not be sent.",
+            "type": "string"
+          },
+          {
+            "const": "connecting",
+            "description": "The session with the model is being opened, or opened again.",
+            "type": "string"
+          },
+          {
+            "const": "listening",
+            "description": "Open, and the model is quiet.",
+            "type": "string"
+          },
+          {
+            "const": "speaking",
+            "description": "The model's voice is coming.",
+            "type": "string"
+          },
+          {
+            "const": "acting",
+            "description": "An action of the model is on its way through the gate; it wins over `speaking`.",
+            "type": "string"
+          },
+          {
+            "const": "error",
+            "description": "Live ended without being asked to, and is off.",
+            "type": "string"
+          }
+        ]
+      },
+      "LocateQuery": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "The control a click at this point lands on: what the system finds at the point, or the\nnearest of its parents that is a control. Whatever window is there.",
+            "properties": {
+              "at": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "kind": {
+                "const": "point",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "at"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "The controls of this window, in sight, that have every word of `name` in their name or in\nthe text around them ([`Element::within`]), one at least in their name: words are\nruns of letters and digits, compared without case; one written without spaces (Chinese) is\nlooked for inside the name. At most [`MAX_LOCATED`], read for at most 150 ms, or 800 ms\nwith `out_of_sight`: a long page has many more out of view than in it.",
+            "properties": {
+              "kind": {
+                "const": "name",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "out_of_sight": {
+                "description": "Those scrolled out of view too, after the ones in sight and each marked so\n([`Element::out_of_sight`]).",
+                "type": "boolean"
+              },
+              "pid": {
+                "description": "The window's app and the window server's number for it, as the frame's\n[`Frontmost`] gives them.",
+                "format": "int64",
+                "type": "integer"
+              },
+              "window": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "name",
+              "pid",
+              "window"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "PerceiveMode": {
+        "oneOf": [
+          {
+            "const": "normal",
+            "description": "As configured: what the shell does when no `perceive` came.",
+            "type": "string"
+          },
+          {
+            "const": "motion",
+            "description": "For a policy that acts on every frame: no frame waits for the controls, and the\nframe's `stages` say what was skipped.",
+            "type": "string"
+          }
+        ]
+      },
+      "Reason": {
+        "oneOf": [
+          {
+            "enum": [
+              "not_holder",
+              "layout_changed",
+              "confirm_denied",
+              "confirm_timeout",
+              "prior_rejected",
+              "user_takeover",
+              "stopped",
+              "invalid",
+              "injection_failed",
+              "cancelled_by_core"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "frame_unknown",
+            "description": "The basis frame is no longer in the shell's history.",
+            "type": "string"
+          },
+          {
+            "const": "stale_target",
+            "description": "The target region changed after the basis frame, another app's window is over it, or the\nkeyboard is no longer in the window it was in.",
+            "type": "string"
+          },
+          {
+            "const": "capture_stalled",
+            "description": "The shell has no recent frame to check against.",
+            "type": "string"
+          },
+          {
+            "const": "app_not_allowed",
+            "description": "It would land in an app the user does not allow acting in, or keeps out of the picture.",
+            "type": "string"
+          },
+          {
+            "const": "not_agreed",
+            "description": "The user was asked about it before, whoever sent it then, and has not said yes: it is\nrefused without a question until they say or do something.",
+            "type": "string"
+          },
+          {
+            "const": "id_reused",
+            "description": "The action id was used before with other content.",
+            "type": "string"
+          },
+          {
+            "const": "user_talking",
+            "description": "The user pressed the talk key: the action was stopped part of the way, or, with the rest\nof its reply, not started.",
+            "type": "string"
+          },
+          {
+            "const": "user_said",
+            "description": "The user said something new, typed or spoken, before it ran.",
+            "type": "string"
+          },
+          {
+            "const": "repeated",
+            "description": "The agent's last tries at this target, two unless the user set another number, showed no\neffect: another is not made.",
+            "type": "string"
+          },
+          {
+            "const": "no_effect",
+            "description": "Done through the accessibility interface, and what the shell read back shows that nothing\nhappened: the box is not ticked, the field does not hold the text.",
+            "type": "string"
+          },
+          {
+            "const": "user_using_mouse",
+            "description": "It needs the real pointer and the user kept moving it: it was not posted.",
+            "type": "string"
+          },
+          {
+            "const": "evidence_changed",
+            "description": "What the policy's decision rested on ([`Guard::evidence`]) no longer holds.",
+            "type": "string"
+          },
+          {
+            "const": "expired",
+            "description": "The policy's decision ran out of time ([`Guard::expires_us`]) before it was posted.",
+            "type": "string"
+          },
+          {
+            "const": "not_in_front",
+            "description": "Text or a key after an `open` of its reply, and the window in front once the screen was at\nrest was not one of what that opened; or a policy's action, and another app than the one it\nworks in ([`Guard::process`]) is in front. The detail says what is in front.",
+            "type": "string"
+          }
+        ]
+      },
+      "ReceiptStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "queued"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "applied",
+            "description": "Its events were posted to the system. Whether they took effect shows in [`Settled`] and in\nthe next frame.",
+            "type": "string"
+          },
+          {
+            "const": "rejected",
+            "description": "A check failed; nothing was posted.",
+            "type": "string"
+          },
+          {
+            "const": "interrupted",
+            "description": "Stopped part of the way: the user took over, or the action was cancelled while it ran.",
+            "type": "string"
+          },
+          {
+            "const": "cancelled",
+            "description": "Cancelled at the core's request before it started.",
+            "type": "string"
+          },
+          {
+            "const": "dropped",
+            "description": "Never started: an earlier action of its reply was rejected, or the holder changed.",
+            "type": "string"
+          },
+          {
+            "const": "failed",
+            "description": "The system refused the events.",
+            "type": "string"
+          }
+        ]
+      },
+      "Rect": {
+        "additionalProperties": false,
+        "properties": {
+          "h": {
+            "format": "double",
+            "type": "number"
+          },
+          "w": {
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "type": "object"
+      },
+      "Settle": {
+        "additionalProperties": false,
+        "description": "When the screen counts as at rest after an action.",
+        "properties": {
+          "no_change_ms": {
+            "description": "When nothing has changed this long after an action's last event, it is at rest at once\n(`no_change` in [`Settled`]). A change that starts later is not the action's.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "quiet_ms": {
+            "description": "At rest: no change for this long.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "timeout_ms": {
+            "description": "The longest wait for rest.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quiet_ms",
+          "timeout_ms",
+          "no_change_ms"
+        ],
+        "type": "object"
+      },
+      "ShowState": {
+        "enum": [
+          "idle",
+          "listening",
+          "thinking",
+          "acting",
+          "waiting_user",
+          "stopped"
+        ],
+        "type": "string"
+      },
+      "ShowText": {
+        "additionalProperties": false,
+        "properties": {
+          "append": {
+            "description": "Add to the text shown under this id, in place of replacing it.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "One reply's pieces share an id.",
+            "type": "string"
+          },
+          "text": {
+            "$ref": "#/$defs/Wording"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "append"
+        ],
+        "type": "object"
+      },
+      "Speaker": {
+        "enum": [
+          "user",
+          "agent"
+        ],
+        "type": "string"
+      },
+      "Wording": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "values": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/Wording"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "key"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Words for the user: a text, or the key of one of the library's with what is put into it."
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "action_gap_ms": {
+            "description": "The least time between two actions' first events, in milliseconds.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "capture": {
+            "$ref": "#/$defs/Capture"
+          },
+          "settle": {
+            "$ref": "#/$defs/Settle"
+          },
+          "type": {
+            "const": "configure",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "capture",
+          "action_gap_ms",
+          "settle"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Asks the shell to give the right to act to an agent, or to take it back.",
+        "properties": {
+          "agent": {
+            "description": "The agent to hold it; absent to give it up.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "holder.request",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "One action for the shell to check and post.",
+        "properties": {
+          "action": {
+            "$ref": "#/$defs/Action"
+          },
+          "action_id": {
+            "description": "The core's idempotency key: a resend with the same content never runs twice.",
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "apart_from": {
+            "description": "Of a step of a team's that stands apart from the others of its round, and is a reply by\nitself: the reply that those are of. Neither is dropped for the other; text and keys still go\nto what an `open` before them in the round opened.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "basis_frame": {
+            "description": "The frame the action was decided on; its coordinates are in that frame's pixels.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "check": {
+            "$ref": "#/$defs/Check"
+          },
+          "confirm": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Confirm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ask the user first; the shell posts the action only on a yes, once."
+          },
+          "control": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Element"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The control the target was found to be, as it was read then: a question about it that the\nuser has not said yes to stands for it wherever it has moved since. Absent where no\ncontrol is known."
+          },
+          "epoch": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "guard": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Guard"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For an action a policy decided on, without a model: what the decision rested on, which\nmust still hold when the action is accepted and again right before it is posted."
+          },
+          "more": {
+            "description": "Of a `type`: its text is still being written. The rest follows as [`TypeMore`], and the\naction is not over before the last of it. Only for a shell that says it can with\n[`Capability::TypeMore`].",
+            "type": "boolean"
+          },
+          "reply_id": {
+            "description": "The model reply it came from. When one of a reply's actions is rejected the shell drops the\nlater ones.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_pid": {
+            "description": "The app whose control the target was found to be, by its process: where another app's\nwindow is over it, the shell does nothing. Absent for a target that may be any window's.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "const": "act",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "epoch",
+          "agent",
+          "basis_frame",
+          "action",
+          "check"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What follows of the text of an [`Act`] sent with `more`. The action stays one: its checks and\nany question to the user are over with its first text, and its one receipt comes when the last\nof the text is typed. For an action that is over it changes nothing.",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "last": {
+            "description": "The text ends here.",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "Goes right after the text sent so far; empty when nothing follows it.",
+            "type": "string"
+          },
+          "type": {
+            "const": "type.more",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "text",
+          "last"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Whether anything is different on the screen since an action that ran, but for what was changing\nbefore it: the gate refuses a target that was tried too often with nothing changed.",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "effect",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "changed"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Takes back actions that have not started; one that is running is interrupted.",
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/CancelTarget"
+          },
+          "type": {
+            "const": "cancel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "target"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Asks the user about something that is no action on the screen: work that a command-line agent\nis to do. The shell shows it as it shows an action's `confirm`, one after the other when\nseveral are asked, each with its whole time to answer, and answers with [`QuestionAnswered`].\n[`Hello::pre_authorized`] does not answer it: that yes is for what the task does on the screen.",
+        "properties": {
+          "confirm": {
+            "$ref": "#/$defs/Confirm"
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The question is taken back: no answer to it counts any more.",
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "question.over",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What the shell shows the user. A field left out keeps what is shown.",
+        "properties": {
+          "cost_usd": {
+            "description": "What the session has spent so far.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ShowState"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ShowText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "show",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "How the shell captures and reads the screen from now on, until the next `perceive`. Password\nfields stay masked and left-out apps stay out of the picture in every mode.",
+        "properties": {
+          "elements": {
+            "$ref": "#/$defs/ElementsWhen",
+            "description": "When the shell reads the front window's controls."
+          },
+          "max_fps": {
+            "description": "The most frames a second the shell sends, in place of [`Capture::max_fps`].",
+            "format": "double",
+            "type": "number"
+          },
+          "mode": {
+            "$ref": "#/$defs/PerceiveMode"
+          },
+          "type": {
+            "const": "perceive",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "mode",
+          "max_fps",
+          "elements"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Read the text in these rectangles of a frame the shell still holds. Answered with one\n`ocr.result` or one `ocr.failed`.",
+        "properties": {
+          "frame_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rects": {
+            "description": "In the frame's image pixels; at least one. One that reaches beyond the image is only for a\nshell with [`Capability::PageText`].",
+            "items": {
+              "$ref": "#/$defs/Rect"
+            },
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "ocr",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "frame_id",
+          "rects"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Capture a part of the screen anew at the display's own pixels, as it is now: a close-up a\nmodel asked for, to read small text or to point at a small control. Password fields are\nblacked out and left-out apps stay out of it, as in a frame. Answered with one `zoom.result`\nor one `zoom.failed`.",
+        "properties": {
+          "frame_id": {
+            "description": "A frame the shell sent lately: its geometry says where on the desktop `rect` is.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_image": {
+            "description": "The close-up is scaled down to fit this width and height, keeping its shape; it is never\nlarger than the display's own pixels under `rect`.",
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "rect": {
+            "$ref": "#/$defs/Rect",
+            "description": "In that frame's image pixels, inside its image."
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "zoom",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "frame_id",
+          "rect",
+          "max_image"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Look a control up in the system's accessibility data now, beyond the frame's table: a shell\nsays it can with [`Capability::Locate`]. Answered with one `located` or one `locate.failed`.\nThe controls of an app left out of the picture are never read.",
+        "properties": {
+          "frame_id": {
+            "description": "A frame the shell sent lately: its geometry says where on the desktop the query's points\nare, and the answer's rectangles are in its image pixels.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "$ref": "#/$defs/LocateQuery"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "locate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "frame_id",
+          "query"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "How Live stands; sent on every change.",
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Wording"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "In words for the user: with `error`, and with an `off` the user did not ask for."
+          },
+          "state": {
+            "$ref": "#/$defs/LivePhase"
+          },
+          "type": {
+            "const": "live.state",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "state"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A piece of the model's voice to play after what is queued; its samples (16-bit, little\nendian) are the message's block, in the format the model's provider sends.",
+        "properties": {
+          "channels": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rate": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "live.audio",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "rate",
+          "channels"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Stop playing now and throw away the voice that is queued: the user started to speak over the\nmodel, or Live went off. A [`LiveAudio`] after it is to be played.",
+        "properties": {
+          "type": {
+            "const": "live.drop",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Words said in Live, as text. The pieces of one utterance share an `id`; each piece is added\nto the ones before it and carries its own spaces.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "const": "live.words",
+            "type": "string"
+          },
+          "who": {
+            "$ref": "#/$defs/Speaker"
+          }
+        },
+        "required": [
+          "type",
+          "who",
+          "id",
+          "text"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What Live has used since its [`LiveStart`], sent when the provider reports usage.",
+        "properties": {
+          "cost_usd": {
+            "description": "Absent when the model's configuration has no prices.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "input_tokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "output_tokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "live.usage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "input_tokens",
+          "output_tokens"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What became of a command of the Live agent's, for the user to see: Live has no task, so no\nprogress card follows what it does. One for each command that reached the gate, when its\ncall is answered, and one for a call the core refused before the gate.",
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Wording"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "In words for the user, why the core refused it before the gate: it named a control that\nis not on the screen, the call had more than three commands. With `applied`, that the\nscreen does not show that it worked."
+          },
+          "line": {
+            "description": "The command as the model wrote it: `(Send) click 494 213`.",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Reason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The gate's reason, when the gate did not run it."
+          },
+          "status": {
+            "$ref": "#/$defs/ReceiptStatus",
+            "description": "`applied` when it ran; else what a receipt would say of it."
+          },
+          "type": {
+            "const": "live.action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "line",
+          "status"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "While Live is on and a task's agent works, the user began to speak: with `on`, the shell\nposts no new action and asks no question until `on` is false. The action at the executor is\nfinished, what is queued waits and nothing is dropped; the holder keeps the right to act. It\nis not a stop: Live's model hears what the user says and decides whether the task stops,\ngets new words or goes on. A hold ends by itself when the right to act changes hands.",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "live.hold",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "on"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "CoreMessage"
+  },
+  "protocol": "shell/1",
+  "shell_to_core": {
+    "$defs": {
+      "About": {
+        "additionalProperties": false,
+        "description": "What a question before an action is about. Each part is there only when it is certain.",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "control": {
+            "description": "The name of the control that is pressed, or of the field a key is pressed in, as its app has\nit.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "does": {
+            "$ref": "#/$defs/Does"
+          },
+          "keys": {
+            "description": "The keys that are pressed, as a keyboard of the system labels them.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "more": {
+            "description": "How many more are selected than are named.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ElementRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind of that control, when it has a name."
+          },
+          "sends": {
+            "description": "The message that goes out, whole, as it was typed.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_before_s": {
+            "description": "The same text went out there this long ago ([`Micros`] in whole seconds).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tabs": {
+            "description": "How many tabs go with the window.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "What the window's field for the recipient holds.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "what": {
+            "description": "The names of what is selected, for what deletes that: the first five, as the app has them.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "whole_task": {
+            "description": "The user may say yes to all of this kind for the rest of the task. The gate says so.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "does",
+          "app"
+        ],
+        "type": "object"
+      },
+      "AllowedApps": {
+        "description": "The apps actions may land on. The user sets it in the shell; the core only reads it.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "const": "all",
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Bundle identifiers on macOS. An `open` names one of them by its bundle identifier.",
+            "properties": {
+              "apps": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "mode": {
+                "const": "only",
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode",
+              "apps"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Asker": {
+        "description": "Who wants the user's word.",
+        "oneOf": [
+          {
+            "const": "model",
+            "description": "The model, with `confirm` ([`Act::confirm`]).",
+            "type": "string"
+          },
+          {
+            "const": "shell",
+            "description": "The shell's own rule about what the action lands on, whatever the model wrote.",
+            "type": "string"
+          }
+        ]
+      },
+      "AudioEnd": {
+        "enum": [
+          "released",
+          "cancelled"
+        ],
+        "type": "string"
+      },
+      "Capability": {
+        "oneOf": [
+          {
+            "enum": [
+              "capture",
+              "input",
+              "overlay",
+              "hotkeys",
+              "microphone"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "locate",
+            "description": "It answers [`Locate`]: what control is at a point, and which controls of a window bear a\nname, beyond those a frame lists.",
+            "type": "string"
+          },
+          {
+            "const": "type_more",
+            "description": "It types a text that is still being written ([`Act::more`], [`TypeMore`]).",
+            "type": "string"
+          },
+          {
+            "const": "judge",
+            "description": "It has rules of its own for what the user is asked about, and says before a question of the\nmodel's what it would ask itself: then that is the one question.",
+            "type": "string"
+          },
+          {
+            "const": "page_text",
+            "description": "It has the text of all of the page in front, also of what is scrolled out of sight: it\nanswers an [`Ocr`] whose rectangle reaches beyond the frame's image.",
+            "type": "string"
+          }
+        ]
+      },
+      "Changed": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "The first frame, or one whose changes are not known as rectangles.",
+            "properties": {
+              "kind": {
+                "const": "everything",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Rectangles in image pixels.",
+            "properties": {
+              "kind": {
+                "const": "rects",
+                "type": "string"
+              },
+              "rects": {
+                "items": {
+                  "$ref": "#/$defs/Rect"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "rects"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "A heartbeat: nothing changed.",
+            "properties": {
+              "kind": {
+                "const": "nothing",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ConfirmationState": {
+        "oneOf": [
+          {
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "shown",
+            "description": "The user is asked; the action waits for the answer.",
+            "type": "string"
+          },
+          {
+            "const": "timed_out",
+            "description": "No answer in time, which counts as a no.",
+            "type": "string"
+          },
+          {
+            "const": "withdrawn",
+            "description": "Taken back unanswered: the action will not run.",
+            "type": "string"
+          },
+          {
+            "const": "pre_authorized",
+            "description": "Not asked: the session is pre-authorized ([`Hello::pre_authorized`]), so it counts as a\nyes.",
+            "type": "string"
+          }
+        ]
+      },
+      "Display": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "main": {
+            "type": "boolean"
+          },
+          "name": {
+            "description": "What the system calls it, no two alike: by this a configuration names one, as its `id` may\nbe another once it is plugged in again.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "description": "The top-left corner in global points.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "pixels": {
+            "description": "Width and height in pixels.",
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "size": {
+            "description": "Width and height in points.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "size",
+          "pixels",
+          "main"
+        ],
+        "type": "object"
+      },
+      "Does": {
+        "description": "What an action would do, by the name of what it presses, or by the key and what has the keyboard.",
+        "oneOf": [
+          {
+            "enum": [
+              "send",
+              "publish",
+              "submit",
+              "share",
+              "pay",
+              "buy",
+              "delete",
+              "quit",
+              "move",
+              "rename"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "trash",
+            "description": "What is selected goes to the Trash, from which it can be taken back.",
+            "type": "string"
+          },
+          {
+            "const": "empty",
+            "description": "The Trash is emptied.",
+            "type": "string"
+          },
+          {
+            "const": "discard",
+            "description": "Changes are thrown away.",
+            "type": "string"
+          },
+          {
+            "const": "grant",
+            "description": "Something is allowed to an app, a person or a site.",
+            "type": "string"
+          },
+          {
+            "const": "close_unsaved",
+            "description": "A window goes that has changes which are not saved.",
+            "type": "string"
+          },
+          {
+            "const": "close_tabs",
+            "description": "A window goes with all its tabs.",
+            "type": "string"
+          },
+          {
+            "const": "run",
+            "description": "A command that is typed in a terminal runs.",
+            "type": "string"
+          },
+          {
+            "const": "paste",
+            "description": "What is pasted into a terminal runs, if it has a line end.",
+            "type": "string"
+          },
+          {
+            "const": "change",
+            "description": "Something kept is changed or removed.",
+            "type": "string"
+          },
+          {
+            "const": "password",
+            "description": "Text goes into a password field, or may go into one.",
+            "type": "string"
+          },
+          {
+            "const": "press",
+            "description": "One of the words the user is asked about, and nothing more is known of it.",
+            "type": "string"
+          }
+        ]
+      },
+      "Element": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "name": {
+            "description": "What it is called: its title, else its description, else its placeholder text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "out_of_sight": {
+            "description": "It is scrolled out of view, `rect` where it would be: only a [`LocateQuery::Name`] that\nasks for such controls finds one, and an [`Action::Reveal`] brings it into view.",
+            "type": "boolean"
+          },
+          "rect": {
+            "$ref": "#/$defs/Rect",
+            "description": "Where it is, in image pixels."
+          },
+          "role": {
+            "$ref": "#/$defs/ElementRole"
+          },
+          "value": {
+            "description": "Its value when short: a text field's text, `on` or `off` for a checkbox. Never a\npassword field's. A stepper has one only when text can be typed into it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "within": {
+            "description": "The text around it that tells it from others of its kind and name in the same reading, or\nof its kind and without a name: \"April\" for the button \"Report\" in April's row. It is what\nthe smallest thing that holds it and none of them (a row, an item, a card, a group, a\ndialog) is called or first says, else the heading it stands under; at most [`MAX_WITHIN`]\ncharacters. Left out for a control whose name is its own, and where the shell found no\nsuch text in its time.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "role",
+          "enabled",
+          "rect"
+        ],
+        "type": "object"
+      },
+      "ElementRole": {
+        "oneOf": [
+          {
+            "enum": [
+              "button",
+              "link",
+              "text_field",
+              "search_field",
+              "password_field",
+              "text_area",
+              "combo_box",
+              "checkbox",
+              "switch",
+              "radio_button",
+              "tab",
+              "pop_up_button",
+              "menu_button",
+              "menu_item",
+              "slider",
+              "disclosure_triangle",
+              "stepper"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "row",
+            "description": "A row of a list or a table.",
+            "type": "string"
+          }
+        ]
+      },
+      "Elements": {
+        "additionalProperties": false,
+        "description": "The controls a shell found in the front window: those whose centre is in the image.",
+        "properties": {
+          "items": {
+            "description": "In the order the shell found them; at most [`MAX_ELEMENTS`].",
+            "items": {
+              "$ref": "#/$defs/Element"
+            },
+            "type": "array"
+          },
+          "truncated": {
+            "description": "The window has more: the shell stopped at [`MAX_ELEMENTS`] or at its time limit.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "truncated"
+        ],
+        "type": "object"
+      },
+      "FrameStages": {
+        "additionalProperties": false,
+        "description": "The shell's steps for one frame, each by the time it ended on the shell's clock. The frame is\nsent right after the last of them.",
+        "properties": {
+          "arrived_us": {
+            "description": "The system handed the picture to the shell.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "elements_us": {
+            "description": "The controls were read; absent when the frame kept the table read before.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "encoded_us": {
+            "description": "The picture was encoded; absent for a frame sent without one.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "frontmost_us": {
+            "description": "The window in front was looked up.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "skipped": {
+            "description": "The steps the frame went without although its picture changed, because of how the core\nasked the shell to perceive ([`Perceive`]); left out when there are none.",
+            "items": {
+              "$ref": "#/$defs/FrameStep"
+            },
+            "type": "array"
+          },
+          "taken_us": {
+            "description": "The shell took the frame up to send it; until then it waited behind the frame before.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arrived_us",
+          "taken_us",
+          "frontmost_us"
+        ],
+        "type": "object"
+      },
+      "FrameStep": {
+        "description": "A step of the shell's for a frame.",
+        "oneOf": [
+          {
+            "const": "elements",
+            "description": "Reading the controls: the frame's `elements`, if it has any, were read on an earlier\npicture.",
+            "type": "string"
+          }
+        ]
+      },
+      "Frontmost": {
+        "additionalProperties": false,
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "bundle_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pid": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Window"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The app's window with the keyboard; its topmost one when the app does not say."
+          }
+        },
+        "required": [
+          "app",
+          "pid"
+        ],
+        "type": "object"
+      },
+      "Geometry": {
+        "additionalProperties": false,
+        "properties": {
+          "display": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "image": {
+            "description": "The image's width and height in pixels.",
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "layout": {
+            "description": "The layout the frame was captured under ([`Displays::layout`]).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "source": {
+            "$ref": "#/$defs/Rect",
+            "description": "The part of the desktop the image shows, in global points."
+          }
+        },
+        "required": [
+          "image",
+          "source",
+          "display",
+          "layout"
+        ],
+        "type": "object"
+      },
+      "Grant": {
+        "oneOf": [
+          {
+            "enum": [
+              "granted",
+              "denied"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "undetermined",
+            "description": "The user has not been asked yet.",
+            "type": "string"
+          }
+        ]
+      },
+      "HasKeyboard": {
+        "additionalProperties": false,
+        "description": "The control that has the keyboard, as the app tells it: it need not be in [`Elements`].",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ElementRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Absent for one of a kind that [`Elements`] does not name."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "HolderReason": {
+        "oneOf": [
+          {
+            "enum": [
+              "startup",
+              "permission_lost",
+              "displays_changed"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "requested",
+            "description": "The core asked.",
+            "type": "string"
+          },
+          {
+            "const": "user_input",
+            "description": "The user touched the mouse or the keyboard.",
+            "type": "string"
+          },
+          {
+            "const": "stop",
+            "description": "The stop key or button. No request is granted until the user starts again.",
+            "type": "string"
+          },
+          {
+            "const": "escape",
+            "description": "Escape twice: the same as stop.",
+            "type": "string"
+          },
+          {
+            "const": "user_said",
+            "description": "The user said something new, typed or with the talk key, while an agent held the right.\nThe agent keeps it under a new epoch: what it sent before was written for what the user\nhad said until then, and is void.",
+            "type": "string"
+          }
+        ]
+      },
+      "HotkeyName": {
+        "oneOf": [
+          {
+            "enum": [
+              "talk",
+              "stop"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "start",
+            "description": "Opens the input box, or starts again after a stop.",
+            "type": "string"
+          },
+          {
+            "const": "card",
+            "description": "Switches the progress card between its two views. The core does nothing with it.",
+            "type": "string"
+          }
+        ]
+      },
+      "ImageEncoding": {
+        "enum": [
+          "jpeg",
+          "png"
+        ],
+        "type": "string"
+      },
+      "KeyPhase": {
+        "enum": [
+          "down",
+          "up"
+        ],
+        "type": "string"
+      },
+      "Means": {
+        "oneOf": [
+          {
+            "const": "pointer",
+            "description": "Mouse events: the real pointer moved, or a button went down or up where it is.",
+            "type": "string"
+          },
+          {
+            "const": "keyboard",
+            "description": "Key events only; the pointer stayed where it was.",
+            "type": "string"
+          },
+          {
+            "const": "accessibility",
+            "description": "Through the system's accessibility interface, on the control itself: no input events,\nand the pointer stayed where it was.",
+            "type": "string"
+          },
+          {
+            "const": "system",
+            "description": "By the system, as an `open` is: no input events.",
+            "type": "string"
+          }
+        ]
+      },
+      "OcrLine": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "description": "0 to 1.",
+            "format": "double",
+            "type": "number"
+          },
+          "rect": {
+            "$ref": "#/$defs/Rect",
+            "description": "Where the line is, in the frame's image pixels."
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "rect",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "OcrRegion": {
+        "additionalProperties": false,
+        "properties": {
+          "lines": {
+            "description": "The lines read in it, top to bottom; none when it holds no text.",
+            "items": {
+              "$ref": "#/$defs/OcrLine"
+            },
+            "type": "array"
+          },
+          "rect": {
+            "$ref": "#/$defs/Rect",
+            "description": "The rectangle asked about, in the frame's image pixels."
+          }
+        },
+        "required": [
+          "rect",
+          "lines"
+        ],
+        "type": "object"
+      },
+      "Party": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "agent",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "user",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "nobody",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "PauseAnswer": {
+        "oneOf": [
+          {
+            "const": "continue",
+            "description": "The task goes on.",
+            "type": "string"
+          },
+          {
+            "const": "end",
+            "description": "It ends with what is done.",
+            "type": "string"
+          }
+        ]
+      },
+      "Permissions": {
+        "additionalProperties": false,
+        "properties": {
+          "accessibility": {
+            "$ref": "#/$defs/Grant"
+          },
+          "microphone": {
+            "$ref": "#/$defs/Grant"
+          },
+          "screen_recording": {
+            "$ref": "#/$defs/Grant"
+          }
+        },
+        "required": [
+          "screen_recording",
+          "accessibility",
+          "microphone"
+        ],
+        "type": "object"
+      },
+      "Platform": {
+        "oneOf": [
+          {
+            "enum": [
+              "macos",
+              "windows",
+              "linux"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "page",
+            "description": "One web page in a browser of its own, with no desktop around it.",
+            "type": "string"
+          },
+          {
+            "const": "fake",
+            "description": "A scripted shell with no machine behind it, for tests and replays.",
+            "type": "string"
+          }
+        ]
+      },
+      "PolicyAnswer": {
+        "oneOf": [
+          {
+            "const": "write",
+            "description": "One is to be written.",
+            "type": "string"
+          },
+          {
+            "const": "use_kept",
+            "description": "The kept one that was offered is to be used, and gone on from.",
+            "type": "string"
+          },
+          {
+            "const": "not_now",
+            "description": "None is to be written in this task.",
+            "type": "string"
+          },
+          {
+            "const": "keep",
+            "description": "The policy that is over is kept, in the place of the one it began from; what was proposed for\nthe user's memory is kept.",
+            "type": "string"
+          },
+          {
+            "const": "drop",
+            "description": "It is not. What a model kept in the user's memory or let go of, and said so, is taken back.",
+            "type": "string"
+          },
+          {
+            "const": "never",
+            "description": "It is not, and no model may propose anything for the user's memory again.",
+            "type": "string"
+          }
+        ]
+      },
+      "Progress": {
+        "additionalProperties": false,
+        "properties": {
+          "done": {
+            "description": "Steps done; of a `type`, how many characters (Unicode scalar values) of its text were\ntyped, so that the core can say which part of it stands there.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "of": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "done",
+          "of"
+        ],
+        "type": "object"
+      },
+      "QuestionAnswer": {
+        "oneOf": [
+          {
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "timed_out",
+            "description": "No answer in time, which counts as a no.",
+            "type": "string"
+          }
+        ]
+      },
+      "Reason": {
+        "oneOf": [
+          {
+            "enum": [
+              "not_holder",
+              "layout_changed",
+              "confirm_denied",
+              "confirm_timeout",
+              "prior_rejected",
+              "user_takeover",
+              "stopped",
+              "invalid",
+              "injection_failed",
+              "cancelled_by_core"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "frame_unknown",
+            "description": "The basis frame is no longer in the shell's history.",
+            "type": "string"
+          },
+          {
+            "const": "stale_target",
+            "description": "The target region changed after the basis frame, another app's window is over it, or the\nkeyboard is no longer in the window it was in.",
+            "type": "string"
+          },
+          {
+            "const": "capture_stalled",
+            "description": "The shell has no recent frame to check against.",
+            "type": "string"
+          },
+          {
+            "const": "app_not_allowed",
+            "description": "It would land in an app the user does not allow acting in, or keeps out of the picture.",
+            "type": "string"
+          },
+          {
+            "const": "not_agreed",
+            "description": "The user was asked about it before, whoever sent it then, and has not said yes: it is\nrefused without a question until they say or do something.",
+            "type": "string"
+          },
+          {
+            "const": "id_reused",
+            "description": "The action id was used before with other content.",
+            "type": "string"
+          },
+          {
+            "const": "user_talking",
+            "description": "The user pressed the talk key: the action was stopped part of the way, or, with the rest\nof its reply, not started.",
+            "type": "string"
+          },
+          {
+            "const": "user_said",
+            "description": "The user said something new, typed or spoken, before it ran.",
+            "type": "string"
+          },
+          {
+            "const": "repeated",
+            "description": "The agent's last tries at this target, two unless the user set another number, showed no\neffect: another is not made.",
+            "type": "string"
+          },
+          {
+            "const": "no_effect",
+            "description": "Done through the accessibility interface, and what the shell read back shows that nothing\nhappened: the box is not ticked, the field does not hold the text.",
+            "type": "string"
+          },
+          {
+            "const": "user_using_mouse",
+            "description": "It needs the real pointer and the user kept moving it: it was not posted.",
+            "type": "string"
+          },
+          {
+            "const": "evidence_changed",
+            "description": "What the policy's decision rested on ([`Guard::evidence`]) no longer holds.",
+            "type": "string"
+          },
+          {
+            "const": "expired",
+            "description": "The policy's decision ran out of time ([`Guard::expires_us`]) before it was posted.",
+            "type": "string"
+          },
+          {
+            "const": "not_in_front",
+            "description": "Text or a key after an `open` of its reply, and the window in front once the screen was at\nrest was not one of what that opened; or a policy's action, and another app than the one it\nworks in ([`Guard::process`]) is in front. The detail says what is in front.",
+            "type": "string"
+          }
+        ]
+      },
+      "ReceiptStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "queued"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "applied",
+            "description": "Its events were posted to the system. Whether they took effect shows in [`Settled`] and in\nthe next frame.",
+            "type": "string"
+          },
+          {
+            "const": "rejected",
+            "description": "A check failed; nothing was posted.",
+            "type": "string"
+          },
+          {
+            "const": "interrupted",
+            "description": "Stopped part of the way: the user took over, or the action was cancelled while it ran.",
+            "type": "string"
+          },
+          {
+            "const": "cancelled",
+            "description": "Cancelled at the core's request before it started.",
+            "type": "string"
+          },
+          {
+            "const": "dropped",
+            "description": "Never started: an earlier action of its reply was rejected, or the holder changed.",
+            "type": "string"
+          },
+          {
+            "const": "failed",
+            "description": "The system refused the events.",
+            "type": "string"
+          }
+        ]
+      },
+      "Rect": {
+        "additionalProperties": false,
+        "properties": {
+          "h": {
+            "format": "double",
+            "type": "number"
+          },
+          "w": {
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "type": "object"
+      },
+      "RefusedReason": {
+        "oneOf": [
+          {
+            "enum": [
+              "stopped"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "user_active",
+            "description": "The user's last input is too recent.",
+            "type": "string"
+          }
+        ]
+      },
+      "StatusCode": {
+        "oneOf": [
+          {
+            "enum": [
+              "permissions_changed",
+              "allowed_apps_changed",
+              "capture_stopped",
+              "capture_resumed"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "input_monitor_failed",
+            "description": "The shell can no longer tell the user's input from its own; it lets nobody act.",
+            "type": "string"
+          },
+          {
+            "const": "input_monitor_recovered",
+            "description": "It can again.",
+            "type": "string"
+          },
+          {
+            "const": "screen_hidden",
+            "description": "From the next frame on the screen is hidden from the models: the shell sends the frames'\npictures all black, without the window's title or its controls, and answers no `zoom`\nand no `locate`. `detail` says why, in words for the user: the system's Secure Event\nInput is on (a password is being typed) or a password manager is in front. Sent before\nthe first such frame.",
+            "type": "string"
+          },
+          {
+            "const": "screen_shown",
+            "description": "From the next frame on the screen is shown again. Sent before the first frame captured\nafter the shell found it safe, which carries its picture.",
+            "type": "string"
+          },
+          {
+            "const": "utterance_times",
+            "description": "For the records only: when the end of one utterance of the talk key happened. `detail`\nholds the shell's times in microseconds and the length of the audio (`key_up_us`,\n`asked_us`, `answered_us`, `audio_ms`), and after `no_text=` why it gave no text (it was\ncancelled, nothing was heard, or the engine's reason); never the audio or its words.",
+            "type": "string"
+          },
+          {
+            "const": "live_stopped",
+            "description": "For the records only: Live did not start, or it stopped by itself, on the shell's side\n(its microphone or its speakers did not open, gave nothing, or changed and could not go\non). `detail` is the reason, in the words the user was shown. What ends Live in the core\nis in the core's own records.",
+            "type": "string"
+          }
+        ]
+      },
+      "Surface": {
+        "description": "What a point lies on where there is no control.",
+        "oneOf": [
+          {
+            "const": "canvas",
+            "description": "A picture whose parts the system does not know: a canvas, a game, a remote desktop, a\nwindow of an app that tells the system nothing of what it shows.",
+            "type": "string"
+          },
+          {
+            "const": "content",
+            "description": "A page's or a window's own content or background: text, an empty space between controls.",
+            "type": "string"
+          }
+        ]
+      },
+      "Times": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_us": {
+            "description": "When the last check before posting ended.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inject_end_us": {
+            "description": "When the last event was posted.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inject_start_us": {
+            "description": "When the first event was posted.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "received_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "received_us"
+        ],
+        "type": "object"
+      },
+      "Way": {
+        "additionalProperties": false,
+        "description": "How the shell carried out an action, and why that way.",
+        "properties": {
+          "by": {
+            "$ref": "#/$defs/Means"
+          },
+          "into": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/HasKeyboard"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With a `type`: the control that had the keyboard as its text went out, when the app says."
+          },
+          "opened": {
+            "description": "With an `open`: the app it opened its target in, by the id [`Frontmost::bundle_id`] gives,\nwhen the shell can tell. What the open names and what the app calls itself differ (a path,\na web address, a name in another language).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "passwords": {
+            "description": "With a `type`: the pieces of its text that went into a password field, or may have, each\nfrom its first character to the one after its last, counted as in [`Progress`]. Empty when\nnone did; absent when there is no password field about, or the shell cannot tell. The core\nkeeps them out of every file it writes.",
+            "items": {
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "why": {
+            "description": "In plain words: what in the controls or the action decided it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "by",
+          "why"
+        ],
+        "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "Wording": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "values": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/Wording"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "key"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Words for the user: a text, or the key of one of the library's with what is put into it."
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "description": "The shell's first message.",
+        "properties": {
+          "allowed_apps": {
+            "$ref": "#/$defs/AllowedApps"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/$defs/Capability"
+            },
+            "type": "array"
+          },
+          "displays": {
+            "items": {
+              "$ref": "#/$defs/Display"
+            },
+            "type": "array"
+          },
+          "layout": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "permissions": {
+            "$ref": "#/$defs/Permissions"
+          },
+          "platform": {
+            "$ref": "#/$defs/Platform"
+          },
+          "pre_authorized": {
+            "description": "Every question before an action, the model's `confirm` and the shell's own alike, counts\nas a yes given in advance: none is shown, and each is reported as `pre_authorized`\n([`Confirmation`]). For benchmark and test runs whose task already grants what it asks\nfor; left out when off.",
+            "type": "boolean"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "shell": {
+            "description": "The shell's own version.",
+            "type": "string"
+          },
+          "type": {
+            "const": "hello",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "protocol",
+          "platform",
+          "shell",
+          "displays",
+          "layout",
+          "capabilities",
+          "permissions",
+          "allowed_apps"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The display layout changed. Frames of the old layout can no longer be an action's basis.",
+        "properties": {
+          "displays": {
+            "items": {
+              "$ref": "#/$defs/Display"
+            },
+            "type": "array"
+          },
+          "layout": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "displays",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "displays",
+          "layout"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The window in front is on this display, from the next frame on. Sent before that frame and only\nwhen it is another display than was said last, by a shell with more than one.",
+        "properties": {
+          "display": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "front",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "display"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "One captured image; its bytes are the message's block.",
+        "properties": {
+          "captured_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "changed": {
+            "$ref": "#/$defs/Changed",
+            "description": "What differs from the previous frame sent, the skipped frames' changes included."
+          },
+          "elements": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Elements"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The controls of the front window, after those of its app's small windows above it, from the\nsystem's accessibility data, read after the last change of the picture. Absent when they\nwere not read: the front window is the shell's own or of an app left out of the picture, or\nthe system gave none."
+          },
+          "encoding": {
+            "$ref": "#/$defs/ImageEncoding"
+          },
+          "frame_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "frontmost": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Frontmost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "geometry": {
+            "$ref": "#/$defs/Geometry"
+          },
+          "last_action": {
+            "description": "The latest action whose events were all posted before this capture.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pointer": {
+            "description": "The pointer in image pixels; absent when it is outside the image.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "skipped": {
+            "description": "Frames captured since the previous one sent and not sent themselves.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stages": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FrameStages"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When each of the shell's steps between capture and sending ended, for the records."
+          },
+          "type": {
+            "const": "frame",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "frame_id",
+          "captured_us",
+          "geometry",
+          "changed",
+          "skipped",
+          "encoding"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The controls of a window whose frame came with only a part of them (`truncated`), read on\nbeside the frames: no frame waits for this, and it comes up to about a second later. In the\nframe's order, so that they begin with what the frame's own read found.",
+        "properties": {
+          "elements": {
+            "$ref": "#/$defs/Elements",
+            "description": "At most [`MAX_WINDOW_ELEMENTS`]."
+          },
+          "frame_id": {
+            "description": "The newest frame when the read began: the window is the one it names, the rectangles are\nin its image pixels, and what changed on the screen since may not be as read.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "elements",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "frame_id",
+          "elements"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Who may act now. Sent on every change of the right to act; each change is a new epoch, so the\nprevious holder's actions still on their way are refused.",
+        "properties": {
+          "at_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dropped": {
+            "description": "The actions the change voided, by id.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "epoch": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "holder": {
+            "$ref": "#/$defs/Party"
+          },
+          "reason": {
+            "$ref": "#/$defs/HolderReason"
+          },
+          "released": {
+            "description": "The keys and mouse buttons the shell let go of: keys by the names commands use, buttons\nas `mouse_left`, `mouse_right` and `mouse_middle` (`left` alone is the arrow key).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "request_id": {
+            "description": "The request this grants, when the core asked.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "const": "holder",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "epoch",
+          "holder",
+          "reason",
+          "released",
+          "dropped",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The shell would not change the holder.",
+        "properties": {
+          "reason": {
+            "$ref": "#/$defs/RefusedReason"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "refused",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What became of an action. Every action gets at least one; `queued` is the only one that is not\nthe last.",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "held": {
+            "description": "The keys and mouse buttons held down after it, named as in [`Holder::released`].",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Progress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How far an interrupted action got."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Reason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/$defs/ReceiptStatus"
+          },
+          "times": {
+            "$ref": "#/$defs/Times"
+          },
+          "type": {
+            "const": "receipt",
+            "type": "string"
+          },
+          "way": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Way"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the shell carried it out, for an action that reached the machine."
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "status",
+          "times",
+          "held"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The screen after an applied action: when it first changed and when it came to rest.",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "first_change_us": {
+            "description": "Absent when nothing changed before the wait ran out.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "frame_id": {
+            "description": "The first frame captured at rest.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "no_change": {
+            "description": "Nothing changed in [`Settle::no_change_ms`] after the action's last event: it settled\nthen, and very likely did nothing visible.",
+            "type": "boolean"
+          },
+          "settled_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "timed_out": {
+            "description": "The wait ran out before the screen came to rest.",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "settled",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "settled_us",
+          "timed_out",
+          "no_change"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A question to the user before an action is posted: when it was put and how it ended. Each\n`shown` is followed by exactly one other state for its action; `pre_authorized` stands alone.",
+        "properties": {
+          "about": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/About"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `shown`: the question as facts ([`Confirm::about`])."
+          },
+          "action_id": {
+            "type": "string"
+          },
+          "at_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "by": {
+            "$ref": "#/$defs/Asker"
+          },
+          "state": {
+            "$ref": "#/$defs/ConfirmationState"
+          },
+          "text": {
+            "$ref": "#/$defs/Wording",
+            "description": "The question."
+          },
+          "timeout_ms": {
+            "description": "With `shown`: how long the user has to answer before it counts as a no, so that the time\nleft can be shown wherever the question is.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "const": "confirmation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "action_id",
+          "state",
+          "by",
+          "text",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user said what becomes of the paused task the shell shows. The click that says so is on\nthe shell's own card, so it is not the user taking the machine back.",
+        "properties": {
+          "answer": {
+            "$ref": "#/$defs/PauseAnswer"
+          },
+          "pause": {
+            "description": "The number of the pause whose Continue or End was pressed, as the shell was told it\n(`pause` of the step `pause`). An answer to any other than the one there is does nothing.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "pause.answered",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "pause",
+          "answer"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user's word on a [`Question`]. As with [`PauseAnswered`], what answers it is not the user\ntaking the machine back.",
+        "properties": {
+          "answer": {
+            "$ref": "#/$defs/QuestionAnswer"
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "question.answered",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id",
+          "answer"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user looked for another folder for the work a [`Question`] is about ([`Confirm::folder`]): the\nshell took the question off the screen for as long as they did. It is no answer: the question comes\nagain, as a new one, with the folder it is now.",
+        "properties": {
+          "folder": {
+            "description": "The whole path of the one they chose; left out when they chose none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "question.folder",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user's word on a question about a policy: whether one is to be written, or whether one that is\nover is kept; or on one about their memory. As with [`PauseAnswered`], what answers it is not the\nuser taking the machine back.",
+        "properties": {
+          "answer": {
+            "$ref": "#/$defs/PolicyAnswer"
+          },
+          "policy": {
+            "description": "With `keep` and `drop`: the name of the policy it is about, by which it is found also when\nanother session put the question.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "question": {
+            "description": "The number of the question, as the shell was told it (`question` of the steps `policy_ask`,\n`policy_keep` and `memory`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "policy.answered",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question",
+          "answer"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "submission_id": {
+            "type": "string"
+          },
+          "task": {
+            "description": "The task it is for, where it was given for one: it reaches no other, and begins none.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "const": "user.text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "submission_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The words heard so far of what the user is saying with the talk key, all of them each time,\nfrom a speech engine that has words before the end. Sent while the key is held and while the\nfinal text is made; the final text comes as `user.text`, and only when it counts. The engine\nmay still change these words, so nothing is acted on until that `user.text`.",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "const": "user.words",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user began to say something with the talk key, or what they said is known: words that count\ncame as `user.text` just before, and otherwise nothing came of it. The shell posts nothing in\nbetween; what the core prepared beforehand must not be begun either, as the words may concern it.",
+        "properties": {
+          "speaking": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "user.speech",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "speaking"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A piece of what the user says while holding the talk key; its samples (16-bit, little endian)\nare the message's block.",
+        "properties": {
+          "channels": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AudioEnd"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Present on the last piece."
+          },
+          "index": {
+            "description": "Counts the utterance's pieces from 0.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rate": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "user.audio",
+            "type": "string"
+          },
+          "utterance_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "utterance_id",
+          "index",
+          "rate",
+          "channels"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "at_us": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "key": {
+            "$ref": "#/$defs/HotkeyName"
+          },
+          "phase": {
+            "$ref": "#/$defs/KeyPhase"
+          },
+          "type": {
+            "const": "hotkey",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "key",
+          "phase",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A change in the shell's own state.",
+        "properties": {
+          "allowed_apps": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AllowedApps"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `allowed_apps_changed`."
+          },
+          "code": {
+            "$ref": "#/$defs/StatusCode"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Wording"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Permissions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `permissions_changed`."
+          },
+          "type": {
+            "const": "status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "code"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The text the shell read in the rectangles of an [`Ocr`] request, on the frame it names.",
+        "properties": {
+          "elapsed_us": {
+            "description": "How long the reading took, from the request's arrival to the result.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "frame_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "regions": {
+            "description": "One for each of the request's rectangles, in its order.",
+            "items": {
+              "$ref": "#/$defs/OcrRegion"
+            },
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "ocr.result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "frame_id",
+          "regions",
+          "elapsed_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "An [`Ocr`] request was not read: the shell no longer holds the frame, or the system failed.",
+        "properties": {
+          "reason": {
+            "description": "In plain words.",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "ocr.failed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The close-up a [`Zoom`] asked for; its picture is the message's block, as a frame's is.",
+        "properties": {
+          "encoding": {
+            "$ref": "#/$defs/ImageEncoding"
+          },
+          "image": {
+            "description": "The picture's width and height in pixels.",
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "zoom.result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "image",
+          "encoding"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A [`Zoom`] came to nothing, and why in plain words: the frame it names is no longer known,\nits rectangle is not on the display, the system refused the capture.",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "zoom.failed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "What a [`Locate`] found: for a point, the control there, if any; for a name, the controls of\nthe window that bear it.",
+        "properties": {
+          "beside": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Frontmost"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a point: the app and the window there, when that is an app's ordinary window beside the\none in front. Absent for a name, and on a menu, a panel or what the system shows."
+          },
+          "controls": {
+            "description": "How many controls the shell looked at: for a name, 0 says the window has none.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "elapsed_us": {
+            "description": "How long it took, from the request's arrival to the answer.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "elements": {
+            "description": "In the image pixels of the request's frame: one at most for a point, [`MAX_LOCATED`] at\nmost for a name.",
+            "items": {
+              "$ref": "#/$defs/Element"
+            },
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "surface": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Surface"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a point with no control: what is there. Absent for a name, for a point on a control,\nand when the shell cannot tell."
+          },
+          "truncated": {
+            "description": "The search stopped at its time limit before it had looked at the whole window.",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "located",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "elements",
+          "controls",
+          "truncated",
+          "elapsed_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A [`Locate`] was not answered, and why in plain words: the frame is no longer known, the app\nis left out of the picture, the app did not answer.",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "locate.failed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user turned Live on: the session's Live agent opens its session with the model, listens,\nwatches the screen and answers in speech until [`LiveStop`], an error, or its own idle limit.\nAnswered with [`LiveState`]s. The consent to send the screen and the microphone is the\nshell's to get first.",
+        "properties": {
+          "by_client": {
+            "description": "A client outside the shell turned it on, not the user: it is given nothing of their memory.",
+            "type": "boolean"
+          },
+          "goes_on": {
+            "description": "The shell ended the session before this one while Live was on, for a change of the settings:\nthe talk goes on where it was, when it is with the same model and can still be had.",
+            "type": "boolean"
+          },
+          "text_only": {
+            "description": "Live takes nothing from the microphone: no sound goes to the model, and neither the\nshell's voice detection nor its speech engine counts; only words typed for the user reach\nit. For tests and automation, where sound in the room must not be taken as the user's.",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "live.start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user turned Live off.",
+        "properties": {
+          "type": {
+            "const": "live.stop",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A piece of the microphone's sound while Live is on, silence included: 20 to 40 ms of samples\n(16-bit, little endian) as the message's block. Live takes 16 kHz mono; `rate` and `channels`\nsay what the block holds, so that another format ends Live with a reason and is never played\nto the model as noise. Dropped while Live is off.",
+        "properties": {
+          "channels": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rate": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "live.mic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "rate",
+          "channels"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The shell's own voice detection, while Live is on: the user started or stopped speaking.",
+        "properties": {
+          "at_us": {
+            "description": "When the detector decided, on the shell's clock.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "speaking": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "live.speech",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "speaking",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "While Live is on and no agent holds the right to act, the user pressed a key or a mouse\nbutton, scrolled or dragged: not the pointer moving, and not a release. With an agent holding\nit, the same input is the take-over a [`Holder`] tells; with none, the gate has nothing to\ntell, and Live must still know: what the model calls after it, it decided before the user did\nsomething themselves.",
+        "properties": {
+          "at_us": {
+            "description": "When the input came, on the shell's clock.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "own_box": {
+            "description": "It was typed into the app's own box, which has the keyboard while it is open. Then it is said\nwhoever holds the right to act.",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "live.input",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "While Live is on: what the shell's own speech engine, on this machine, wrote down of a short\nutterance of the user's, from the microphone Live already holds. The model hears the same\nwords a second later; these are for what must not wait for it: an utterance that is only a\nstop word stops the task under way at once. Any other text changes nothing.",
+        "properties": {
+          "at_us": {
+            "description": "When the utterance ended, on the shell's clock.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "const": "live.heard",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text",
+          "at_us"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user muted the microphone while Live is on, or unmuted it: Live stays on and goes on seeing\nthe screen, taking typed text and speaking. No [`LiveMic`] comes until it is unmuted, and what\nwas being said when it was muted ends there: a [`LiveSpeech`] that ends it comes before this.\nLive always begins unmuted.",
+        "properties": {
+          "muted": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "live.muted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "muted"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "The user turned Persistent on or off: whether a task, told its goal once, works on by\nitself until the goal is reached, waits for what is to come, and pauses when the user takes over.\nIt counts from the next request to a model; turned off, a task that runs ends as any other does,\nand one that waits goes on from the next frame. Live is not touched by it. Until the first of\nthese the session's configuration says.",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "type": {
+            "const": "persistent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "on"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "ShellMessage"
+  }
+}

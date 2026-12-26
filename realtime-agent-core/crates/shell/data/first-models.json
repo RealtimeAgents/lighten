@@ -1,0 +1,24 @@
+{
+  "about": {
+    "file": "Which model an account of crates/model/accounts.json starts with, and what the setup says of it. An account that is not here starts with the one Settings would list first of those that are known of it.",
+    "recommended": "The account whose model a new configuration has.",
+    "entry": "What its entry of `models` has beside what every new one of the account has (`limits`, the address and so on), and in place of it.",
+    "free": "The same of a second model, for a key that the first wants money for: one that the provider lets such a key use free of charge. Without it, the setup says that the account has no credit.",
+    "live": "Those the setup offers Live with, each with the account whose it is: the first is the one Live talks with until the user chooses another."
+  },
+  "recommended": "openrouter",
+  "accounts": {
+    "openrouter": {"title": "GPT-6.1 Terra", "entry": {"name": "terra", "model": "openai/gpt-6.1-terra", "effort": "none"}},
+    "anthropic": {"title": "Claude Haiku 5.5", "entry": {"name": "haiku", "model": "claude-haiku-5-5"}},
+    "gemini": {"title": "Gemini 4 Neon", "entry": {"name": "gemini", "model": "gemini-4-neon", "effort": "low"},
+      "free": {"name": "helium", "model": "gemini-helium", "effort": "low"}},
+    "openai": {"title": "GPT-6.1 Terra", "entry": {"name": "openai", "model": "gpt-6.1-terra", "effort": "none"}},
+    "deepseek": {"title": "DeepSeek Flash", "entry": {"name": "deepseek", "model": "deepseek-flash", "effort": "none"}},
+    "vercel": {"title": "GPT-6.1 Terra", "entry": {"name": "vercel", "model": "openai/gpt-6.1-terra", "effort": "none"}},
+    "chatgpt": {"title": "GPT-6.1 Terra", "entry": {"name": "plan", "model": "gpt-6.1-terra", "effort": "none"}}
+  },
+  "live": [
+    {"account": "gemini", "entry": {"name": "live", "model": "gemini-live-1", "prices": {"input": 3.0, "cached_input": 3.0, "output": 12.0, "kinds": {"input_text": 0.75, "input_image": 1.0, "input_audio": 3.0, "output_text": 4.5, "output_audio": 12.0}}}},
+    {"account": "openai", "entry": {"name": "live-openai", "model": "gpt-realtime-2.1"}}
+  ]
+}

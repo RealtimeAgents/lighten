@@ -1,0 +1,26 @@
+[package]
+name = "ra-settings"
+description = "What the app's configuration file holds, and what Settings asks and changes in it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-cli-agent.workspace = true
+ra-core.workspace = true
+ra-gate.workspace = true
+ra-model.workspace = true
+ra-protocol.workspace = true
+ra-python.workspace = true
+ra-words.workspace = true
+bytes = "1"
+# Reads the reply of the setup's one-request check (check.rs).
+futures-util = { version = "0.3", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+# Names the value of the session that does not read.
+serde_path_to_error = "0.1"
+# Which text of a Python file the user said yes to.
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt"] }

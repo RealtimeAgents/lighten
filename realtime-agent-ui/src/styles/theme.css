@@ -1,0 +1,89 @@
+/* Greys (ink-2, ink-3) for words, each of which can be read, and (line-strong, line, wash) for edges
+ * and fills; logo-primary / background-ui for primary actions; plum, which is a navy, for keys and
+ * picks; moss / warning / error (+ -wash) for status.
+ */
+
+:root {
+  --light-color-text: #0f0f0f;
+  --light-color-background: #fbfbfb;
+  --light-color-logo-primary: #8db4f8;
+  --light-color-logo-stroke: #1d2a44;
+  --light-color-ink-3: #6b6b70;
+
+  --dark-color-text: #fbfbfb;
+  --dark-color-background: #29292c;
+  --dark-color-logo-primary: #6f9cf0;
+  --dark-color-ink-3: #a0a0a6;
+
+  /* A card of rows on the page, and a word that is an action. */
+  --light-color-box: #ffffff;
+  --dark-color-box: #313135;
+  --light-color-link: #1f5be0;
+  --dark-color-link: #8db4f8;
+
+  --light-color-warning: #b45309;
+  --light-color-error: #dc2626;
+  --dark-color-warning: #fbbf24;
+  --dark-color-error: #f87171;
+
+  --light-color-moss: #2f7d5b;
+  --dark-color-moss: #86c9a4;
+
+  --light-color-plum: var(--light-color-logo-stroke);
+  --dark-color-plum: var(--dark-color-text);
+
+
+
+  --light-color-moss-wash: color-mix(in srgb, var(--light-color-moss) 12%, var(--light-color-background));
+  --dark-color-moss-wash: color-mix(in srgb, var(--dark-color-moss) 14%, var(--dark-color-background));
+  --light-color-warning-wash: color-mix(in srgb, var(--light-color-warning) 12%, var(--light-color-background));
+  --dark-color-warning-wash: color-mix(in srgb, var(--dark-color-warning) 14%, var(--dark-color-background));
+  --light-color-error-wash: color-mix(in srgb, var(--light-color-error) 12%, var(--light-color-background));
+  --dark-color-error-wash: color-mix(in srgb, var(--dark-color-error) 14%, var(--dark-color-background));
+
+  /* The same in light and dark: the blue of primary actions. */
+  --color-background-ui: #2f6fe4;
+  --color-background-ui-over: #2560cc;
+  --color-mid-gray: #808080;
+
+  --color-text: var(--light-color-text);
+  --color-background: var(--light-color-background);
+  --color-logo-primary: var(--light-color-logo-primary);
+  --color-box: var(--light-color-box);
+  --color-link: var(--light-color-link);
+  --color-warning: var(--light-color-warning);
+  --color-error: var(--light-color-error);
+  --color-moss: var(--light-color-moss);
+  --color-plum: var(--light-color-plum);
+  --color-moss-wash: var(--light-color-moss-wash);
+  --color-warning-wash: var(--light-color-warning-wash);
+  --color-error-wash: var(--light-color-error-wash);
+
+  --color-ink-2: color-mix(in srgb, var(--color-text) 70%, transparent);
+  --color-ink-3: var(--light-color-ink-3);
+  --color-line-strong: color-mix(in srgb, var(--color-mid-gray) 80%, transparent);
+  --color-line: color-mix(in srgb, var(--color-mid-gray) 20%, transparent);
+  --color-wash: color-mix(in srgb, var(--color-mid-gray) 10%, transparent);
+  /* What is chosen among several, with dark words on it. */
+  --color-pick: color-mix(in srgb, var(--color-logo-primary) 45%, var(--color-background));
+  --color-plum-pick: color-mix(in srgb, var(--color-background-ui) 75%, transparent);
+  --color-plum-faint: color-mix(in srgb, var(--color-plum) 22%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--dark-color-text);
+    --color-background: var(--dark-color-background);
+    --color-logo-primary: var(--dark-color-logo-primary);
+    --color-box: var(--dark-color-box);
+    --color-link: var(--dark-color-link);
+    --color-warning: var(--dark-color-warning);
+    --color-error: var(--dark-color-error);
+    --color-moss: var(--dark-color-moss);
+    --color-ink-3: var(--dark-color-ink-3);
+    --color-plum: var(--dark-color-plum);
+    --color-moss-wash: var(--dark-color-moss-wash);
+    --color-warning-wash: var(--dark-color-warning-wash);
+    --color-error-wash: var(--dark-color-error-wash);
+  }
+}

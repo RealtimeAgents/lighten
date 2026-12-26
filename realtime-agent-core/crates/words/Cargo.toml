@@ -1,0 +1,20 @@
+[package]
+name = "ra-words"
+description = "What the app says to its user, in each language there is a file of words for"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Unicode's own: which languages a tag stands for, the plural forms of each, the values put into a
+# text, and how a number and a list are written.
+fixed_decimal = "0.7"
+icu_decimal = "2.4"
+icu_list = "2.4"
+icu_locale = "2.4"
+icu_pattern = { version = "0.5", features = ["alloc"] }
+icu_plurals = "2.4"
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true

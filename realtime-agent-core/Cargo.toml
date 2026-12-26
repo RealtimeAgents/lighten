@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/words", "crates/protocol", "crates/gate", "crates/commands", "crates/model", "crates/core", "crates/settings", "crates/embed", "crates/speech", "crates/policy", "crates/cli-agent", "crates/python", "crates/cli", "crates/shell", "crates/browser", "crates/desktop", "crates/library", "../realtime-agent-win", "../realtime-agent-linux"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+
+[workspace.dependencies]
+ra-browser = { path = "crates/browser" }
+ra-cli-agent = { path = "crates/cli-agent" }
+ra-commands = { path = "crates/commands" }
+ra-core = { path = "crates/core" }
+ra-desktop = { path = "crates/desktop" }
+ra-embed = { path = "crates/embed" }
+ra-gate = { path = "crates/gate" }
+ra-model = { path = "crates/model" }
+ra-policy = { path = "crates/policy" }
+ra-python = { path = "crates/python" }
+ra-settings = { path = "crates/settings" }
+ra-shell = { path = "crates/shell" }
+ra-protocol = { path = "crates/protocol" }
+ra-speech = { path = "crates/speech" }
+ra-words = { path = "crates/words" }
+schemars = "1.2.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# What ships is compiled as one program: an action is with the gate sooner than from
+# parts compiled apart. A debug build is as ever.
+[profile.release]
+lto = "fat"
+codegen-units = 1

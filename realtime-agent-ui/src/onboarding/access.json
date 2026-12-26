@@ -1,0 +1,6 @@
+[
+  { "from": "27.3", "accessibility": "override", "screen_recording": "screen_and_sound", "added": true },
+  { "from": "27.0", "accessibility": "device_control", "screen_recording": "screen_and_sound" },
+  { "from": "15.0", "accessibility": "accessibility", "screen_recording": "screen_and_sound" },
+  { "from": "0", "accessibility": "accessibility", "screen_recording": "screen_recording" }
+]

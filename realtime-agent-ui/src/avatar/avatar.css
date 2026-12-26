@@ -1,0 +1,590 @@
+/* The avatar: her own column of the page (#her, --wide across), with her figure at its bottom, as
+   tall as the app makes her (--her), and over her head a balloon for what Live says and hears;
+   beside her, the bubbles of her menu. The page has room for these around her from the start
+   (--margin at each side), and keeps its size: her panel shows as much of it as is used now, so
+   she does not move on the screen. Around them the page is clear. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  font: 12px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", var(--font-own), sans-serif;
+  color: #f2f2f2;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+#her {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margin, 0);
+  width: var(--wide, 100%);
+}
+
+#stage-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--her, 100%);
+}
+
+#figure {
+  position: absolute;
+  inset: 0;
+}
+
+#figure canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bolt: his breath is a transform of the whole picture, about the foot he stands on. */
+#figure .bolt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+#balloon {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--her, 0px) + 6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#balloon[hidden],
+#balloon [hidden] {
+  display: none;
+}
+
+#balloon > * {
+  margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(26, 26, 26, 0.92);
+  transition: opacity 400ms;
+}
+
+#balloon > .fading {
+  opacity: 0;
+}
+
+#speech {
+  font-size: 13px;
+}
+
+/* What Live says, as it comes: the last three lines of it. The room around them is a border, since what
+   has rolled out over them is cut at its inner edge. */
+#speech.rolls {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: calc(3 * 1.35em + 14px);
+  padding: 0;
+  border: solid transparent;
+  border-width: 7px 11px;
+  overflow: hidden;
+}
+
+/* What Live heard the user say: smaller and fainter than her own words, over them. */
+#heard {
+  padding: 4px 9px;
+  font-size: 11px;
+  color: #c9c9c9;
+  background: rgba(26, 26, 26, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Her bubbles, in her area's points (they stand outside it, at her side). */
+#bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+  /* They bob together (slow.ts): one picture that moves, not drawn anew for it. */
+  will-change: translate;
+}
+
+#bubbles.fading {
+  opacity: 0;
+}
+
+/* What cannot be seen takes no click: they are out of sight well before they are taken away. */
+#bubbles.fading .bubble {
+  pointer-events: none;
+}
+
+/* A water bubble: pale glass with a white rim, a highlight and a blue shadow, so that it reads
+   over a light desktop and a dark one. It flies from her mouth (--from-x, --from-y) to its place,
+   the --nth after the ones before it, then bobs. */
+.bubble {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #1a4cab;
+  background-color: rgba(206, 229, 255, 0.92);
+  background-image:
+    radial-gradient(ellipse 30% 18% at 34% 21%, #fff 0, rgba(255, 255, 255, 0.95) 45%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 72% 80%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0) 10%),
+    radial-gradient(circle at 46% 40%, rgba(246, 251, 255, 0.96) 0, rgba(222, 239, 255, 0.93) 45%, rgba(176, 213, 252, 0.93) 76%, rgba(118, 177, 246, 0.96) 100%);
+  box-shadow:
+    0 3px 8px rgba(30, 90, 210, 0.26),
+    0 0 0 0.5px rgba(58, 118, 214, 0.5),
+    inset 0 -3px 6px rgba(88, 152, 240, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 140ms,
+    color 140ms,
+    scale 140ms;
+  animation: blow 460ms cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+  animation-delay: calc(var(--nth) * 60ms);
+}
+
+/* Under the pointer (the app's, see main.ts): the app's blue, a little larger. */
+.bubble.hot {
+  color: #fff;
+  background-color: #2f6fe4;
+  background-image:
+    radial-gradient(ellipse 34% 22% at 33% 22%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 44% 38%, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0) 72%);
+  box-shadow:
+    0 4px 10px rgba(30, 90, 210, 0.42),
+    inset 0 -3px 6px rgba(18, 62, 160, 0.42);
+  scale: 1.1;
+}
+
+.bubble svg {
+  stroke-width: 2.1;
+}
+
+/* Three dots, drawn as large as the other icons' lines read. */
+.bubble[data-item="menu"] svg {
+  stroke-width: 3.2;
+}
+
+/* What the bubble is and the key that does the same, at its outer side, under the pointer only. */
+.caption {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  translate: 0 -50%;
+  transform-origin: 100% 50%;
+  width: max-content;
+  max-width: calc(var(--caption) - 8px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) 1fr;
+  align-items: baseline;
+  gap: 1px 6px;
+  text-align: start;
+  padding: 4px 9px;
+  border-radius: 11px;
+  background: rgba(26, 26, 26, 0.92);
+  color: #f2f2f2;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms;
+}
+
+body[data-side="right"] .caption {
+  right: auto;
+  left: calc(100% + 8px);
+  transform-origin: 0 50%;
+}
+
+.bubble.hot .caption {
+  visibility: visible;
+  opacity: 1;
+  /* The bubble grew; its caption stays its size. */
+  scale: calc(1 / 1.1);
+}
+
+.caption .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caption .key {
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* What it does, under its name; of a switch that cannot be used now why, a sentence on as many
+   lines as it needs. */
+.bubble[aria-disabled="true"] .caption {
+  max-width: calc(var(--sign) - 8px);
+  white-space: normal;
+}
+
+.caption .why {
+  grid-column: 1 / -1;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.caption .why:empty {
+  display: none;
+}
+
+/* The talk key's sign, on her Talk bubble (main.ts, `showTalk`). While it listens the bubble is
+   red with a ring that beats, and holds bars as tall as the sound is loud in place of the
+   microphone; while the words are written down it is the app's blue and holds a ring that turns. Beside
+   it, at its outer side, a line says how to send and how to cancel: there all the time the talk
+   key is on, not only under the pointer. */
+.bars {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+}
+
+.bars i {
+  width: 3px;
+  height: 4px;
+  border-radius: 1.5px;
+  background: #fff;
+  transition: height 110ms ease-out;
+}
+
+/* Not three dots: her Menu bubble has those. */
+.turning {
+  display: none;
+  width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: turn 0.8s linear infinite;
+}
+
+#bubbles[data-talk="listening"] .bubble[data-item="talk"],
+#bubbles[data-talk="writing"] .bubble[data-item="talk"] {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.95);
+  background-image:
+    radial-gradient(ellipse 34% 22% at 33% 22%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 44% 38%, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0) 72%);
+}
+
+#bubbles[data-talk="listening"] .bubble[data-item="talk"] {
+  background-color: #e53946;
+  box-shadow:
+    0 4px 12px rgba(190, 24, 40, 0.5),
+    inset 0 -3px 6px rgba(140, 12, 26, 0.45),
+    0 0 0 calc(var(--ring, 0) * 11px) rgb(229 57 70 / calc(0.6 * (1 - var(--ring, 0))));
+  animation-delay: 0s;
+}
+
+#bubbles[data-talk="writing"] .bubble[data-item="talk"] {
+  background-color: #2f6fe4;
+  box-shadow:
+    0 4px 10px rgba(30, 90, 210, 0.42),
+    inset 0 -3px 6px rgba(18, 62, 160, 0.42);
+}
+
+#bubbles[data-talk="listening"] .bubble[data-item="talk"] svg,
+#bubbles[data-talk="writing"] .bubble[data-item="talk"] svg,
+#bubbles[data-talk="listening"] .bubble[data-item="talk"] .caption,
+#bubbles[data-talk="writing"] .bubble[data-item="talk"] .caption {
+  display: none;
+}
+
+#bubbles[data-talk="listening"] .bars {
+  display: flex;
+}
+
+#bubbles[data-talk="writing"] .turning {
+  display: block;
+}
+
+.sign {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 9px);
+  translate: 0 -50%;
+  width: max-content;
+  max-width: calc(var(--sign) - 9px);
+  box-sizing: border-box;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: rgba(22, 22, 24, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 3px 10px rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* On two lines where the language needs them. */
+  white-space: normal;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body[data-side="right"] .sign {
+  right: auto;
+  left: calc(100% + 9px);
+}
+
+#bubbles[data-talk="listening"] .sign,
+#bubbles[data-talk="writing"] .sign {
+  visibility: visible;
+}
+
+/* The bubble grew under the pointer; its line stays its size. */
+.bubble.hot .sign {
+  scale: calc(1 / 1.1);
+  transform-origin: 100% 50%;
+}
+
+body[data-side="right"] .bubble.hot .sign {
+  transform-origin: 0 50%;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes blow {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.12);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .turning {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* She comes in after the setup (greeting.ts): she leaps up, water bubbles rise from behind her, and the
+   bubbles of her menu have their names beside them, light as the window she stands by. */
+body[data-greets] #stage-box {
+  animation: leap 600ms cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  transform-origin: 50% 100%;
+}
+
+@keyframes leap {
+  from {
+    transform: translateY(60%) scale(0.45);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+#rising {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+#rising i {
+  position: absolute;
+  border: 1px solid #8db9f5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #d6eaff 45%, #a9d0ff);
+  animation: rise ease-out both;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--to-x), var(--to-y));
+    opacity: 0;
+  }
+}
+
+body[data-greets] :is(.caption, #speech) {
+  color: #1a3d80;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 9px rgba(30, 60, 130, 0.22);
+}
+
+body[data-greets] #speech {
+  max-width: 200px;
+  padding: 9px 14px;
+  border-radius: 15px;
+  text-wrap: balance;
+}
+
+body[data-greets] .caption {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  font-size: 13px;
+  animation: named 300ms calc(560ms + var(--nth) * 130ms) backwards;
+}
+
+body[data-greets] .caption :is(.key, .why) {
+  display: none;
+}
+
+@keyframes named {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-greets] :is(#stage-box, .caption) {
+    animation: none;
+  }
+
+  #rising {
+    display: none;
+  }
+}
+
+/* Live's mark: on her, low and in the middle, all the time Live is on, in the colour of its state,
+   with a ring that beats so it cannot be missed. */
+#live {
+  --live: #34c759;
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--live);
+  background: rgba(26, 26, 26, 0.92);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 0 calc(var(--ring, 0) * 9px) color-mix(in srgb, var(--live) calc(70% * (1 - var(--ring, 0))), transparent);
+  pointer-events: none;
+}
+
+#live[hidden] {
+  display: none;
+}
+
+#live .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+#live .name {
+  color: var(--live);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Live broke off: the whole mark is a button. */
+#live[data-state="error"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#live-again:not(:empty) {
+  margin-left: 3px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+#live[data-state="error"]:hover #live-again {
+  text-decoration: underline;
+}
+
+#live-cost:not(:empty) {
+  color: #a8a8a8;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#live[data-state="connecting"] {
+  --live: #f0a040;
+}
+
+#live[data-state="speaking"],
+#live[data-state="acting"] {
+  --live: #5b9bff;
+}
+
+/* It hears nothing: neither the green nor the ring that say it does. */
+#live[data-state="muted"] {
+  --live: #a8a8a8;
+  box-shadow: none;
+}
+
+#live[data-state="error"] {
+  --live: #ff5c5c;
+  box-shadow: none;
+}
+
+/* The Live bubble while Live is on, and the Persistent one while that is. */
+.bubble[aria-pressed="true"] {
+  background: #1f8f45;
+  color: #fff;
+}
+
+/* A switch that cannot be used now, under the pointer too: grey, and no larger. */
+.bubble[aria-disabled="true"],
+.bubble[aria-disabled="true"].hot {
+  color: #8b929c;
+  background-color: rgba(222, 225, 230, 0.92);
+  background-image: radial-gradient(circle at 46% 40%, rgba(244, 245, 247, 0.96) 0, rgba(205, 210, 217, 0.93) 100%);
+  box-shadow:
+    0 2px 5px rgba(40, 48, 60, 0.2),
+    0 0 0 0.5px rgba(110, 120, 135, 0.5);
+  cursor: default;
+  scale: 1;
+}
+
+.bubble[aria-disabled="true"].hot .caption {
+  scale: 1;
+}

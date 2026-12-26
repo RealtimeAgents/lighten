@@ -1,0 +1,20 @@
+[package]
+name = "ra-speech"
+description = "Speech to text on the user's machine: the model list, the picks for the user's languages, downloads and transcription"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ra-words = { path = "../words" }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tokio = { version = "1", features = ["fs", "io-util"] }
+# The engine every offered model runs on. Exact: the catalog's `minEngine` is compared with it,
+# and the crate checks at load time that the native library is the same release. The Mac app
+# builds its `transcribe-cpp-sys` with patches/transcribe-cpp-sys-0.6.0-metal-library.patch
+# (realtime-agent-mac/scripts/speech-engine.sh), which is for this release too.
+transcribe-cpp = "=0.6.0"

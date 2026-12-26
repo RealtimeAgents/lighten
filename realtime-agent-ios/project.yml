@@ -1,0 +1,63 @@
+# The Xcode project as text. After a change here, or a file added or taken away:
+#   xcodegen generate        (https://github.com/yonaskolb/XcodeGen, made with 2.43.0)
+# The project it writes is kept too, so that building needs no tool but Xcode.
+name: RealtimeAgent
+options:
+  bundleIdPrefix: io.github.realtimeagents
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  AgentLink:
+    path: ../common/realtime-agent-link
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # What VERSION at the top of the repository says, and a number that must be higher in each build that
+    # goes to TestFlight.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RealtimeAgent:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: AgentLink
+        products: [AgentLink, AgentLinkSystem]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.realtimeagents.agent.ios
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Lighten
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # As OnThisNetwork.service in realtime-agent-link.
+        NSBonjourServices: [_realtime-agent._tcp]
+        NSLocalNetworkUsageDescription: Finds your Mac on this network and shows its screen here.
+        NSCameraUsageDescription: Reads the code that your Mac shows.
+        NSMicrophoneUsageDescription: Your Mac hears what you say while you hold the talk button.
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.realtimeagents.agent.ios.pair
+            CFBundleURLSchemes: [realtime-agent]
+        # Only the system's own TLS is used.
+        ITSAppUsesNonExemptEncryption: false
+schemes:
+  RealtimeAgent:
+    build:
+      targets:
+        RealtimeAgent: all

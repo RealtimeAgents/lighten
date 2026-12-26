@@ -1,0 +1,53 @@
+# Logs
+*.log
+
+# Editors and IDEs
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.cursor/
+.zed/
+.fleet/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+build/
+*.egg-info/
+
+# Secrets
+.env
+
+# Temporary files
+temp/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Assistant and tool configuration
+/[Aa][Gg][Ee][Nn][Tt][Ss].md
+/CLAUDE.md
+.claude/
+
+# Rust
+realtime-agent-core/target/
+
+# Swift
+realtime-agent-mac/.build/
+realtime-agent-mac/dist/
+common/realtime-agent-link/.build/
+realtime-agent-ios/build/
+xcuserdata/
+
+# Windows
+realtime-agent-win/dist/
+
+# Linux
+realtime-agent-linux/dist/

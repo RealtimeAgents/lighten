@@ -1,0 +1,32 @@
+[package]
+name = "ra-cli"
+description = "The command `lighten`: gives the running app a task from the terminal and shows it at work"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "lighten"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+# The folder where an app keeps its files, on each system.
+dirs = "6"
+# The history's times, on the user's own clock.
+jiff = "1"
+ra-protocol.workspace = true
+# The app is reached as any MCP client reaches it.
+rmcp = { version = "3.16", default-features = false, features = ["client", "elicitation", "transport-async-rw"] }
+serde_json.workspace = true
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "net", "rt", "signal", "sync", "time"] }
+
+# The `PATH` of the user's login shell, for `lighten link`; and Windows' processes.
+ra-cli-agent.workspace = true
+
+# What was typed before a question is no answer to it.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console"] }

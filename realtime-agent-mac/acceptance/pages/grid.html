@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>1–10</title>
+<style>
+  body { font: 20px/1.5 -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; margin: 40px; background: #fff; }
+  #grid { display: grid; grid-template-columns: repeat(5, 130px); gap: 26px; }
+  button { font: 600 34px/1 inherit; font-family: inherit; height: 110px; border: 2px solid #345; border-radius: 14px; background: #eef4ff; cursor: pointer; }
+  button.on { background: #345; color: #fff; }
+  p { color: #567; }
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<p role="status"></p>
+<script src="/p/stage.js"></script>
+<script>
+// Ten numbers in a mixed order. Every press is kept with its time: also one out of turn, or on a
+// number pressed before.
+const draw = () => {
+  const grid = document.getElementById("grid");
+  grid.replaceChildren();
+  for (const n of state.order) make("button", grid, { type: "button", className: state.pressed.some((one) => one.n === n) ? "on" : "", onclick: () => { state.pressed.push({ n, at: Date.now() / 1000 }); draw(); tell("click", { n }); } }, String(n));
+  document.querySelector("p").textContent = `${new Set(state.pressed.map((one) => one.n)).size} / 10`;
+};
+begin((given) => ({ scene: "grid", order: given.order || [7, 2, 9, 4, 1, 10, 5, 8, 3, 6], pressed: [] }), draw);
+</script>
+</body>
+</html>

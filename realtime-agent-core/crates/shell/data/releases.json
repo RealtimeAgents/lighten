@@ -1,0 +1,11 @@
+{
+  "list": "https://api.github.com/repos/RealtimeAgents/lighten/releases",
+  "after_start_s": 120,
+  "every_s": 86400,
+  "files": {
+    "macos aarch64": "Lighten-{version}-Apple silicon.dmg",
+    "macos x86_64": "Lighten-{version}-Intel.dmg",
+    "windows x86_64": "Lighten-{version}.zip",
+    "linux x86_64": "lighten_{version}_amd64.deb"
+  }
+}

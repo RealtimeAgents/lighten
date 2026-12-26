@@ -1,0 +1,70 @@
+{
+  "about": {
+    "file": "Where models come from: the accounts and the providers' interfaces that an entry of `models` in the app's configuration (config.json) can name. Settings has a row for each on its Models page. To add a provider, add it here: no code changes.",
+    "id": "What the pages and the configuration call it.",
+    "title": "Its name, for the user: with the models' own where they are better known than who makes them. A text, or one for each language.",
+    "short": "The same in one word, where a key is called by it: `the Gemini key`. Left out: `title`.",
+    "providers": "The `provider`s of the entries that are reached there; a new entry has the first.",
+    "base_url": "The address a new entry gets. An entry is this account's when it is on the same server or on one under its name, as `eu.api.openai.com` is; on any other it is a server of the user's own.",
+    "how": "How it lets one in: `sign_in` (an account) or `key`.",
+    "key": "The variable its key is kept under.",
+    "key_page": "Where one gets a key.",
+    "key_starts": "How its keys begin, as nobody else's do.",
+    "key_may_start": "How they may begin too, as others' do: the user is asked whose it is.",
+    "plans_page": "Of one that lets in by a sign-in: where its plans are.",
+    "pays": "`plan`: what is used comes off a plan paid for as a whole; `use`: each token is paid.",
+    "list": "How it says itself which models it has: `openai` (GET BASE/models, with the key), `openrouter` and `vercel` (the same, without a key and with what each takes and costs), `gemini`, `anthropic`, `chatgpt`. Left out: it does not, and those of `prices.json` are its models.",
+    "effort": "How it is told how much to think, where that is not OpenAI's `reasoning_effort`: `reasoning`, `{\"reasoning\": {\"effort\": \"low\"}}` for every model; `thinking`, OpenAI's with `{\"thinking\": {\"type\": \"disabled\"}}` for `none`.",
+    "entry": "What every new entry of its models has besides, as an entry of `models` has it.",
+    "models": "Models it is known to have as long as it was not asked, by its ids, besides those that `prices.json` has at its address.",
+    "company": "Who made its models, where that is one company.",
+    "info": "A sentence for the user, in each language.",
+    "free_terms": "What the user should know before a key without billing is used, by the provider's own terms: `says`, a sentence in each language; `source` and `read`, where that stands and on which day it was read. The setup and Settings say it where a key turns out to be one."
+  },
+  "accounts": [
+    {
+      "id": "chatgpt", "title": "ChatGPT", "company": "OpenAI", "providers": ["chatgpt"],
+      "base_url": "https://chatgpt.com/backend-api/codex", "how": "sign_in", "pays": "plan", "plans_page": "https://chatgpt.com/pricing", "list": "chatgpt",
+      "models": ["gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"],
+      "info": {"en": "The GPT models of your plan, without a key.", "zh-Hans": "用你的套餐里的 GPT 模型，不用密钥。", "zh-Hant": "你方案裡的 GPT 模型，不需要金鑰。", "ja": "プランに含まれるGPTモデル。キーは不要です。", "ko": "요금제에 포함된 GPT 모델. 키가 필요 없어요.", "es": "Los modelos GPT de tu plan, sin clave.", "fr": "Les modèles GPT de votre abonnement, sans clé.", "de": "Die GPT-Modelle deines Abos, ohne Schlüssel.", "pt-BR": "Os modelos GPT do seu plano, sem chave.", "ru": "Модели GPT из вашей подписки, без ключа."}
+    },
+    {
+      "id": "gemini", "title": {"en": "Gemini (Google)", "zh-Hans": "Gemini（Google）", "zh-Hant": "Gemini（Google）", "ja": "Gemini（Google）", "ko": "Gemini(Google)", "es": "Gemini (Google)", "fr": "Gemini (Google)", "de": "Gemini (Google)", "pt-BR": "Gemini (Google)", "ru": "Gemini (Google)"}, "company": "Google", "short": "Gemini", "providers": ["gemini", "gemini_live", "gemini_computer_use"],
+      "base_url": "https://generativelanguage.googleapis.com", "how": "key", "key": "GEMINI_API_KEY",
+      "key_page": "https://aistudio.google.com/apikey", "key_starts": ["AIza", "AQ."], "pays": "use", "list": "gemini", "models": ["gemini-live-1"],
+      "info": {"en": "Google's models, and the one Live talks with.", "zh-Hans": "Google 的模型，开 Live 也用它。", "zh-Hant": "Google 的模型，Live 也用它說話。", "ja": "Googleのモデル。Liveの会話にも使います。", "ko": "Google의 모델. Live의 대화에도 써요.", "es": "Los modelos de Google, y el que habla en Live.", "fr": "Les modèles de Google, et celui qui parle dans Live.", "de": "Die Modelle von Google, auch das, mit dem Live spricht.", "pt-BR": "Os modelos do Google, e o que conversa no Live.", "ru": "Модели Google, в том числе та, с которой говорит Live."},
+      "free_terms": {"says": {"en": "With a free key, Google uses what is sent, screenshots included, to improve its products.", "zh-Hans": "用免费密钥时，发出去的内容（包括截图）会被 Google 用来改进产品。", "zh-Hant": "使用免費金鑰時，送出去的內容（包括截圖）會被 Google 用來改進產品。", "ja": "無料のキーでは、送信した内容（スクリーンショットを含む）がGoogleの製品の改善に使われます。", "ko": "무료 키를 쓰면 보낸 내용을 스크린샷까지 포함해 Google이 제품 개선에 사용해요.", "es": "Con una clave gratuita, Google usa lo que se envía, capturas de pantalla incluidas, para mejorar sus productos.", "fr": "Avec une clé gratuite, Google utilise ce qui est envoyé, captures d’écran comprises, pour améliorer ses produits.", "de": "Bei einem kostenlosen Schlüssel nutzt Google alles, was gesendet wird, auch Bildschirmfotos, um seine Produkte zu verbessern.", "pt-BR": "Com uma chave gratuita, o Google usa o que é enviado, inclusive capturas de tela, para melhorar os produtos dele.", "ru": "С бесплатным ключом Google использует всё, что отправляется, в том числе снимки экрана, чтобы улучшать свои продукты."}, "source": "https://aistudio.google.com/docs/pricing", "read": "2026-12-25"}
+    },
+    {
+      "id": "openai", "title": "OpenAI", "company": "OpenAI", "providers": ["openai_responses", "openai_chat", "openai_realtime", "openai_live", "openai_decisions"],
+      "base_url": "https://api.openai.com/v1", "how": "key", "key": "OPENAI_API_KEY",
+      "key_page": "https://platform.openai.com/api-keys", "key_starts": ["sk-proj-", "sk-svcacct-", "sk-admin-"], "key_may_start": ["sk-"], "pays": "use", "list": "openai",
+      "info": {"en": "The GPT models, paid by use, and voices to talk with in Live.", "zh-Hans": "GPT 系列，按用量收钱；开 Live 也可以用它的声音。", "zh-Hant": "GPT 系列模型，依用量計費；Live 也能用它的聲音。", "ja": "GPTモデル（従量課金）。Liveの会話に使う音声もあります。", "ko": "GPT 모델. 쓴 만큼 결제하고, Live의 대화 음성으로도 써요.", "es": "Los modelos GPT, con pago por uso, y voces para hablar en Live.", "fr": "Les modèles GPT, facturés à l’usage, et des voix pour parler dans Live.", "de": "Die GPT-Modelle, bezahlt nach Verbrauch, und Stimmen für Live.", "pt-BR": "Os modelos GPT, com pagamento pelo uso, e vozes para conversar no Live.", "ru": "Модели GPT с оплатой по расходу и голоса для разговора в Live."}
+    },
+    {
+      "id": "anthropic", "title": {"en": "Claude (Anthropic)", "zh-Hans": "Claude（Anthropic）", "zh-Hant": "Claude（Anthropic）", "ja": "Claude（Anthropic）", "ko": "Claude(Anthropic)", "es": "Claude (Anthropic)", "fr": "Claude (Anthropic)", "de": "Claude (Anthropic)", "pt-BR": "Claude (Anthropic)", "ru": "Claude (Anthropic)"}, "company": "Anthropic", "short": "Claude", "providers": ["anthropic"],
+      "base_url": "https://api.anthropic.com", "how": "key", "key": "ANTHROPIC_API_KEY",
+      "key_page": "https://console.anthropic.com/settings/keys", "key_starts": ["sk-ant-"], "pays": "use", "list": "anthropic",
+      "info": {"en": "The Claude models.", "zh-Hans": "Claude 系列。", "zh-Hant": "Claude 系列模型。", "ja": "Claudeのモデル。", "ko": "Claude 모델.", "es": "Los modelos Claude.", "fr": "Les modèles Claude.", "de": "Die Claude-Modelle.", "pt-BR": "Os modelos Claude.", "ru": "Модели Claude."}
+    },
+    {
+      "id": "openrouter", "title": "OpenRouter", "providers": ["openai_chat", "openrouter_decisions"],
+      "base_url": "https://openrouter.ai/api/v1", "how": "key", "key": "OPENROUTER_API_KEY",
+      "key_page": "https://openrouter.ai/keys", "key_starts": ["sk-or-"], "pays": "use", "list": "openrouter", "effort": "reasoning",
+      "entry": {"extra": {"usage": {"include": true}}},
+      "info": {"en": "One key for the models of many companies.", "zh-Hans": "一个密钥，用很多家的模型。", "zh-Hant": "一組金鑰，就能用很多家的模型。", "ja": "1つのキーで、多くの会社のモデルが使えます。", "ko": "키 하나로 여러 회사의 모델을 써요.", "es": "Una sola clave para los modelos de muchas empresas.", "fr": "Une seule clé pour les modèles de nombreuses sociétés.", "de": "Ein Schlüssel für die Modelle vieler Firmen.", "pt-BR": "Uma chave só para os modelos de muitas empresas.", "ru": "Один ключ для моделей многих компаний."}
+    },
+    {
+      "id": "deepseek", "title": "DeepSeek", "company": "DeepSeek", "providers": ["openai_chat"],
+      "base_url": "https://api.deepseek.com", "how": "key", "key": "DEEPSEEK_API_KEY",
+      "key_page": "https://platform.deepseek.com/api_keys", "key_may_start": ["sk-"], "pays": "use", "list": "openai", "effort": "thinking",
+      "info": {"en": "The DeepSeek models.", "zh-Hans": "DeepSeek 系列。", "es": "Los modelos DeepSeek.", "ja": "DeepSeekのモデル。", "fr": "Les modèles DeepSeek.", "pt-BR": "Os modelos DeepSeek.", "de": "Die DeepSeek-Modelle.", "zh-Hant": "DeepSeek 系列模型。", "ko": "DeepSeek 모델.", "ru": "Модели DeepSeek."}
+    },
+    {
+      "id": "vercel", "title": "Vercel AI Gateway", "short": "Vercel", "providers": ["openai_chat"],
+      "base_url": "https://ai-gateway.vercel.sh/v1", "how": "key", "key": "AI_GATEWAY_API_KEY",
+      "key_page": "https://vercel.com/ai-gateway", "key_starts": ["vck_"], "pays": "use", "list": "vercel", "effort": "reasoning",
+      "info": {"en": "One key for the models of many companies.", "zh-Hans": "一个密钥，用很多家的模型。", "es": "Una sola clave para los modelos de muchas empresas.", "ja": "1つのキーで、多くの会社のモデルが使えます。", "fr": "Une seule clé pour les modèles de nombreuses sociétés.", "pt-BR": "Uma chave só para os modelos de muitas empresas.", "de": "Ein Schlüssel für die Modelle vieler Firmen.", "zh-Hant": "一組金鑰，就能用很多家的模型。", "ko": "키 하나로 여러 회사의 모델을 써요.", "ru": "Один ключ для моделей многих компаний."}
+    }
+  ]
+}

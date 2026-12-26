@@ -1,0 +1,26 @@
+/* What the Latin fonts of every page lack is drawn in the system's own font of the page's language
+   (`lang` on the root, language.ts): macOS's first, then Windows', then Linux's. Without this a
+   Chinese text may come in the Japanese forms of its characters. */
+:root {
+  --font-own: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC";
+}
+:root:lang(zh-Hant) {
+  --font-own: "PingFang TC", "Microsoft JhengHei UI", "Noto Sans CJK TC";
+}
+:root:lang(ja) {
+  --font-own: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP";
+}
+:root:lang(ko) {
+  --font-own: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR";
+}
+
+/* The size of the letters the user chose (`text_size`), on Settings and on the card. */
+:root[data-text="small"] {
+  --letters: 0.92;
+}
+:root[data-text="large"] {
+  --letters: 1.15;
+}
+:root[data-text="largest"] {
+  --letters: 1.3;
+}

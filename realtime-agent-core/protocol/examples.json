@@ -1,0 +1,2324 @@
+[
+ {
+  "name": "hello",
+  "from": "shell",
+  "message": {
+   "type": "hello",
+   "protocol": "shell/1",
+   "platform": "macos",
+   "shell": "0.1.0",
+   "displays": [
+    {
+     "id": 1,
+     "origin": [
+      0,
+      0
+     ],
+     "size": [
+      1512,
+      982
+     ],
+     "pixels": [
+      3024,
+      1964
+     ],
+     "main": true
+    }
+   ],
+   "layout": 1,
+   "capabilities": [
+    "capture",
+    "input",
+    "overlay",
+    "hotkeys",
+    "microphone",
+    "locate",
+    "type_more",
+    "page_text"
+   ],
+   "permissions": {
+    "screen_recording": "granted",
+    "accessibility": "granted",
+    "microphone": "undetermined"
+   },
+   "allowed_apps": {
+    "mode": "only",
+    "apps": [
+     "com.apple.TextEdit",
+     "com.google.Chrome"
+    ]
+   }
+  }
+ },
+ {
+  "name": "hello from a fake shell, every app allowed",
+  "from": "shell",
+  "message": {
+   "type": "hello",
+   "protocol": "shell/1",
+   "platform": "fake",
+   "shell": "test",
+   "displays": [
+    {
+     "id": 1,
+     "origin": [
+      0,
+      0
+     ],
+     "size": [
+      1512,
+      982
+     ],
+     "pixels": [
+      3024,
+      1964
+     ],
+     "main": true
+    }
+   ],
+   "layout": 1,
+   "capabilities": [
+    "capture",
+    "input"
+   ],
+   "permissions": {
+    "screen_recording": "granted",
+    "accessibility": "granted",
+    "microphone": "denied"
+   },
+   "allowed_apps": {
+    "mode": "all"
+   }
+  }
+ },
+ {
+  "name": "hello from a pre-authorized run",
+  "from": "shell",
+  "message": {
+   "type": "hello",
+   "protocol": "shell/1",
+   "platform": "fake",
+   "shell": "test",
+   "displays": [
+    {
+     "id": 1,
+     "origin": [
+      0,
+      0
+     ],
+     "size": [
+      1512,
+      982
+     ],
+     "pixels": [
+      3024,
+      1964
+     ],
+     "main": true
+    }
+   ],
+   "layout": 1,
+   "capabilities": [
+    "capture",
+    "input"
+   ],
+   "permissions": {
+    "screen_recording": "granted",
+    "accessibility": "granted",
+    "microphone": "denied"
+   },
+   "allowed_apps": {
+    "mode": "all"
+   },
+   "pre_authorized": true
+  }
+ },
+ {
+  "name": "displays",
+  "from": "shell",
+  "message": {
+   "type": "displays",
+   "displays": [
+    {
+     "id": 1,
+     "origin": [
+      0,
+      0
+     ],
+     "size": [
+      1512,
+      982
+     ],
+     "pixels": [
+      3024,
+      1964
+     ],
+     "main": true
+    },
+    {
+     "id": 2,
+     "origin": [
+      1512,
+      0
+     ],
+     "size": [
+      1920,
+      1080
+     ],
+     "pixels": [
+      1920,
+      1080
+     ],
+     "main": false,
+     "name": "DELL U2720Q"
+    }
+   ],
+   "layout": 2
+  }
+ },
+ {
+  "name": "front",
+  "from": "shell",
+  "message": {
+   "type": "front",
+   "display": 2
+  }
+ },
+ {
+  "name": "first frame",
+  "from": "shell",
+  "message": {
+   "type": "frame",
+   "frame_id": 1,
+   "captured_us": 120000,
+   "geometry": {
+    "image": [
+     1024,
+     665
+    ],
+    "source": {
+     "x": 0,
+     "y": 0,
+     "w": 1512,
+     "h": 982
+    },
+    "display": 1,
+    "layout": 1
+   },
+   "changed": {
+    "kind": "everything"
+   },
+   "skipped": 0,
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "frame with changed rectangles",
+  "from": "shell",
+  "message": {
+   "type": "frame",
+   "frame_id": 7,
+   "captured_us": 980000,
+   "geometry": {
+    "image": [
+     1024,
+     665
+    ],
+    "source": {
+     "x": 0,
+     "y": 0,
+     "w": 1512,
+     "h": 982
+    },
+    "display": 1,
+    "layout": 1
+   },
+   "changed": {
+    "kind": "rects",
+    "rects": [
+     {
+      "x": 400,
+      "y": 300,
+      "w": 180,
+      "h": 40
+     }
+    ]
+   },
+   "skipped": 2,
+   "last_action": "a-3",
+   "frontmost": {
+    "app": "TextEdit",
+    "bundle_id": "com.apple.TextEdit",
+    "pid": 4242,
+    "window": {
+     "id": 88,
+     "title": "Untitled"
+    }
+   },
+   "pointer": [
+    512.5,
+    320
+   ],
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "frame with the front window's elements",
+  "from": "shell",
+  "message": {
+   "type": "frame",
+   "frame_id": 8,
+   "captured_us": 980000,
+   "geometry": {
+    "image": [
+     1024,
+     665
+    ],
+    "source": {
+     "x": 0,
+     "y": 0,
+     "w": 1512,
+     "h": 982
+    },
+    "display": 1,
+    "layout": 1
+   },
+   "changed": {
+    "kind": "rects",
+    "rects": [
+     {
+      "x": 400,
+      "y": 300,
+      "w": 180,
+      "h": 40
+     }
+    ]
+   },
+   "skipped": 2,
+   "last_action": "a-3",
+   "frontmost": {
+    "app": "TextEdit",
+    "bundle_id": "com.apple.TextEdit",
+    "pid": 4242,
+    "window": {
+     "id": 88,
+     "title": "Untitled"
+    }
+   },
+   "pointer": [
+    512.5,
+    320
+   ],
+   "elements": {
+    "items": [
+     {
+      "role": "button",
+      "name": "Save",
+      "enabled": true,
+      "rect": {
+       "x": 600,
+       "y": 400,
+       "w": 80,
+       "h": 24
+      }
+     },
+     {
+      "role": "text_field",
+      "name": "File name",
+      "value": "Report.txt",
+      "enabled": true,
+      "rect": {
+       "x": 300.5,
+       "y": 120,
+       "w": 240,
+       "h": 22
+      }
+     },
+     {
+      "role": "checkbox",
+      "name": "Hide extension",
+      "value": "off",
+      "enabled": false,
+      "rect": {
+       "x": 300,
+       "y": 160,
+       "w": 18,
+       "h": 18
+      }
+     },
+     {
+      "role": "button",
+      "enabled": true,
+      "rect": {
+       "x": 20,
+       "y": 20,
+       "w": 14,
+       "h": 14
+      }
+     }
+    ],
+    "truncated": false
+   },
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "the front window's elements, read on beside the frames",
+  "from": "shell",
+  "message": {
+   "type": "elements",
+   "frame_id": 7,
+   "elements": {
+    "items": [
+     {
+      "role": "button",
+      "name": "Save",
+      "enabled": true,
+      "rect": {
+       "x": 600,
+       "y": 400,
+       "w": 80,
+       "h": 24
+      }
+     },
+     {
+      "role": "link",
+      "name": "Terms of use",
+      "enabled": true,
+      "rect": {
+       "x": 40,
+       "y": 620,
+       "w": 90,
+       "h": 16
+      }
+     }
+    ],
+    "truncated": false
+   }
+  }
+ },
+ {
+  "name": "heartbeat frame",
+  "from": "shell",
+  "message": {
+   "type": "frame",
+   "frame_id": 8,
+   "captured_us": 1980000,
+   "geometry": {
+    "image": [
+     1024,
+     665
+    ],
+    "source": {
+     "x": 0,
+     "y": 0,
+     "w": 1512,
+     "h": 982
+    },
+    "display": 1,
+    "layout": 1
+   },
+   "changed": {
+    "kind": "nothing"
+   },
+   "skipped": 0,
+   "frontmost": {
+    "app": "Finder",
+    "pid": 300
+   },
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "frame in motion mode that went without reading the controls",
+  "from": "shell",
+  "message": {
+   "type": "frame",
+   "frame_id": 40,
+   "captured_us": 2990000,
+   "geometry": {
+    "image": [
+     1024,
+     640
+    ],
+    "source": {
+     "x": 0,
+     "y": 0,
+     "w": 1512,
+     "h": 945
+    },
+    "display": 1,
+    "layout": 1
+   },
+   "changed": {
+    "kind": "rects",
+    "rects": [
+     {
+      "x": 300,
+      "y": 200,
+      "w": 64,
+      "h": 48
+     }
+    ]
+   },
+   "skipped": 0,
+   "stages": {
+    "arrived_us": 2991000,
+    "taken_us": 2991200,
+    "frontmost_us": 2991900,
+    "encoded_us": 2996000,
+    "skipped": [
+     "elements"
+    ]
+   },
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "holder granted on request",
+  "from": "shell",
+  "message": {
+   "type": "holder",
+   "epoch": 2,
+   "holder": {
+    "kind": "agent",
+    "name": "main"
+   },
+   "reason": "requested",
+   "request_id": 1,
+   "released": [],
+   "dropped": [],
+   "at_us": 200000
+  }
+ },
+ {
+  "name": "holder taken by the user",
+  "from": "shell",
+  "message": {
+   "type": "holder",
+   "epoch": 3,
+   "holder": {
+    "kind": "user"
+   },
+   "reason": "user_input",
+   "released": [
+    "shift",
+    "left"
+   ],
+   "dropped": [
+    "a-5",
+    "a-6"
+   ],
+   "at_us": 1500000
+  }
+ },
+ {
+  "name": "holder after stop",
+  "from": "shell",
+  "message": {
+   "type": "holder",
+   "epoch": 4,
+   "holder": {
+    "kind": "nobody"
+   },
+   "reason": "stop",
+   "released": [],
+   "dropped": [],
+   "at_us": 1600000
+  }
+ },
+ {
+  "name": "holder kept by the agent when the user said something new",
+  "from": "shell",
+  "message": {
+   "type": "holder",
+   "epoch": 5,
+   "holder": {
+    "kind": "agent",
+    "name": "main"
+   },
+   "reason": "user_said",
+   "released": [],
+   "dropped": [
+    "a-7",
+    "a-8"
+   ],
+   "at_us": 1700000
+  }
+ },
+ {
+  "name": "refused",
+  "from": "shell",
+  "message": {
+   "type": "refused",
+   "request_id": 2,
+   "reason": "user_active"
+  }
+ },
+ {
+  "name": "receipt queued",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-3",
+   "status": "queued",
+   "times": {
+    "received_us": 900000
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "receipt applied",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-3",
+   "status": "applied",
+   "times": {
+    "received_us": 900000,
+    "checked_us": 900400,
+    "inject_start_us": 900500,
+    "inject_end_us": 912000
+   },
+   "held": [
+    "shift"
+   ]
+  }
+ },
+ {
+  "name": "receipt rejected as stale",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-4",
+   "status": "rejected",
+   "reason": "stale_target",
+   "detail": "the region around 512,320 changed after frame 7",
+   "times": {
+    "received_us": 950000,
+    "checked_us": 950300
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "receipt interrupted while typing",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-5",
+   "status": "interrupted",
+   "reason": "user_takeover",
+   "times": {
+    "received_us": 1400000,
+    "checked_us": 1400200,
+    "inject_start_us": 1400300,
+    "inject_end_us": 1499000
+   },
+   "held": [],
+   "progress": {
+    "done": 12,
+    "of": 40
+   }
+  }
+ },
+ {
+  "name": "receipt applied through accessibility",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-6",
+   "status": "applied",
+   "times": {
+    "received_us": 1600000,
+    "checked_us": 1600200,
+    "inject_start_us": 1600300,
+    "inject_end_us": 1684300
+   },
+   "held": [],
+   "way": {
+    "by": "accessibility",
+    "why": "the button \"Save\" of the controls table is pressed"
+   }
+  }
+ },
+ {
+  "name": "receipt applied, an open with the app it opened in",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-8",
+   "status": "applied",
+   "times": {
+    "received_us": 1600000,
+    "checked_us": 1600200,
+    "inject_start_us": 1600300,
+    "inject_end_us": 2020300
+   },
+   "held": [],
+   "way": {
+    "by": "system",
+    "why": "the system opens it",
+    "opened": "com.apple.Notes"
+   }
+  }
+ },
+ {
+  "name": "receipt applied, a text whose second piece went into a password field",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-9",
+   "status": "applied",
+   "times": {
+    "received_us": 1600000,
+    "checked_us": 1600200,
+    "inject_start_us": 1600300,
+    "inject_end_us": 1650300
+   },
+   "held": [],
+   "way": {
+    "by": "keyboard",
+    "why": "text is typed with the keyboard",
+    "passwords": [
+     [
+      6,
+      13
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "name": "receipt rejected, what was opened is not in front",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-9",
+   "status": "rejected",
+   "reason": "not_in_front",
+   "detail": "after `open Notes` TextEdit is in front",
+   "times": {
+    "received_us": 1600000,
+    "checked_us": 2520300
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "receipt failed with no effect",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-7",
+   "status": "failed",
+   "reason": "no_effect",
+   "detail": "the checkbox \"Wi-Fi\" still reads off 200 ms after the press through Accessibility",
+   "times": {
+    "received_us": 1700000,
+    "checked_us": 1700200,
+    "inject_start_us": 1700300,
+    "inject_end_us": 1910300
+   },
+   "held": [],
+   "way": {
+    "by": "accessibility",
+    "why": "the checkbox \"Wi-Fi\" of the controls table is pressed"
+   }
+  }
+ },
+ {
+  "name": "receipt rejected while the user uses the mouse",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-8",
+   "status": "rejected",
+   "reason": "user_using_mouse",
+   "detail": "a drag needs the pointer",
+   "times": {
+    "received_us": 1800000,
+    "checked_us": 1800200
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "receipt dropped",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-6",
+   "status": "dropped",
+   "reason": "prior_rejected",
+   "times": {
+    "received_us": 950100
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "receipt refused as a repeat",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a-12",
+   "status": "rejected",
+   "reason": "repeated",
+   "times": {
+    "received_us": 3500000,
+    "checked_us": 3500000
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "settled",
+  "from": "shell",
+  "message": {
+   "type": "settled",
+   "action_id": "a-3",
+   "first_change_us": 935000,
+   "settled_us": 1180000,
+   "frame_id": 9,
+   "timed_out": false,
+   "no_change": false
+  }
+ },
+ {
+  "name": "settled with no change before the wait ran out",
+  "from": "shell",
+  "message": {
+   "type": "settled",
+   "action_id": "a-9",
+   "settled_us": 2900000,
+   "timed_out": true,
+   "no_change": false
+  }
+ },
+ {
+  "name": "settled early: nothing changed after the action",
+  "from": "shell",
+  "message": {
+   "type": "settled",
+   "action_id": "a-10",
+   "settled_us": 3400000,
+   "timed_out": false,
+   "no_change": true
+  }
+ },
+ {
+  "name": "confirmation shown, the model's question",
+  "from": "shell",
+  "message": {
+   "type": "confirmation",
+   "action_id": "a-4",
+   "state": "shown",
+   "by": "model",
+   "text": "Send the reply to Dana in Mail",
+   "at_us": 1204000,
+   "timeout_ms": 30000
+  }
+ },
+ {
+  "name": "confirmation shown, the shell's own question, also as facts",
+  "from": "shell",
+  "message": {
+   "type": "confirmation",
+   "action_id": "a-5",
+   "state": "shown",
+   "by": "shell",
+   "text": "Press Return in Slack? It may send the message \"See you at five\".",
+   "at_us": 2204000,
+   "timeout_ms": 30000,
+   "about": {
+    "does": "send",
+    "sends": "See you at five",
+    "control": "Message Dana",
+    "role": "text_area",
+    "keys": "Return",
+    "app": "Slack"
+   }
+  }
+ },
+ {
+  "name": "confirmation shown, the shell's own question before a deletion, with the names",
+  "from": "shell",
+  "message": {
+   "type": "confirmation",
+   "action_id": "a-7",
+   "state": "shown",
+   "by": "shell",
+   "text": "Press Command-Option-Delete in Finder? It deletes \"old-draft.txt\", \"notes.txt\" and 3 more at once.",
+   "at_us": 2204000,
+   "timeout_ms": 30000,
+   "about": {
+    "does": "delete",
+    "keys": "Command-Option-Delete",
+    "app": "Finder",
+    "what": [
+     "old-draft.txt",
+     "notes.txt"
+    ],
+    "more": 3
+   }
+  }
+ },
+ {
+  "name": "confirmation answered",
+  "from": "shell",
+  "message": {
+   "type": "confirmation",
+   "action_id": "a-4",
+   "state": "yes",
+   "by": "model",
+   "text": "Send the reply to Dana in Mail",
+   "at_us": 3871000
+  }
+ },
+ {
+  "name": "confirmation pre-authorized, the shell's own question",
+  "from": "shell",
+  "message": {
+   "type": "confirmation",
+   "action_id": "a-6",
+   "state": "pre_authorized",
+   "by": "shell",
+   "text": "Click the button \"Place order\" in Safari?",
+   "at_us": 5310000
+  }
+ },
+ {
+  "name": "pause.answered: the task goes on",
+  "from": "shell",
+  "message": {
+   "type": "pause.answered",
+   "pause": 1,
+   "answer": "continue"
+  }
+ },
+ {
+  "name": "pause.answered: the task ends",
+  "from": "shell",
+  "message": {
+   "type": "pause.answered",
+   "pause": 1,
+   "answer": "end"
+  }
+ },
+ {
+  "name": "question.answered: yes",
+  "from": "shell",
+  "message": {
+   "type": "question.answered",
+   "question_id": "q1",
+   "answer": "yes"
+  }
+ },
+ {
+  "name": "question.answered: no answer in time",
+  "from": "shell",
+  "message": {
+   "type": "question.answered",
+   "question_id": "q1",
+   "answer": "timed_out"
+  }
+ },
+ {
+  "name": "question.folder: another folder for the work it is about",
+  "from": "shell",
+  "message": {
+   "type": "question.folder",
+   "question_id": "q1",
+   "folder": "/Users/ada/projects/site"
+  }
+ },
+ {
+  "name": "question.folder: none was chosen",
+  "from": "shell",
+  "message": {
+   "type": "question.folder",
+   "question_id": "q1"
+  }
+ },
+ {
+  "name": "policy.answered: write one",
+  "from": "shell",
+  "message": {
+   "type": "policy.answered",
+   "question": 3,
+   "answer": "write"
+  }
+ },
+ {
+  "name": "policy.answered: keep it",
+  "from": "shell",
+  "message": {
+   "type": "policy.answered",
+   "question": 4,
+   "answer": "keep",
+   "policy": "eat-the-apples-1b2c3d4e"
+  }
+ },
+ {
+  "name": "policy.answered: propose nothing for my memory again",
+  "from": "shell",
+  "message": {
+   "type": "policy.answered",
+   "question": 5,
+   "answer": "never"
+  }
+ },
+ {
+  "name": "user.text",
+  "from": "shell",
+  "message": {
+   "type": "user.text",
+   "submission_id": "s-1",
+   "text": "Turn on dark mode"
+  }
+ },
+ {
+  "name": "user.words",
+  "from": "shell",
+  "message": {
+   "type": "user.words",
+   "text": "Turn on dark"
+  }
+ },
+ {
+  "name": "user.speech",
+  "from": "shell",
+  "message": {
+   "type": "user.speech",
+   "speaking": true
+  }
+ },
+ {
+  "name": "user.audio piece",
+  "from": "shell",
+  "message": {
+   "type": "user.audio",
+   "utterance_id": "u-1",
+   "index": 0,
+   "rate": 24000,
+   "channels": 1
+  }
+ },
+ {
+  "name": "user.audio last piece",
+  "from": "shell",
+  "message": {
+   "type": "user.audio",
+   "utterance_id": "u-1",
+   "index": 7,
+   "rate": 24000,
+   "channels": 1,
+   "end": "released"
+  }
+ },
+ {
+  "name": "hotkey",
+  "from": "shell",
+  "message": {
+   "type": "hotkey",
+   "key": "talk",
+   "phase": "down",
+   "at_us": 3000000
+  }
+ },
+ {
+  "name": "status permissions changed",
+  "from": "shell",
+  "message": {
+   "type": "status",
+   "code": "permissions_changed",
+   "permissions": {
+    "screen_recording": "granted",
+    "accessibility": "granted",
+    "microphone": "undetermined"
+   }
+  }
+ },
+ {
+  "name": "status capture stopped",
+  "from": "shell",
+  "message": {
+   "type": "status",
+   "code": "capture_stopped",
+   "detail": "the display went to sleep"
+  }
+ },
+ {
+  "name": "status live stopped on the shell's side",
+  "from": "shell",
+  "message": {
+   "type": "status",
+   "code": "live_stopped",
+   "detail": "The microphone and the speakers did not start: error -10875."
+  }
+ },
+ {
+  "name": "ocr.result",
+  "from": "shell",
+  "message": {
+   "type": "ocr.result",
+   "request_id": 3,
+   "frame_id": 120,
+   "regions": [
+    {
+     "rect": {
+      "x": 100,
+      "y": 80,
+      "w": 120,
+      "h": 30
+     },
+     "lines": [
+      {
+       "text": "$59,800",
+       "rect": {
+        "x": 104,
+        "y": 84,
+        "w": 90,
+        "h": 22
+       },
+       "confidence": 0.97
+      }
+     ]
+    },
+    {
+     "rect": {
+      "x": 600,
+      "y": 400,
+      "w": 200,
+      "h": 60
+     },
+     "lines": []
+    }
+   ],
+   "elapsed_us": 38000
+  }
+ },
+ {
+  "name": "ocr.failed",
+  "from": "shell",
+  "message": {
+   "type": "ocr.failed",
+   "request_id": 4,
+   "reason": "frame 7 is no longer held"
+  }
+ },
+ {
+  "name": "zoom.result",
+  "from": "shell",
+  "message": {
+   "type": "zoom.result",
+   "request_id": 5,
+   "image": [
+    562,
+    281
+   ],
+   "encoding": "jpeg"
+  }
+ },
+ {
+  "name": "zoom.failed",
+  "from": "shell",
+  "message": {
+   "type": "zoom.failed",
+   "request_id": 6,
+   "reason": "frame 7 is no longer known"
+  }
+ },
+ {
+  "name": "located at a point",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 7,
+   "elements": [
+    {
+     "role": "button",
+     "name": "Pause (k)",
+     "enabled": true,
+     "rect": {
+      "x": 20,
+      "y": 580,
+      "w": 36,
+      "h": 36
+     }
+    }
+   ],
+   "controls": 1,
+   "truncated": false,
+   "elapsed_us": 2100
+  }
+ },
+ {
+  "name": "located: a canvas",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 10,
+   "elements": [],
+   "surface": "canvas",
+   "controls": 0,
+   "truncated": false,
+   "elapsed_us": 1900
+  }
+ },
+ {
+  "name": "located: on a window beside the one in front",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 11,
+   "elements": [],
+   "surface": "content",
+   "beside": {
+    "app": "Google Chrome",
+    "bundle_id": "com.google.Chrome",
+    "pid": 4242,
+    "window": {
+     "id": 77,
+     "title": "A video"
+    }
+   },
+   "controls": 0,
+   "truncated": false,
+   "elapsed_us": 2400
+  }
+ },
+ {
+  "name": "located by name",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 9,
+   "elements": [],
+   "controls": 412,
+   "truncated": false,
+   "elapsed_us": 48000
+  }
+ },
+ {
+  "name": "located out of sight",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 10,
+   "elements": [
+    {
+     "role": "link",
+     "name": "Comments",
+     "enabled": true,
+     "rect": {
+      "x": 60,
+      "y": 2140,
+      "w": 120,
+      "h": 18
+     },
+     "out_of_sight": true
+    }
+   ],
+   "controls": 530,
+   "truncated": false,
+   "elapsed_us": 212000
+  }
+ },
+ {
+  "name": "located two controls of one name",
+  "from": "shell",
+  "message": {
+   "type": "located",
+   "request_id": 11,
+   "elements": [
+    {
+     "role": "button",
+     "name": "Report",
+     "within": "March",
+     "enabled": true,
+     "rect": {
+      "x": 208,
+      "y": 160,
+      "w": 90,
+      "h": 40
+     }
+    },
+    {
+     "role": "button",
+     "name": "Report",
+     "within": "April",
+     "enabled": true,
+     "rect": {
+      "x": 208,
+      "y": 216,
+      "w": 90,
+      "h": 40
+     }
+    }
+   ],
+   "controls": 24,
+   "truncated": false,
+   "elapsed_us": 31000
+  }
+ },
+ {
+  "name": "locate.failed",
+  "from": "shell",
+  "message": {
+   "type": "locate.failed",
+   "request_id": 8,
+   "reason": "frame 7 is no longer known"
+  }
+ },
+ {
+  "name": "receipt rejected: the evidence changed",
+  "from": "shell",
+  "message": {
+   "type": "receipt",
+   "action_id": "a12",
+   "status": "rejected",
+   "reason": "evidence_changed",
+   "detail": "frame 121 changed the area 100,80 120x30 the decision rested on",
+   "times": {
+    "received_us": 9205000,
+    "checked_us": 9205000
+   },
+   "held": []
+  }
+ },
+ {
+  "name": "configure",
+  "from": "core",
+  "message": {
+   "type": "configure",
+   "capture": {
+    "target": {
+     "kind": "display",
+     "id": 1
+    },
+    "max_image": [
+     1024,
+     768
+    ],
+    "max_fps": 4,
+    "heartbeat_ms": 1000,
+    "jpeg_quality": 0.7
+   },
+   "action_gap_ms": 30,
+   "settle": {
+    "quiet_ms": 120,
+    "timeout_ms": 1000,
+    "no_change_ms": 500
+   }
+  }
+ },
+ {
+  "name": "configure with apps left out of the picture",
+  "from": "core",
+  "message": {
+   "type": "configure",
+   "capture": {
+    "target": {
+     "kind": "display",
+     "id": 1
+    },
+    "max_image": [
+     1024,
+     768
+    ],
+    "max_fps": 4,
+    "heartbeat_ms": 1000,
+    "jpeg_quality": 0.7,
+    "excluded_apps": [
+     "com.tinyspeck.slackmacgap",
+     "com.apple.MobileSMS"
+    ]
+   },
+   "action_gap_ms": 30,
+   "settle": {
+    "quiet_ms": 120,
+    "timeout_ms": 1000,
+    "no_change_ms": 500
+   }
+  }
+ },
+ {
+  "name": "configure for one app",
+  "from": "core",
+  "message": {
+   "type": "configure",
+   "capture": {
+    "target": {
+     "kind": "app",
+     "bundle_id": "com.apple.TextEdit"
+    },
+    "max_image": [
+     1280,
+     800
+    ],
+    "max_fps": 2,
+    "heartbeat_ms": 2000,
+    "jpeg_quality": 0.6
+   },
+   "action_gap_ms": 0,
+   "settle": {
+    "quiet_ms": 200,
+    "timeout_ms": 1500,
+    "no_change_ms": 500
+   }
+  }
+ },
+ {
+  "name": "holder.request for an agent",
+  "from": "core",
+  "message": {
+   "type": "holder.request",
+   "request_id": 1,
+   "agent": "main"
+  }
+ },
+ {
+  "name": "holder.request to give it up",
+  "from": "core",
+  "message": {
+   "type": "holder.request",
+   "request_id": 3
+  }
+ },
+ {
+  "name": "act click",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-3",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "click",
+    "at": [
+     512,
+     320
+    ],
+    "button": "left",
+    "count": 1,
+    "modifiers": []
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act click on a control of an app",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-3",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "click",
+    "at": [
+     512,
+     320
+    ],
+    "button": "left",
+    "count": 1,
+    "modifiers": []
+   },
+   "check": {
+    "kind": "auto"
+   },
+   "target_pid": 4242,
+   "control": {
+    "role": "button",
+    "name": "Save order",
+    "within": "Tea order",
+    "enabled": true,
+    "rect": {
+     "x": 479,
+     "y": 308,
+     "w": 66,
+     "h": 24
+    }
+   }
+  }
+ },
+ {
+  "name": "act double click with a modifier at the pointer",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-10",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "click",
+    "button": "left",
+    "count": 2,
+    "modifiers": [
+     "shift"
+    ]
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act drag",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-11",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "drag",
+    "from": [
+     100,
+     100
+    ],
+    "to": [
+     300,
+     180
+    ],
+    "button": "left",
+    "modifiers": []
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act scroll",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-12",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "scroll",
+    "at": [
+     500,
+     400
+    ],
+    "dx": 0,
+    "dy": 3,
+    "modifiers": []
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act type",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-13",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "type",
+    "text": "hello, 世界\n"
+   },
+   "check": {
+    "kind": "focus"
+   }
+  }
+ },
+ {
+  "name": "act type that stands apart from the others of its reply",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-13",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1.2",
+   "apart_from": "r-1",
+   "action": {
+    "kind": "type",
+    "text": "hello, 世界\n"
+   },
+   "check": {
+    "kind": "focus"
+   }
+  }
+ },
+ {
+  "name": "act type, the text still being written",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-26",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "type",
+    "text": "Dear John,\nthank you for "
+   },
+   "check": {
+    "kind": "auto"
+   },
+   "more": true
+  }
+ },
+ {
+  "name": "more of the text",
+  "from": "core",
+  "message": {
+   "type": "type.more",
+   "action_id": "a-26",
+   "text": "your letter.",
+   "last": true
+  }
+ },
+ {
+  "name": "act key chord",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-14",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "key",
+    "keys": [
+     "cmd",
+     "l"
+    ],
+    "repeat": 1
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act key down and up",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-15",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "key_down",
+    "keys": [
+     "shift"
+    ]
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act key up",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-16",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "key_up",
+    "keys": [
+     "shift"
+    ]
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act hold key",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-17",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "hold_key",
+    "keys": [
+     "right"
+    ],
+    "duration_ms": 400
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act mouse down",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-18",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "mouse_down",
+    "at": [
+     10,
+     10
+    ],
+    "button": "left"
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act mouse up at the pointer",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-19",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "mouse_up",
+    "button": "left"
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act move",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-20",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "move",
+    "to": [
+     640,
+     360
+    ]
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act wait",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-21",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "wait",
+    "ms": 250
+   },
+   "check": {
+    "kind": "skip"
+   }
+  }
+ },
+ {
+  "name": "act release all",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-22",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "release_all"
+   },
+   "check": {
+    "kind": "skip"
+   }
+  }
+ },
+ {
+  "name": "act open",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-23",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "open",
+    "target": "系统设置"
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act open a web page in an app",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-24",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "open",
+    "target": "https://www.apple.com/airpods/",
+    "app": "Safari"
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act open the window of one copy of an app",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-24",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "open",
+    "target": "com.google.Chrome",
+    "prefer": [
+     4242,
+     811
+    ],
+    "window": 77
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act reveal",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-25",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "reveal",
+    "role": "link",
+    "name": "Comments",
+    "rect": {
+     "x": 60.0,
+     "y": 2140.0,
+     "w": 120.0,
+     "h": 20.0
+    }
+   },
+   "check": {
+    "kind": "auto"
+   }
+  }
+ },
+ {
+  "name": "act with regions to check and a confirmation",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-23",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "reply_id": "r-1",
+   "action": {
+    "kind": "click",
+    "at": [
+     900,
+     40
+    ],
+    "button": "left",
+    "count": 1,
+    "modifiers": []
+   },
+   "check": {
+    "kind": "regions",
+    "rects": [
+     {
+      "x": 860,
+      "y": 20,
+      "w": 80,
+      "h": 40
+     }
+    ]
+   },
+   "confirm": {
+    "text": "Send this message?",
+    "timeout_ms": 8000
+   }
+  }
+ },
+ {
+  "name": "act without a reply id",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a-24",
+   "epoch": 2,
+   "agent": "main",
+   "basis_frame": 7,
+   "action": {
+    "kind": "wait",
+    "ms": 10
+   },
+   "check": {
+    "kind": "skip"
+   }
+  }
+ },
+ {
+  "name": "effect: nothing changed after an action",
+  "from": "core",
+  "message": {
+   "type": "effect",
+   "action_id": "a12",
+   "changed": false
+  }
+ },
+ {
+  "name": "cancel actions",
+  "from": "core",
+  "message": {
+   "type": "cancel",
+   "target": {
+    "kind": "actions",
+    "action_ids": [
+     "a-5",
+     "a-6"
+    ]
+   }
+  }
+ },
+ {
+  "name": "cancel a reply",
+  "from": "core",
+  "message": {
+   "type": "cancel",
+   "target": {
+    "kind": "reply",
+    "reply_id": "r-1"
+   }
+  }
+ },
+ {
+  "name": "show state",
+  "from": "core",
+  "message": {
+   "type": "show",
+   "state": "acting"
+  }
+ },
+ {
+  "name": "show text and cost",
+  "from": "core",
+  "message": {
+   "type": "show",
+   "text": {
+    "id": "t-1",
+    "text": "Opening System Settings",
+    "append": false
+   },
+   "cost_usd": 0.0123
+  }
+ },
+ {
+  "name": "perceive motion",
+  "from": "core",
+  "message": {
+   "type": "perceive",
+   "mode": "motion",
+   "max_fps": 30.0,
+   "elements": "off"
+  }
+ },
+ {
+  "name": "perceive normal again",
+  "from": "core",
+  "message": {
+   "type": "perceive",
+   "mode": "normal",
+   "max_fps": 5.0,
+   "elements": "on_change"
+  }
+ },
+ {
+  "name": "ocr",
+  "from": "core",
+  "message": {
+   "type": "ocr",
+   "request_id": 3,
+   "frame_id": 120,
+   "rects": [
+    {
+     "x": 100,
+     "y": 80,
+     "w": 120,
+     "h": 30
+    },
+    {
+     "x": 600,
+     "y": 400,
+     "w": 200,
+     "h": 60
+    }
+   ]
+  }
+ },
+ {
+  "name": "zoom",
+  "from": "core",
+  "message": {
+   "type": "zoom",
+   "request_id": 5,
+   "frame_id": 120,
+   "rect": {
+    "x": 400,
+    "y": 300,
+    "w": 200,
+    "h": 100
+   },
+   "max_image": [
+    1024,
+    768
+   ]
+  }
+ },
+ {
+  "name": "locate a point",
+  "from": "core",
+  "message": {
+   "type": "locate",
+   "request_id": 7,
+   "frame_id": 120,
+   "query": {
+    "kind": "point",
+    "at": [
+     38,
+     598
+    ]
+   }
+  }
+ },
+ {
+  "name": "locate by name",
+  "from": "core",
+  "message": {
+   "type": "locate",
+   "request_id": 9,
+   "frame_id": 120,
+   "query": {
+    "kind": "name",
+    "name": "play",
+    "pid": 4242,
+    "window": 77
+   }
+  }
+ },
+ {
+  "name": "locate by name, out of sight too",
+  "from": "core",
+  "message": {
+   "type": "locate",
+   "request_id": 10,
+   "frame_id": 120,
+   "query": {
+    "kind": "name",
+    "name": "comments",
+    "pid": 4242,
+    "window": 77,
+    "out_of_sight": true
+   }
+  }
+ },
+ {
+  "name": "act of a policy, with a guard",
+  "from": "core",
+  "message": {
+   "type": "act",
+   "action_id": "a12",
+   "epoch": 3,
+   "agent": "main",
+   "basis_frame": 120,
+   "action": {
+    "kind": "click",
+    "at": [
+     512,
+     320
+    ],
+    "button": "left",
+    "count": 1,
+    "modifiers": []
+   },
+   "check": {
+    "kind": "auto"
+   },
+   "guard": {
+    "revision": 2,
+    "transaction": "t1",
+    "process": 4242,
+    "expires_us": 10200000,
+    "evidence": [
+     {
+      "kind": "unchanged",
+      "rect": {
+       "x": 100,
+       "y": 80,
+       "w": 120,
+       "h": 30
+      }
+     },
+     {
+      "kind": "control",
+      "role": "button",
+      "name": "Buy",
+      "enabled": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "live start",
+  "from": "shell",
+  "message": {
+   "type": "live.start"
+  }
+ },
+ {
+  "name": "live start of a talk that goes on",
+  "from": "shell",
+  "message": {
+   "type": "live.start",
+   "goes_on": true
+  }
+ },
+ {
+  "name": "live start without the microphone",
+  "from": "shell",
+  "message": {
+   "type": "live.start",
+   "text_only": true
+  }
+ },
+ {
+  "name": "live microphone audio",
+  "from": "shell",
+  "message": {
+   "type": "live.mic",
+   "rate": 16000,
+   "channels": 1
+  }
+ },
+ {
+  "name": "live user started to speak",
+  "from": "shell",
+  "message": {
+   "type": "live.speech",
+   "speaking": true,
+   "at_us": 20990000
+  }
+ },
+ {
+  "name": "live user input with nobody holding",
+  "from": "shell",
+  "message": {
+   "type": "live.input",
+   "at_us": 23490000
+  }
+ },
+ {
+  "name": "live words heard on this machine",
+  "from": "shell",
+  "message": {
+   "type": "live.heard",
+   "text": "stop",
+   "at_us": 31050000
+  }
+ },
+ {
+  "name": "live stop",
+  "from": "shell",
+  "message": {
+   "type": "live.stop"
+  }
+ },
+ {
+  "name": "live muted",
+  "from": "shell",
+  "message": {
+   "type": "live.muted",
+   "muted": true
+  }
+ },
+ {
+  "name": "persistent on",
+  "from": "shell",
+  "message": {
+   "type": "persistent",
+   "on": true
+  }
+ },
+ {
+  "name": "question before a job of a command-line agent",
+  "from": "core",
+  "message": {
+   "type": "question",
+   "question_id": "q1",
+   "confirm": {
+    "text": "Let Claude Code do this in ~/notes?\n\nCount the words of every file.",
+    "timeout_ms": 30000,
+    "folder": "~/notes"
+   }
+  }
+ },
+ {
+  "name": "question.over",
+  "from": "core",
+  "message": {
+   "type": "question.over",
+   "question_id": "q1"
+  }
+ },
+ {
+  "name": "live state connecting",
+  "from": "core",
+  "message": {
+   "type": "live.state",
+   "state": "connecting"
+  }
+ },
+ {
+  "name": "live state off by itself",
+  "from": "core",
+  "message": {
+   "type": "live.state",
+   "state": "off",
+   "reason": "Live turned itself off after 5 minutes without speech or actions."
+  }
+ },
+ {
+  "name": "live voice to play",
+  "from": "core",
+  "message": {
+   "type": "live.audio",
+   "rate": 24000,
+   "channels": 1
+  }
+ },
+ {
+  "name": "live drop queued voice",
+  "from": "core",
+  "message": {
+   "type": "live.drop"
+  }
+ },
+ {
+  "name": "live hold the next action while the user speaks",
+  "from": "core",
+  "message": {
+   "type": "live.hold",
+   "on": true
+  }
+ },
+ {
+  "name": "live words of the agent",
+  "from": "core",
+  "message": {
+   "type": "live.words",
+   "who": "agent",
+   "id": "live-1-r2",
+   "text": " plus three is five."
+  }
+ },
+ {
+  "name": "live usage",
+  "from": "core",
+  "message": {
+   "type": "live.usage",
+   "input_tokens": 1169,
+   "output_tokens": 343,
+   "cost_usd": 0.0076
+  }
+ },
+ {
+  "name": "live action done",
+  "from": "core",
+  "message": {
+   "type": "live.action",
+   "line": "(Send) click 494 213",
+   "status": "applied"
+  }
+ },
+ {
+  "name": "live action refused",
+  "from": "core",
+  "message": {
+   "type": "live.action",
+   "line": "(Sned) click 494 213",
+   "status": "rejected",
+   "detail": "no control called “Sned” is on the screen"
+  }
+ }
+]

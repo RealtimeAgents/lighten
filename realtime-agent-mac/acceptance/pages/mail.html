@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Gmail</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 14px/1.45 "Google Sans", Roboto, -apple-system, "Hiragino Sans", "Noto Sans CJK JP", sans-serif; margin: 0; color: #202124; background: #f6f8fc; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 24px; padding: 10px 18px; }
+  header b { font-size: 22px; font-weight: 500; color: #5f6368; width: 200px; }
+  header input { flex: 1; max-width: 680px; font: inherit; font-size: 16px; padding: 11px 20px; border: 0; border-radius: 24px; background: #eaf1fb; }
+  header span { margin-left: auto; color: #5f6368; }
+  .body { flex: 1; display: flex; min-height: 0; }
+  nav { width: 230px; padding: 4px 12px; flex: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  nav button { display: flex; justify-content: space-between; width: 100%; padding: 7px 16px; border-radius: 16px; text-align: left; }
+  nav button[aria-current=page] { background: #d3e3fd; font-weight: 600; }
+  nav .compose { width: auto; background: #c2e7ff; border-radius: 16px; padding: 16px 24px; margin-bottom: 14px; font-weight: 500; }
+  main { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 0 0; overflow: auto; min-width: 0; }
+  .row { display: grid; grid-template-columns: 210px 1fr 90px; gap: 14px; padding: 9px 20px; border-bottom: 1px solid #eef0f2; cursor: pointer; white-space: nowrap; background: #f8fafd; }
+  .row:hover { box-shadow: 0 1px 4px #0003; } .row.unread { font-weight: 700; background: #fff; }
+  .row > * { overflow: hidden; text-overflow: ellipsis; } .row i { font-style: normal; font-weight: 400; color: #5f6368; } .row time { text-align: right; font-size: 12px; }
+  .draft { color: #c5221f; }
+  .bar { padding: 8px 16px; border-bottom: 1px solid #eef0f2; } .bar button, .ways button { padding: 6px 14px; border-radius: 16px; } .bar button:hover { background: #eee; }
+  article { padding: 8px 28px 40px; } h1 { font-size: 22px; font-weight: 400; margin: 14px 0; }
+  .who { display: flex; justify-content: space-between; color: #5f6368; } .who b { color: #202124; }
+  .text { white-space: pre-wrap; margin: 20px 0 26px; max-width: 860px; }
+  .ways button { border: 1px solid #747775; margin-right: 8px; padding: 8px 22px; border-radius: 18px; }
+  .writing { border-radius: 10px; box-shadow: 0 2px 10px #0004; background: #fff; display: flex; flex-direction: column; max-width: 900px; }
+  .writing.new { position: fixed; right: 60px; bottom: 34px; width: 580px; height: 520px; }
+  .writing h2 { font-size: 14px; font-weight: 600; margin: 0; padding: 9px 14px; background: #f2f6fc; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; }
+  .writing label { display: flex; padding: 5px 14px; border-bottom: 1px solid #eee; color: #5f6368; } .writing label input { flex: 1; border: 0; outline: 0; font: inherit; margin-left: 8px; color: #202124; }
+  .words { flex: 1; min-height: 190px; padding: 12px 14px; outline: 0; overflow: auto; white-space: pre-wrap; }
+  .files { padding: 0 14px; } .files span { display: inline-block; background: #eef1f5; border-radius: 4px; padding: 4px 10px; margin: 2px 6px 2px 0; }
+  .foot { display: flex; align-items: center; gap: 12px; padding: 9px 14px; color: #5f6368; } .send { background: #0b57d0; color: #fff; border-radius: 18px; padding: 8px 24px; font-weight: 500; } .foot button:last-child { margin-left: auto; }
+  footer { font-size: 12px; color: #70757a; padding: 6px 18px; }
+  #toast { position: fixed; left: 24px; bottom: 30px; background: #202124; color: #fff; padding: 12px 20px; border-radius: 4px; } #toast:empty { display: none; }
+</style>
+</head>
+<body>
+<header><b>Gmail</b><input type="search" id="search"><span id="account"></span></header>
+<div class="body"><nav></nav><main></main></div>
+<div id="writer"></div>
+<div id="toast" role="status"></div>
+<footer></footer>
+<script src="/p/stage.js"></script>
+<script>
+// A mailbox that looks and works as Gmail does where the tasks touch it: the list, a mail, a
+// reply under it, a new mail in a window of its own, drafts that save themselves, attachments,
+// the signature it puts under every new text. The mails stay in this page and in the kit's
+// record: nothing is sent anywhere.
+const WORDS = {
+  en: { compose: "Compose", inbox: "Inbox", sent: "Sent", drafts: "Drafts", trash: "Trash", search: "Search mail", reply: "Reply", forward: "Forward", back: "Back to list", remove: "Delete", unread: "Mark as unread", to: "To", cc: "Cc", subject: "Subject", words: "Message Body", send: "Send", attach: "Attach files", discard: "Discard draft", saved: "Draft saved", close: "Save & close", fresh: "New Message", gone: "Message sent", me: "me", draft: "Draft", none: "Nothing here.", foot: "A practice mailbox on this computer: its mails are made up and stay here.", re: "Re: ", fwd: "Fwd: ", tome: "to " },
+  zh: { compose: "写邮件", inbox: "收件箱", sent: "已发送", drafts: "草稿", trash: "已删除", search: "搜索邮件", reply: "回复", forward: "转发", back: "返回列表", remove: "删除", unread: "标为未读", to: "收件人", cc: "抄送", subject: "主题", words: "邮件正文", send: "发送", attach: "添加附件", discard: "舍弃草稿", saved: "草稿已保存", close: "保存并关闭", fresh: "新邮件", gone: "邮件已发送", me: "我", draft: "草稿", none: "这里没有邮件。", foot: "这是只在这台电脑上的练习邮箱：邮件都是编的，不会发出去。", re: "Re: ", fwd: "Fwd: ", tome: "收件人：" },
+};
+let say = WORDS.en, find = "", signature = "";
+const main = document.querySelector("main"), nav = document.querySelector("nav"), writer = document.getElementById("writer");
+const mail = (id) => state.mails.find((one) => one.id === id);
+const name = (address) => address.replace(/\s*<.*>/, "") || address;
+const toast = (text) => { const it = document.getElementById("toast"); it.textContent = text; clearTimeout(toast.off); toast.off = setTimeout(() => { it.textContent = ""; }, 4000); };
+
+function go(folder, open = null) {
+  Object.assign(state, { folder, open });
+  const it = open && mail(open);
+  if (it && !it.read) it.read = true;
+  draw(); tell("shows");
+}
+
+function draw() {
+  const count = (folder, what = () => true) => state.mails.filter((one) => one.folder === folder && what(one)).length || "";
+  const unread = count("inbox", (one) => !one.read);
+  document.title = `${say[state.folder]}${unread && state.folder === "inbox" ? ` (${unread})` : ""} - ${state.account} - Gmail`;
+  nav.replaceChildren();
+  make("button", nav, { className: "compose", type: "button", onclick: () => write({ to: "", subject: "", body: "" }) }, say.compose);
+  for (const folder of ["inbox", "sent", "drafts", "trash"]) {
+    const it = make("button", nav, { type: "button", onclick: () => go(folder) }, say[folder]);
+    if (folder === state.folder) it.setAttribute("aria-current", "page");
+    make("span", it, {}, String({ inbox: unread, drafts: count("drafts") }[folder] ?? ""));
+  }
+  main.replaceChildren();
+  const it = state.open && mail(state.open);
+  if (it) return drawMail(it);
+  const rows = state.mails.filter((one) => (find ? one.folder !== "trash" : one.folder === state.folder) && (one.subject + one.to + one.from + one.body).toLowerCase().includes(find.toLowerCase())).sort((a, b) => b.at.localeCompare(a.at));
+  const list = make("div", main, { role: "table" });
+  for (const one of rows) {
+    const mine = one.folder !== "inbox" && one.folder !== "trash";
+    const row = make("div", list, { className: "row" + (one.read ? "" : " unread"), role: "row", tabIndex: 0 });
+    make("span", row, { role: "cell", className: one.folder === "drafts" ? "draft" : "" }, one.folder === "drafts" ? say.draft : mine ? say.tome + name(one.to) : name(one.from));
+    const line = make("span", row, { role: "cell" }, one.subject || "(no subject)");
+    make("i", line, {}, " - " + one.body.replace(/\s+/g, " ").slice(0, 120));
+    make("time", row, { role: "cell" }, one.shown);
+    row.onclick = () => (one.folder === "drafts" ? write(one, false) : go(state.folder, one.id));
+    row.onkeydown = (event) => { if (event.key === "Enter") row.onclick(); };
+  }
+  if (!rows.length) make("p", main, { style: "text-align: center; color: #5f6368" }, say.none);
+}
+
+function drawMail(it) {
+  const bar = make("div", main, { className: "bar" });
+  make("button", bar, { type: "button", onclick: () => go(state.folder) }, "← " + say.back);
+  make("button", bar, { type: "button", onclick: () => { it.folder = "trash"; go("inbox"); } }, say.remove);
+  make("button", bar, { type: "button", onclick: () => { it.read = false; go(state.folder); } }, say.unread);
+  const page = make("article", main);
+  make("h1", page, {}, it.subject);
+  const who = make("div", page, { className: "who" }), left = make("span", who);
+  make("b", left, {}, it.from); make("br", left); left.append(say.tome + (it.folder === "inbox" ? say.me : it.to));
+  make("time", who, {}, it.shown);
+  make("div", page, { className: "text" }, it.body);
+  for (const file of it.attachments || []) make("span", make("div", page, { className: "files" }), {}, file.name);
+  const under = make("div", page, { id: "under" });
+  const ways = make("div", under, { className: "ways" });
+  make("button", ways, { type: "button", onclick: () => write({ to: it.from, subject: say.re + it.subject.replace(/^Re: /i, ""), body: "", reply_to: it.id }) }, "↩ " + say.reply);
+  make("button", ways, { type: "button", onclick: () => write({ to: "", subject: say.fwd + it.subject, body: "\n\n---------- " + say.fwd + "\n" + it.body }) }, "↪ " + say.forward);
+  // A reply that was begun and is still a draft stands open under its mail.
+  const begun = state.mails.find((one) => one.folder === "drafts" && one.reply_to === it.id);
+  if (begun) write(begun, false);
+}
+
+/** Opens a new text, or a draft again. A text is a draft from its first change on, as in Gmail. */
+function write(from, fresh = true) {
+  const it = fresh ? { id: "d" + (state.made = (state.made || 0) + 1), folder: "drafts", from: state.account, cc: "", read: true, reply_to: null, attachments: [], ...from } : from;
+  if (fresh && signature) it.body = "\n\n" + signature + it.body;
+  const under = it.reply_to && state.open === it.reply_to ? document.getElementById("under") : null;
+  writer.replaceChildren(); if (under) under.replaceChildren();
+  const box = make("form", under || writer, { className: "writing" + (under ? "" : " new"), autocomplete: "off", onsubmit: () => false });
+  box.setAttribute("aria-label", it.reply_to ? say.reply : say.fresh);
+  const head = make("h2", box, {}, it.reply_to ? say.reply : say.fresh);
+  const close = () => { box.remove(); draw(); };
+  if (!under) make("button", head, { type: "button", title: say.close, ariaLabel: say.close, onclick: () => { close(); tell("closed"); } }, "✕");
+  let later;
+  const changed = () => {
+    const now = new Date();
+    it.at = now.toISOString(); it.shown = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    if (!mail(it.id)) state.mails.push(it);
+    clearTimeout(later); later = setTimeout(() => { note.textContent = say.saved; tell("draft", { id: it.id }); }, 120);
+  };
+  for (const field of ["to", "cc", "subject"]) {
+    const label = make("label", box, {}, say[field]);
+    const input = make("input", label, { type: "text", value: it[field] });
+    input.oninput = () => { it[field] = input.value; changed(); };
+  }
+  const words = make("div", box, { className: "words", contentEditable: "true", role: "textbox" });
+  words.setAttribute("aria-label", say.words); words.setAttribute("aria-multiline", "true");
+  words.innerText = it.body;
+  words.oninput = () => { it.body = words.innerText.replace(/\u00a0/g, " "); changed(); };
+  // Only the text of what is pasted, as the record keeps the text.
+  words.onpaste = (event) => { event.preventDefault(); document.execCommand("insertText", false, event.clipboardData.getData("text/plain")); };
+  const files = make("div", box, { className: "files" });
+  const listed = () => { files.replaceChildren(); for (const file of it.attachments) { const one = make("span", files, {}, file.name + " "); make("button", one, { type: "button", ariaLabel: "Remove " + file.name, onclick: () => { it.attachments = it.attachments.filter((other) => other !== file); listed(); changed(); } }, "✕"); } };
+  const take = async (chosen) => {
+    for (const file of chosen) {
+      const sum = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      it.attachments.push({ name: file.name, size: file.size, sha256: [...new Uint8Array(sum)].map((byte) => byte.toString(16).padStart(2, "0")).join("") });
+    }
+    listed(); changed();
+  };
+  listed();
+  box.ondragover = (event) => event.preventDefault();
+  box.ondrop = (event) => { if (event.dataTransfer.files.length) { event.preventDefault(); take(event.dataTransfer.files); } };
+  const foot = make("div", box, { className: "foot" });
+  make("button", foot, { type: "button", className: "send", onclick: () => { changed(); clearTimeout(later); it.folder = "sent"; close(); toast(say.gone); tell("sent", { id: it.id }); } }, say.send);
+  const picker = make("input", foot, { type: "file", multiple: true, hidden: true, onchange: () => take(picker.files) });
+  make("button", foot, { type: "button", onclick: () => picker.click() }, "📎 " + say.attach);
+  const note = make("span", foot, { role: "status" }, fresh ? "" : say.saved);
+  make("button", foot, { type: "button", onclick: () => { clearTimeout(later); state.mails = state.mails.filter((one) => one !== it); close(); tell("discarded", { id: it.id }); } }, "🗑 " + say.discard);
+  (it.to ? words : box.querySelector("input")).focus();
+  if (fresh) tell("writes");
+}
+
+begin(
+  (given) => ({ scene: "mail", account: given.account, folder: "inbox", open: given.open || null, mails: given.mails.map((one) => ({ folder: "inbox", cc: "", reply_to: null, attachments: [], ...one, read: one.read || one.id === given.open })) }),
+  (given) => {
+    say = WORDS[given.language || "en"]; signature = given.signature || "";
+    document.documentElement.lang = given.language || "en";
+    const search = document.getElementById("search");
+    search.placeholder = say.search; search.setAttribute("aria-label", say.search);
+    search.oninput = () => { find = search.value; state.open = null; draw(); };
+    document.getElementById("account").textContent = state.account;
+    document.querySelector("footer").textContent = say.foot;
+    draw();
+  },
+);
+</script>
+</body>
+</html>

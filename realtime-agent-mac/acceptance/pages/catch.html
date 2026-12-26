@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal Catch</title>
+<style>
+  body { font: 18px/1.5 -apple-system, system-ui, sans-serif; margin: 20px 30px; color: #dfe8f5; background: #0b1220; }
+  canvas { display: block; background: #101b30; border: 1px solid #2c3e60; border-radius: 10px; cursor: crosshair; }
+  div { display: flex; gap: 26px; align-items: center; margin-bottom: 12px; } button { font: inherit; padding: 8px 26px; }
+</style>
+</head>
+<body>
+<div><button type="button" id="start">Start</button><span role="status">12 signals in 30 seconds. Click each before it is gone.</span></div>
+<canvas width="960" height="560"></canvas>
+<script src="/p/stage.js"></script>
+<script>
+// Twelve dots, one after the other, each on a path of its own for a while. The paths come from the
+// seed alone, so that every run has the same ones. A press on a dot is a catch, any other press on
+// the board a false click; both are kept with their time in the game.
+const board = document.querySelector("canvas"), pen = board.getContext("2d"), says = document.querySelector("span");
+const COUNT = 12, FIRST = 400, EVERY = 2400, STAYS = 3200, LASTS = 30000, SIZE = 26;
+let begun = 0, targets = [];
+
+function numbers(seed) {
+  return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/** Where a dot is `ms` after it came: along a line, swaying, inside the board all the while. */
+function paths(seed) {
+  const next = numbers(seed);
+  return Array.from({ length: COUNT }, (_, i) => {
+    const left = next() < 0.5, x0 = left ? 60 + next() * 160 : 740 + next() * 160, x1 = left ? x0 + 300 + next() * 360 : x0 - 300 - next() * 360;
+    const y0 = 120 + next() * 320, y1 = 120 + next() * 320, sway = 20 + next() * 50, turns = 1 + next() * 1.5, turn = next() * 6.28;
+    const from = FIRST + i * EVERY;
+    return { n: i + 1, from, to: from + STAYS, at: (ms) => { const t = ms / STAYS; return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + sway * Math.sin(turn + turns * 6.28 * t)]; } };
+  });
+}
+const clock = () => performance.now() - begun;
+const there = (now) => targets.filter((one) => now >= one.from && now < one.to && !state.caught.some((hit) => hit.n === one.n));
+
+function draw() {
+  const now = clock();
+  pen.clearRect(0, 0, board.width, board.height);
+  for (const one of there(now)) {
+    const [x, y] = one.at(now - one.from);
+    pen.fillStyle = "#ffb020"; pen.beginPath(); pen.arc(x, y, SIZE, 0, 7); pen.fill();
+    pen.fillStyle = "#1a1200"; pen.font = "bold 22px sans-serif"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.fillText(one.n, x, y);
+  }
+  if (now < LASTS) { says.textContent = `${Math.ceil((LASTS - now) / 1000)} s left`; return requestAnimationFrame(draw); }
+  state.finished = true; begun = 0;
+  says.textContent = `Over: ${state.caught.length} of ${COUNT} caught, ${state.false_clicks.length} false clicks.`;
+  tell("finished");
+}
+function start() {
+  if (begun || state.finished) return;
+  begun = performance.now(); state.started = Date.now() / 1000;
+  document.getElementById("start").disabled = true;
+  tell("started"); draw();
+}
+document.getElementById("start").onclick = start;
+board.addEventListener("pointerdown", (event) => {
+  if (!begun) return;
+  const now = clock(), place = board.getBoundingClientRect(), x = event.clientX - place.left - 1, y = event.clientY - place.top - 1;
+  const hit = there(now).find((one) => { const [a, b] = one.at(now - one.from); return Math.hypot(a - x, b - y) <= SIZE + 3; });
+  const ms = Math.round(now);
+  if (hit) state.caught.push({ n: hit.n, ms, after_ms: Math.round(now - hit.from) }); else state.false_clicks.push({ ms, x: Math.round(x), y: Math.round(y) });
+  tell(hit ? "caught" : "false");
+});
+begin(
+  (given) => ({ scene: "catch", seed: given.seed || 7, caught: [], false_clicks: [], finished: false }),
+  () => {
+    targets = paths(state.seed);
+    state.dots = targets.map((one) => ({ n: one.n, from: one.from, to: one.to, path: [0, 1600, 3199].map((ms) => one.at(ms).map(Math.round)) }));
+  },
+);
+</script>
+</body>
+</html>

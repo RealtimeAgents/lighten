@@ -1,0 +1,114 @@
+{
+  "text": {
+    "sentence": "Puts the full stop behind a part of a sentence.",
+    "then": "Two sentences, one after the other: with a space between them, or without one.",
+    "and": "Two parts of a sentence that belong together.",
+    "names_last": "The last two of several names; `names` puts the ones before together.",
+    "more_other": "The end of such a list, in the place of the last name: \"a.txt\", \"b.txt\" and 3 more.",
+    "not_shown": "At the end of a text that was cut.",
+    "lists": "Not a word: the tag by which Unicode writes \"A, B or C\" as this language does (en-GB: no comma before \"or\")."
+  },
+  "time": {
+    "seconds_other": "A length of time, put into other sentences: \"40 seconds ago\", \"after 40 seconds\"."
+  },
+  "much": {
+    "rounds_other": "One look of the model at the screen, and what it does then. Put into \"It reached the limit of {{most}}.\"",
+    "dollars": "An amount in US dollars, as the language writes one."
+  },
+  "switch": {
+    "live": "A name: the mode in which the user just talks with it. It stays.",
+    "persistent": "The mode in which a task goes on by itself until its goal is reached. The pages have the same word (switches.persistent)."
+  },
+  "ask": {
+    "click": "A question before an action, read in one look: what is pressed, and in which app. {{control}} is one of `control`.",
+    "press": "{{keys}}: \"Command-Return\", as the system names the keys.",
+    "front_window": "In the place of an app's name, where that is not known.",
+    "job": "{{agent}} is a program of the user's that works in the command line, {{what}} what it is to do.",
+    "job_leave": "Such a program asks for leave: {{what}} are its own words.",
+    "by_sight": "The place was found by looking at the picture alone."
+  },
+  "control": {
+    "button": "Put into the questions of `ask`."
+  },
+  "does": {
+    "quits": "A second sentence after a question of `ask`: what would happen.",
+    "paste_runs": "In a terminal a line that ends runs at once.",
+    "word": "Which word made it ask.",
+    "deletes_named": "{{what}}: the names of files, each in quotation marks.",
+    "selected": "After the question before a menu's item that deletes: what it deletes."
+  },
+  "doing": {
+    "click": "What a task is doing now, on the one line of the progress card, on the phone and in the terminal, while it does it. Those with `_on` say on what: {{what}} stands in quotation marks already.",
+    "asks_for_policy": "The user is asked whether a policy may be written.",
+    "waits_for": "{{what}}: “an incoming call” or “a message”, in quotation marks already.",
+    "at_limit": "On the line of a task that paused at a limit; {{used}}: \"36 steps\", \"20 minutes\" or \"$1.50\".",
+    "quoted": "In the language's own quotation marks: what the user or a model wrote."
+  },
+  "policy": {
+    "thinks": "{{model}} is a model's name. The time it has taken stands behind it. The pages say the same of a policy (policy.thinks_for, policy.writes_for).",
+    "changed": "A newer version of the policy acts from now on.",
+    "better_by": "The numbers are scores, before and now.",
+    "round": "Of a game. These short ones stand in one line: \"Round 7 · last 38 · average 21 · best 49 · version 3\"."
+  },
+  "end": {
+    "takeover": "The user moved the mouse or typed, so the task ended. These are the last words of a task, to the user.",
+    "client": "{{client}} is another program."
+  },
+  "notice": {
+    "hand_busy": "It waits until the user leaves the mouse and the keyboard alone.",
+    "start_first": "\"Type a task\" is what the settings call the hot key (hotkeys.start of the pages)."
+  },
+  "live": {
+    "idle": "{{time}} is one of `time`."
+  },
+  "live_is": {
+    "working": "Shown on her or in the bar while Live is on, one word or two."
+  },
+  "reason": {
+    "not_holder": "Why an action was not done, in brackets behind it. The keys are the reasons of the protocol."
+  },
+  "why": {
+    "displays": "Part of a sentence, after a colon or in brackets: no capital letter, no full stop. So is all of `why`, `stuck`, `model`, `late`, `screen`, `input` and `missed`."
+  },
+  "lacks": {
+    "key": "{{of}} is a provider: OpenRouter, Anthropic. Put into `lacks.all` as {{what}}.",
+    "save_key": "Put into `lacks.all` as {{fix}}."
+  },
+  "set": {
+    "persistent": "A setting got a value it does not take. Seldom seen: the pages send none such."
+  },
+  "menu": {
+    "start": "The first row of the app's menu. It opens the field in which a task is typed.",
+    "live_about": "Behind \"Live · \": half a sentence.",
+    "persistent_about": "Behind the name of Persistent: half a sentence.",
+    "reopen": "The permission counts only once the app has opened again: the row does that.",
+    "edit": "This and the following as macOS has them in the menus of every app."
+  },
+  "prompt": {
+    "allow": "A button, with the key that does the same."
+  },
+  "field": {
+    "empty": "In the empty field in which a task is typed."
+  },
+  "system_asks": {
+    "microphone": "What macOS says in its own window as it asks whether the app may use the microphone."
+  },
+  "speech_is": {
+    "whisper_medium": "What each speech model is good for, one line under its name."
+  },
+  "page": {
+    "at_work": "A click of the agent's own must not turn this on."
+  },
+  "mcp": {
+    "no_socket": "MCP is the name of a protocol. A socket is a special file."
+  },
+  "choose": {
+    "leave_out": "The button of the system's window in which an app is picked."
+  },
+  "missed": {
+    "number": "{{number}} is the number of a control in the list the model has."
+  },
+  "use": {
+    "effort": "This, its values, “Fast mode” and “Max output tokens” stay as the makers of the models write them, in every language."
+  }
+}
