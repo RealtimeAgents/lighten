@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://realtimeagents.org/">网站</a> ·
   <a href="https://realtimeagents.org/skydive-index/">SkydiveIndex</a> ·
+  <a href="https://github.com/RealtimeAgents/tide">Tide</a> ·
   <a href="README.md">English</a>
 </p>
 
