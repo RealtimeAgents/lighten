@@ -11,7 +11,7 @@ fn main() -> std::process::ExitCode {
         _ => {
             eprintln!(
                 "ra-desktop --run-task TEXT [--out FILE] [--limit SECONDS] [--model NAME]\n\
-                 \x20              [--policy off|JSON] [--pre-authorized] [--folder FOLDER]\n\
+                 \x20              [--policy off|JSON] [--pre-authorized] [--at-once] [--folder FOLDER]\n\
                  ra-desktop --self-test {}",
                 self_test::NAMES
             );

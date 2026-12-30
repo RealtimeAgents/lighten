@@ -23,6 +23,8 @@ pub struct Asked {
     pub model: Option<String>,
     /// Benchmark and test runs whose task grants what it asks for: no question is put.
     pub pre_authorized: bool,
+    /// Without waiting until the mouse and the keyboard rest: nobody sits at this screen.
+    pub at_once: bool,
     /// `session.policy` for this run; null takes it away.
     pub policy: Option<Value>,
     /// The folder of the configuration, in place of the app's.
@@ -38,6 +40,7 @@ impl Asked {
             limit: Duration::from_secs(180),
             model: None,
             pre_authorized: false,
+            at_once: false,
             policy: None,
             folder: None,
         };
@@ -45,6 +48,10 @@ impl Asked {
         while let Some(name) = rest.next() {
             if name == "--pre-authorized" {
                 asked.pre_authorized = true;
+                continue;
+            }
+            if name == "--at-once" {
+                asked.at_once = true;
                 continue;
             }
             let known = [

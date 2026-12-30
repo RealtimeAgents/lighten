@@ -149,11 +149,13 @@ fn carry_out<H: Here>(asked: &Asked) -> Result<Map<String, Value>, String> {
     let mut config = folder.read()?;
     asked.apply(&mut config)?;
     fill_keys(&config, &*H::keys())?;
-    eprintln!(
-        "The run starts once the mouse and the keyboard rest for {} seconds.",
-        QUIET.as_secs()
-    );
-    quiet::<H>()?;
+    if !asked.at_once {
+        eprintln!(
+            "The run starts once the mouse and the keyboard rest for {} seconds.",
+            QUIET.as_secs()
+        );
+        quiet::<H>()?;
+    }
     let face = Arc::new(Terminal::default());
     let (options, wrong) = H::options(&config, "run-task", &[]);
     if let Some(why) = wrong {

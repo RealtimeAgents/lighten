@@ -148,6 +148,9 @@ program (**Passwords and Keys**, **KWalletManager**) the entries of `Lighten`.
 ra-desktop --run-task "Open the text editor and write hello" --limit 120
 ```
 
+It starts once the mouse and the keyboard have rested for 10 seconds, so that it takes none of your input. Where
+nobody sits, such as in a test, `--at-once` leaves that out.
+
 `ra-desktop --self-test NAME` tries one thing this computer has to allow. Each test says first what it does
 and for how long, and Ctrl+C ends it: `capture`, `controls`, `input`, `hooks`, `policy`.
 

@@ -158,6 +158,9 @@ settings and keys:
 .\ra-desktop.exe --run-task "Open Notepad and write hello" --limit 120
 ```
 
+It starts once the mouse and the keyboard have rested for 10 seconds, so that it takes none of your input. Where
+nobody sits, such as in a test, `--at-once` leaves that out.
+
 It works with the mouse and the keyboard as the app does, and only one of the two can at a time: quit
 the app first, or give the task to it with the command below.
 
