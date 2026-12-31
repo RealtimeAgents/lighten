@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://realtimeagents.org/">Website</a> ·
   <a href="https://realtimeagents.org/skydive-index/">SkydiveIndex</a> ·
-  <a href="https://github.com/RealtimeAgents/tide">Tide</a> ·
+  <a href="https://realtimeagents.org/tide/">Tide</a> (<a href="https://github.com/RealtimeAgents/tide">GitHub</a>) ·
   <a href="https://realtimeagents.org/join/?from=lighten-readme">Community</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
