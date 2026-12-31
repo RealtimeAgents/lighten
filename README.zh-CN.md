@@ -9,6 +9,7 @@
   <a href="https://realtimeagents.org/">网站</a> ·
   <a href="https://realtimeagents.org/skydive-index/">SkydiveIndex</a> ·
   <a href="https://github.com/RealtimeAgents/tide">Tide</a> ·
+  <a href="https://realtimeagents.org/join/?from=lighten-readme">社群</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -29,6 +30,10 @@
 - **语音**：支持多种语言，按你平时说的语言推荐语音模型。
 - **安全和隐私**：发送、付款、删除前先问你，密码框涂黑。
 - **桌面形象**（Mac）：支持 Live2D。
+
+## 社群
+
+有问题，或者用 Lighten 做了东西？[加入我们的社群](https://realtimeagents.org/join/?from=lighten-readme)来聊。
 
 ## 引用
 
